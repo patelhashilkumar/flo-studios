@@ -1,28 +1,50 @@
 # Flo Studios
 
-> Flo Studios is a progressive dual-engine media and development hub whose primary flagship is our Development Division (full build lifecycle from product strategy to launch with zero broken handoffs), supported secondarily by our Creator Division (content growth systems).
+> Flo Studios (`https://www.flostudio.co/`) is a full-lifecycle product engineering and creative studio serving London, UK and the United States. Our primary flagship is the **1. Development Division** (end-to-end software engineering, AI systems, UI/UX design, and MVP-to-scale product builds across an 11-stage lifecycle with zero broken handoffs), supported secondarily by our **2. Creator Division** (8-stage content growth systems, 3D motion, and high-retention production).
 
-## Overview
+## Identity & Official Website
 
-Flo Studios partners with venture-backed founders and creators across the full digital lifecycle, delivering UI/UX design, full-stack engineering, 3D motion systems, and high-retention creator distribution.
+- **Brand Name:** Flo Studios (commonly searched as "Flo Studios" and "Flo Studio")
+- **Only Official Website:** [https://www.flostudio.co/](https://www.flostudio.co/) (not affiliated with `flostudios.co` or other similarly named domains)
+- **Primary Markets & Studio Hub:** London, UK (Sugar House Ln, London E15 2QS) & United States (New York, San Francisco, Austin & US Remote)
+- **Co-Founders:** Aman Pal, Mohit Ninama
+- **Contact:** [theflostudios0@gmail.com](mailto:theflostudios0@gmail.com)
+- **Full AI Reference:** [llms-full.txt](https://www.flostudio.co/llms-full.txt)
+
+## Divisions (Ordered by Priority)
+
+### 1. Development Division (Primary Flagship)
+Partnering with venture-backed founders and ambitious companies in London and the USA across all 11 stages of the software product lifecycle—from product strategy, market & technical research, UI/UX architecture, and full-stack web/mobile/AI engineering through QA, cloud deployment, and launch user acquisition—with one unified team and zero single-stage handoffs.
+- [Development Division Services](https://www.flostudio.co/services?division=development): Complete 11-stage build lifecycle specification.
+- [Digital Product & Full-Stack Engineering](https://www.flostudio.co/digital-product-development): Web apps, SaaS platforms, and full-stack systems for UK and US startups.
+- [AI Engineering & Agentic Systems](https://www.flostudio.co/ai-development): Production LLM agents, RAG pipelines, XGBoost, and TreeSHAP systems.
+- [MVP Development Studio](https://www.flostudio.co/mvp-development): Investor-ready software MVPs shipped in 4–12 weeks.
+- [London Software & AI Studio](https://www.flostudio.co/london): Dedicated product engineering hub in London E15 2QS, United Kingdom.
+- [USA Product Engineering Partner](https://www.flostudio.co/usa): Dedicated software & AI engineering partner for US founders.
+
+### 2. Creator Division (Secondary Division)
+Building end-to-end growth systems for high-impact creators and technology brands—from ideation, scripting, and 3D/motion production through packaging, distribution, and retention analytics.
+- [Creator Division Services](https://www.flostudio.co/services?division=creator): Complete 8-stage creator growth pipeline.
+- [Creator Systems & 3D Motion](https://www.flostudio.co/creator-systems): Dedicated overview of our 3D CGI motion, launch films, and creator growth systems.
 
 ## Core Navigation
 
-- [Home](https://www.flostudio.co/): Studio introduction, flagship capabilities, and featured case studies.
-- [Work](https://www.flostudio.co/work): Complete client portfolio spanning software development, brand systems, and 3D kinetic motion.
-- [Services](https://www.flostudio.co/services): Breakdown of our 11-stage Development lifecycle and 8-stage Creator growth system.
-- [About](https://www.flostudio.co/about): Studio philosophy, cross-vertical advantage, and leadership.
-- [Latest](https://www.flostudio.co/latest): Editorial essays, industry research, and digital product perspectives.
+- [Home](https://www.flostudio.co/): Studio overview, Development-first capabilities, and featured work.
+- [Services](https://www.flostudio.co/services): Interactive breakdown of our 11-stage Development Division and 8-stage Creator Division.
+- [Work](https://www.flostudio.co/work): Client portfolio across AI platforms, full-stack web apps, 3D simulation, brand systems, and motion design.
+- [About](https://www.flostudio.co/about): Studio philosophy, cross-vertical model, and leadership.
+- [Latest](https://www.flostudio.co/latest): Research essays and engineering/creative insights.
 - [Careers](https://www.flostudio.co/careers): Open engineering, design, and creative roles.
-- [Contact](https://www.flostudio.co/contact): Discovery calls and project inquiries.
+- [Contact](https://www.flostudio.co/contact): Book a discovery call or submit a project brief.
 
 ## Featured Work & Case Studies
 
+- [C4Future — Carbon Intelligence](https://www.flostudio.co/work/c4future): Product lifecycle emissions predictive modeling platform built with XGBoost and TreeSHAP.
+- [Relay Collaboration Platform](https://www.flostudio.co/work/relay): AI-assisted team messaging platform with unified channel architecture, live huddles, and autonomous workflows.
+- [Multi-Drone 3D Optimizer](https://www.flostudio.co/work/drone-sim): Real-time autonomous UAV path planning simulation platform using 3D RRT* and B-Spline trajectory smoothing.
+- [SV Studio Showreel](https://www.flostudio.co/work/sv-showreel): Commercial brand direction, tactile physics simulation, and studio showreel montage.
+- [Blitzit 2.0 Interface](https://www.flostudio.co/work/blitzit-motion): Precision micro-interaction design, spatial soundscapes, and 60fps product motion.
 - [ABSTRUCT Construction Identity](https://www.flostudio.co/work/abstruct): Monogram-led identity, visual system, and digital craft for a modern construction architecture firm.
-- [Multi-Drone 3D Optimizer](https://www.flostudio.co/work/drone-sim): Real-time autonomous UAV path planning simulation platform.
-- [Peak Club Snowboarding](https://www.flostudio.co/work/peak-club): Technical apparel identity, brand visual system, and ride telemetry application.
-- [C4Future Carbon Intelligence](https://www.flostudio.co/work/c4future): Product lifecycle emissions predictive modeling with XGBoost and TreeSHAP.
-- [Relay Collaboration Platform](https://www.flostudio.co/work/relay): AI-assisted team chat with unified channel architecture.
-- [Apple Product Motion](https://www.flostudio.co/work/apple-motion): Photorealistic CGI rendering and 3D kinetic product motion.
-- [Blitzit 2.0 Interface](https://www.flostudio.co/work/blitzit-motion): Precision micro-interaction design and fluid 60fps animations.
-- [SV Studio Showreel](https://www.flostudio.co/work/sv-showreel): Commercial brand direction, physics simulation, and showreel montage.
+- [Peak Club Snowboarding](https://www.flostudio.co/work/peak-club): Technical apparel identity, brand visual system, and ride telemetry mobile application.
+- [Apple Product Motion](https://www.flostudio.co/work/apple-motion): Photorealistic CGI rendering, fluid dynamics, and 3D kinetic product motion.
+- [Ember & Salt](https://www.flostudio.co/work/ember-salt): Hospitality digital experience and brand system for an open-fire dining concept.

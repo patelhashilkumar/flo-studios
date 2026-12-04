@@ -18,7 +18,7 @@ test('1. PurposeSection JSX renders verbatim copy from prompt and image', () => 
   assert.match(jsx, /const LINE_3 = 'Outcome\.'/, 'Should define Line 3 as Outcome.')
 
   // Check First Paragraph copy (trimmed per user request)
-  const firstPara = 'Most Good Ideas Die In The Space Between Vision And Execution. We Built Flo To Close That Gap. Whether We’re Growing A Channel Or Building A Product, The Same Team Stays With The Work From The First Idea To The Moment It Lives In The World.'
+  const firstPara = 'Most Good Ideas Die In The Space Between Vision And Execution. We Built Flo To Close That Gap. Whether We’re Building A Product Or Growing A Channel, The Same Team Stays With The Work From The First Idea To The Moment It Lives In The World.'
   assert.ok(jsx.includes(firstPara), 'Should contain exact First Paragraph copy')
 
   // Check Second Paragraph verbatim copy

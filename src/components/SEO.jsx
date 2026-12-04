@@ -12,8 +12,8 @@ const DEFAULT_IMAGE = `${CANONICAL_DOMAIN}/og-image.jpg`
  * ══════════════════════════════════════════════════════════════════
  */
 export default function SEO({
-  title = 'Flo Studios',
-  description = "Flo Studios' primary flagship is our Development Division: partnering with venture-backed founders across the full build lifecycle, from strategy, UI/UX, and engineering to launch with zero broken handoffs. Secondarily backed by our Creator Division.",
+  title = 'Flo Studios — Product Engineering, AI & MVP Studio | London & USA',
+  description = "Flo Studios is a full-lifecycle product engineering and creative studio serving London, UK and the United States. Primary flagship: 1. Development Division (full-stack software, AI systems, UI/UX, MVP-to-scale with zero broken handoffs). Secondary: 2. Creator Division.",
   canonicalUrl,
   ogType = 'website',
   ogImage = DEFAULT_IMAGE,

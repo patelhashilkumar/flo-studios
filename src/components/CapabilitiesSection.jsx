@@ -9,9 +9,9 @@ const CAPABILITY_ITEMS = [
   {
     id: 'narrative-instinct',
     num: '01',
-    title: 'NARRATIVE INSTINCT',
-    desc: 'We start with what earns trust and commands attention, then engineer the visual and technical medium around it.',
-    tags: ['Attention Architecture', 'Content Direction', 'UX Strategy'],
+    title: 'PRODUCT & SYSTEM ARCHITECTURE',
+    desc: 'We start with real technical and user constraints, then engineer scalable software, interfaces, and visual narratives around them.',
+    tags: ['Product Strategy', 'UX & Systems', 'Content Direction'],
   },
   {
     id: 'stage-aware-thinking',

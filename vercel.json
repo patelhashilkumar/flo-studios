@@ -12,7 +12,7 @@
       "permanent": true
     },
     {
-      "source": "/\\.(.*)",
+      "source": "/\\.(?!well-known/)(.*)",
       "destination": "/404",
       "permanent": false
     },
@@ -24,7 +24,7 @@
   ],
   "rewrites": [
     {
-      "source": "/(.*)",
+      "source": "/((?!assets/|fonts/|images/|videos/|work/|\\.well-known/|llms\\.txt|llms-full\\.txt|ai-catalog\\.json|robots\\.txt|sitemap\\.xml|flo2026studioindexnowkey8842\\.txt|favicon\\.svg|site\\.webmanifest|og-image\\.jpg).*)",
       "destination": "/index.html"
     }
   ],
@@ -102,6 +102,45 @@
         {
           "key": "Accept-Ranges",
           "value": "bytes"
+        }
+      ]
+    },
+    {
+      "source": "/(llms|llms-full)\\.txt",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        }
+      ]
+    },
+    {
+      "source": "/(ai-catalog\\.json|\\.well-known/ard\\.json)",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        }
+      ]
+    },
+    {
+      "source": "/sitemap\\.xml",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/xml; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
         }
       ]
     }

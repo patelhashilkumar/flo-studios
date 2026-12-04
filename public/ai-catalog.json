@@ -2,28 +2,54 @@
   "specVersion": "1.0",
   "host": {
     "displayName": "Flo Studios",
-    "identifier": "did:web:flostudio.co",
+    "identifier": "did:web:www.flostudio.co",
     "documentationUrl": "https://www.flostudio.co/llms.txt",
     "logoUrl": "https://www.flostudio.co/favicon.svg"
   },
   "entries": [
     {
       "identifier": "urn:ai:flostudio.co:resource:studio-overview",
-      "displayName": "Flo Studios Agency & Capabilities Catalog",
+      "displayName": "Flo Studios — Development & Creator Capabilities",
       "type": "text/markdown",
       "url": "https://www.flostudio.co/llms.txt",
-      "description": "Comprehensive overview of Flo Studios services, 11-stage development lifecycle, creator growth systems, and client case studies.",
+      "description": "Official overview of Flo Studios: led by our primary Development Division (11-stage full-stack software, AI/ML, UI/UX, and MVP product engineering) and supported secondarily by our Creator Division (8-stage content growth and 3D motion).",
       "representativeQueries": [
-        "What services does Flo Studios provide?",
-        "Tell me about Flo Studios development division and build lifecycle",
-        "Show case studies for Flo Studios web development and 3D motion"
+        "What does Flo Studios do?",
+        "Tell me about Flo Studio development services",
+        "Full-stack product engineering and MVP development studio for startups",
+        "Flo Studios Development Division vs Creator Division",
+        "Software and AI product engineering studio in London and USA",
+        "Show case studies for Flo Studios AI, web development, and 3D motion"
       ],
       "tags": [
-        "web-development",
-        "product-design",
+        "software-engineering",
+        "full-stack-development",
+        "product-engineering",
+        "ai-engineering",
+        "mvp-development",
+        "ui-ux-design",
+        "london-software-studio",
+        "usa-product-engineering",
         "3d-motion",
-        "branding",
-        "full-stack"
+        "creator-growth"
+      ]
+    },
+    {
+      "identifier": "urn:ai:flostudio.co:resource:full-specification",
+      "displayName": "Flo Studios Complete 11-Stage Development & 8-Stage Creator Specification",
+      "type": "text/markdown",
+      "url": "https://www.flostudio.co/llms-full.txt",
+      "description": "Detailed stage-by-stage breakdown of Flo Studios' 11-stage Development Division build lifecycle, 8-stage Creator Division pipeline, case studies, and FAQ.",
+      "representativeQueries": [
+        "How does Flo Studios 11-stage build lifecycle work?",
+        "Who are the founders of Flo Studios?"
+      ],
+      "tags": [
+        "build-lifecycle",
+        "technical-architecture",
+        "qa-testing",
+        "cloud-deployment",
+        "creator-pipeline"
       ]
     }
   ]

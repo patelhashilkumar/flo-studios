@@ -38,7 +38,7 @@ export default function Footer({ dark: explicitDark }) {
               </Link>
 
               <p className="lg-footer__tagline">
-                A creative and technology studio engineering motion, digital products, and brand systems.
+                A technology and creative studio engineering digital products, AI systems, brand identities, and motion.
               </p>
 
               {/* Glass Newsletter Subscribe */}
@@ -75,6 +75,11 @@ export default function Footer({ dark: explicitDark }) {
               <div className="lg-footer__col-title">Divisions</div>
               <div className="lg-footer__nav-list">
                 <Link to="/services?division=development" className="lg-footer__link">Development Division</Link>
+                <Link to="/digital-product-development" className="lg-footer__link">Product Engineering</Link>
+                <Link to="/ai-development" className="lg-footer__link">AI Engineering</Link>
+                <Link to="/mvp-development" className="lg-footer__link">MVP Development</Link>
+                <Link to="/london" className="lg-footer__link">London Studio</Link>
+                <Link to="/usa" className="lg-footer__link">USA Partner</Link>
                 <Link to="/services?division=creator" className="lg-footer__link">Creator Division</Link>
               </div>
             </div>
@@ -88,8 +93,8 @@ export default function Footer({ dark: explicitDark }) {
                   <p className="lg-footer__info-secondary">Sugar House Ln, London E15 2QS<br />United Kingdom</p>
                 </div>
                 <div className="lg-footer__info-block">
-                  <p className="lg-footer__info-primary">Global / Remote</p>
-                  <p className="lg-footer__info-secondary">Collaborating Worldwide<br />theflostudios0@gmail.com</p>
+                  <p className="lg-footer__info-primary">United States &amp; Global</p>
+                  <p className="lg-footer__info-secondary">Serving US &amp; UK Startups<br />theflostudios0@gmail.com</p>
                 </div>
               </div>
             </div>

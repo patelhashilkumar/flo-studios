@@ -46,6 +46,7 @@ const CareersPage = lazyWithRetry(() => import('./pages/CareersPage'))
 const AdminPage = lazyWithRetry(() => import('./pages/AdminPage'))
 const PrivacyPage = lazyWithRetry(() => import('./pages/PrivacyPage'))
 const TermsPage = lazyWithRetry(() => import('./pages/TermsPage'))
+const SolutionPage = lazyWithRetry(() => import('./pages/SolutionPage'))
 const NotFoundPage = lazyWithRetry(() => import('./pages/NotFoundPage'))
 
 function RouteFallback() {
@@ -74,6 +75,12 @@ export default function App() {
               <Route path="/work/abstruct" element={<AbstructCaseStudy />} />
               <Route path="/work/:slug" element={<ProjectCaseStudy />} />
               <Route path="/services" element={<ServicesPage />} />
+              <Route path="/digital-product-development" element={<SolutionPage slug="digital-product-development" />} />
+              <Route path="/ai-development" element={<SolutionPage slug="ai-development" />} />
+              <Route path="/mvp-development" element={<SolutionPage slug="mvp-development" />} />
+              <Route path="/london" element={<SolutionPage slug="london" />} />
+              <Route path="/usa" element={<SolutionPage slug="usa" />} />
+              <Route path="/creator-systems" element={<SolutionPage slug="creator-systems" />} />
               <Route path="/latest" element={<LatestPage />} />
               <Route path="/latest/:slug" element={<ArticlePage />} />
               <Route path="/careers" element={<CareersPage />} />

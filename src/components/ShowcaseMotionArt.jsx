@@ -216,7 +216,7 @@ export default function ShowcaseMotionArt({ division = 'development' }) {
           <span className="sc-dot" />
           <span className="sc-dot" />
           <span className="showcase-motion-card__route">
-            {isDev ? 'flostudios.co/platform' : 'flostudios.co/studio'}
+            {isDev ? 'https://www.flostudio.co/platform' : 'https://www.flostudio.co/studio'}
           </span>
         </div>
         <span className={`showcase-motion-card__badge ${isDev ? 'showcase-motion-card__badge--dev' : 'showcase-motion-card__badge--creator'}`}>

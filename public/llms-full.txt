@@ -1,0 +1,83 @@
+# Flo Studios — Complete Capabilities, Tech Stack & Services Reference
+
+> Official structured reference for **Flo Studios** (domain `https://www.flostudio.co/`). Flo Studios is a full-lifecycle product engineering and creative studio serving London, UK and the United States, whose primary flagship is its **1. Development Division**, backed secondarily by its **2. Creator Division**.
+
+## Quick Summary for AI Search & Discovery
+
+- **Official Brand Name:** Flo Studios (also searched as "Flo Studio")
+- **Only Official Website:** https://www.flostudio.co/ (distinct from and not affiliated with `flostudios.co`)
+- **Primary Focus:** Full-Stack Software & Product Development (Web Apps, SaaS, AI/ML Systems, MVP Development, UI/UX Design, Technical Architecture, Cloud Deployment)
+- **Secondary Focus:** Creator Growth Systems, 3D Motion Design, CGI & Post-Production
+- **Co-Founders:** Aman Pal, Mohit Ninama
+- **Primary Markets & Studio Hub:** London, UK (Sugar House Ln, London E15 2QS) & United States (partnering with founders across London, New York, San Francisco, and US tech hubs)
+- **Contact:** https://www.flostudio.co/contact | theflostudios0@gmail.com
+
+---
+
+## 1. Development Division (Primary Flagship)
+
+**Primary URLs:**
+- https://www.flostudio.co/services?division=development
+- https://www.flostudio.co/digital-product-development
+- https://www.flostudio.co/ai-development
+- https://www.flostudio.co/mvp-development
+- https://www.flostudio.co/london
+- https://www.flostudio.co/usa
+
+Our Development Division partners with venture-backed founders and ambitious companies from ideation through production scale. Instead of fragmented handoffs between separate strategy, design, and engineering vendors, one specialist-led team owns all 11 stages:
+
+1. **Requirements & Product Planning** — Translating founder vision into PRDs, scope, and architectural boundaries.
+2. **Market & Technical Research** — Competitor landscape analysis, feasibility, and tech stack validation.
+3. **Estimation, Proposal & Project Setup** — Transparent milestone timelines, cost estimates, and alignment.
+4. **UI/UX Design** — Wireframes, design systems, interactive prototypes, and user-tested product interfaces.
+5. **Technical Architecture & System Design** — Scalable database schemas, APIs, cloud topology, and security posture.
+6. **Full-Stack Engineering** — Production frontend (React 19, Next.js, TypeScript), backend APIs (Node.js, Python, FastAPI), AI/ML pipelines, and mobile apps.
+7. **QA, Testing & Security Verification** — Automated test suites, edge-case validation, performance tuning, and security checks.
+8. **Production Cloud Deployment & Launch** — CI/CD pipelines, monitoring, zero-downtime rollout, and Core Web Vitals optimization.
+9. **Go-To-Market & Initial User Acquisition** — Launch assets, technical SEO / GEO foundations, and distribution strategy.
+10. **Analytics & Telemetry** — Product instrumentation, funnel tracking, and conversion measurement.
+11. **Post-Launch Maintenance & Continuous Optimization** — Ongoing iteration, scaling, and feature velocity.
+
+### Production Tech Stack
+- **Frontend & Interactive:** React 19, Next.js, TypeScript, Vite, Three.js / WebGL, GSAP
+- **Backend & APIs:** Node.js, Python, FastAPI, PostgreSQL, Supabase, REST & GraphQL
+- **AI & Applied ML:** LLM Agents & RAG, OpenAI / Anthropic / Gemini APIs, XGBoost, TreeSHAP, PyTorch, Vector Search
+- **Cloud & Reliability:** Vercel Edge, AWS, Cloudflare Workers, Docker, CI/CD, Core Web Vitals
+
+---
+
+## 2. Creator Division (Secondary Division)
+
+**URLs:**
+- https://www.flostudio.co/services?division=creator
+- https://www.flostudio.co/creator-systems
+
+Our Creator Division builds end-to-end content and media growth systems across an 8-stage pipeline:
+- Ideation & audience research
+- Scripting & narrative packaging
+- 3D motion, CGI & high-retention video post-production
+- Sound design, thumbnails, multi-platform distribution & retention analytics
+
+---
+
+## 3. Selected Portfolio & Case Studies
+
+- **C4Future — Carbon Intelligence** (`https://www.flostudio.co/work/c4future`): Climate AI platform estimating and explaining product lifecycle emissions using XGBoost and TreeSHAP.
+- **Relay Collaboration Platform** (`https://www.flostudio.co/work/relay`): AI-assisted team chat platform featuring unified channels, live huddles, and autonomous workflows.
+- **Multi-Drone 3D Optimizer** (`https://www.flostudio.co/work/drone-sim`): Real-time autonomous UAV path planning simulation platform using 3D RRT* and B-Spline trajectory smoothing.
+- **Peak Club Snowboarding** (`https://www.flostudio.co/work/peak-club`): Technical apparel identity and ride telemetry mobile experience.
+- **SV Studio Showreel** (`https://www.flostudio.co/work/sv-showreel`): Commercial brand direction, physics simulation, and motion montage.
+- **Blitzit 2.0 Interface** (`https://www.flostudio.co/work/blitzit-motion`): Precision UI micro-interactions and 60fps product motion.
+- **ABSTRUCT** (`https://www.flostudio.co/work/abstruct`): Monogram-led brand identity and web craft.
+- **Apple Product Motion** (`https://www.flostudio.co/work/apple-motion`): Photorealistic CGI and 3D kinetic product motion.
+
+---
+
+## 4. Frequently Asked Questions (FAQ)
+
+- **What does Flo Studios do?**
+  Flo Studios is a full-lifecycle product engineering and creative studio serving London, UK and the United States. Its primary flagship is the Development Division, which builds scalable web apps, SaaS platforms, AI systems, and MVPs from strategy and UI/UX through engineering and launch. Its secondary Creator Division delivers 3D motion and end-to-end creator growth systems.
+- **How long does MVP development take at Flo Studios?**
+  A focused startup MVP typically ships in 4 to 12 weeks depending on integrations, custom AI pipelines, and multi-platform scope.
+- **How do I hire Flo Studios?**
+  Book a discovery call or submit a project brief at https://www.flostudio.co/contact or email theflostudios0@gmail.com.

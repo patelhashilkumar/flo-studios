@@ -5,7 +5,7 @@ import { MOTION_REELS } from '../data/motionReels'
 import './Hero.css'
 
 const STATEMENT_WORDS = [
-  "A", "creative", "&", "tech", "studio", "built", "at", "the", "intersection", "of", "content", "and", "technical", "infrastructure."
+  "A", "product", "engineering", "&", "creative", "studio", "building", "scalable", "software", "first,", "backed", "by", "creator", "systems."
 ]
 
 const HERO_REELS = [
@@ -264,6 +264,7 @@ export default function Hero() {
               >
                 {word}
               </span>
+              {i < STATEMENT_WORDS.length - 1 ? ' ' : ''}
             </span>
           ))}
         </h2>

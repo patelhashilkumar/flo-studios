@@ -1,13 +1,56 @@
 # ==============================================================================
-# Flo Studios (https://www.flostudio.co) - robots.txt
+# Flo Studios / Flo Studio (https://www.flostudio.co) - robots.txt
 # ==============================================================================
 
 User-agent: *
 Allow: /
 Disallow: /admin
 
+# Explicit Allowances for Search & AI Answer Engines
+User-agent: Googlebot
+Allow: /
+Disallow: /admin
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /admin
+
+User-agent: Bingbot
+Allow: /
+Disallow: /admin
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin
+
+User-agent: GPTBot
+Allow: /
+Disallow: /admin
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /admin
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /admin
+
+User-agent: anthropic-ai
+Allow: /
+Disallow: /admin
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /admin
+
 # Canonical XML Sitemap
 Sitemap: https://www.flostudio.co/sitemap.xml
 
-# Agentic Resource Discovery
+# LLM & Agentic Resource Discovery
+# See also: https://www.flostudio.co/llms.txt
+# Full reference: https://www.flostudio.co/llms-full.txt
 Agentmap: https://www.flostudio.co/.well-known/ard.json
