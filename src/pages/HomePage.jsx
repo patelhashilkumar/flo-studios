@@ -8,7 +8,7 @@ import CapabilitiesSection from '../components/CapabilitiesSection'
 import PurposeSection from '../components/PurposeSection'
 import NewsSection from '../components/NewsSection'
 
-// Lazy-load the heavy 3D canvas (Three.js / React Three Fiber) below the fold with idle preloading
+// Lazy-load the heavy 3D canvas (Three.js / React Three Fiber) below the fold
 const loadWorkflowSection = () => import('../WorkflowSection')
 const WorkflowSection = lazy(loadWorkflowSection)
 
@@ -35,21 +35,6 @@ function DeferredWorkflowSection() {
   const containerRef = useRef(null)
 
   useEffect(() => {
-    // 1. Kick off network prefetch in idle time so Three.js bundle is cached in browser
-    //    before the user scrolls down to this section
-    const prefetch = () => {
-      loadWorkflowSection()
-    }
-    if (typeof window !== 'undefined' && 'requestIdleCallback' in window) {
-      const id = window.requestIdleCallback(prefetch, { timeout: 2500 })
-      return () => window.cancelIdleCallback(id)
-    } else {
-      const timer = setTimeout(prefetch, 1500)
-      return () => clearTimeout(timer)
-    }
-  }, [])
-
-  useEffect(() => {
     const node = containerRef.current
     if (!node) return
 
@@ -58,7 +43,7 @@ function DeferredWorkflowSection() {
       return
     }
 
-    // 2. High 1000px rootMargin triggers mount well ahead of entering viewport
+    // A 1000px rootMargin triggers mount well ahead of entering viewport
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {

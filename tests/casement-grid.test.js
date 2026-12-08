@@ -107,27 +107,12 @@ test('4. readCards parses video and image items with weights and links', () => {
   assert.equal(cards[1].videoMp4, '/reels/apple.mp4')
 })
 
-test('5. WorkSection embeds CasementGrid and provides activeFilter integration', () => {
-  const workSectionCode = fs.readFileSync(
-    path.join(repoRoot, 'src/components/WorkSection.jsx'),
-    'utf8'
-  )
-
-  assert.match(
-    workSectionCode,
-    /import CasementGrid from '\.\/CasementGrid'/,
-    'WorkSection must import CasementGrid'
-  )
-  assert.match(
-    workSectionCode,
-    /<CasementGrid[\s\S]+cards=\{casementCards\}/,
-    'WorkSection must render CasementGrid with casementCards'
-  )
-  assert.match(
-    workSectionCode,
-    /function hasWorkItemVideo\(item\)\s*\{\s*return Boolean\(item && \(item\.videoWebm \|\| item\.videoMp4 \|\| item\.video\)\)/,
-    'WorkSection must retain hasWorkItemVideo for regression safety'
-  )
+test('5. Homepage gallery connects project filters, case studies and playable reels', () => {
+  const source = fs.readFileSync(path.join(repoRoot, 'src/components/WorkSection.jsx'), 'utf8')
+  assert.ok(source.includes('<ProjectGallery key={activeFilter} items={items}'))
+  assert.ok(source.includes('WORK_ITEMS.filter(item => item.tags.includes(activeFilter))'))
+  assert.ok(source.includes('<Link to={current.href}'))
+  assert.ok(source.includes('<video controls playsInline preload="none"'))
 })
 
 test('6. Motion reels (Apple Product Motion, Blitzit 2.0 Interface) are categorized under Creator and excluded from Development', () => {

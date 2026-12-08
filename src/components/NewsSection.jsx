@@ -2,7 +2,7 @@ import { useRef, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { getAllBlogs } from '../data/blogsData'
+import { BLOG_SUMMARIES as allBlogs } from '../data/blogSummaries'
 import BlogCardArt from './BlogCardArt'
 import './NewsSection.css'
 
@@ -10,7 +10,6 @@ gsap.registerPlugin(ScrollTrigger)
 
 export default function NewsSection() {
   const sectionRef = useRef(null)
-  const allBlogs = getAllBlogs()
   const featuredBlogs = allBlogs.slice(0, 4)
 
   useEffect(() => {

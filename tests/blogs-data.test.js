@@ -92,7 +92,7 @@ test('2. ArticlePage and route wiring exist in App.jsx and LatestPage.jsx', () =
   assert.match(appJsx, /ArticlePage/, 'App.jsx must import ArticlePage')
 
   const latestJsx = fs.readFileSync(path.resolve('src/pages/LatestPage.jsx'), 'utf8')
-  assert.match(latestJsx, /getAllBlogs/, 'LatestPage must import and display editorial blogs')
+  assert.match(latestJsx, /BLOG_SUMMARIES/, 'LatestPage must import and display editorial blogs')
   assert.match(latestJsx, /to=\{`\/latest\/\$\{item\.slug\}`\}/, 'LatestPage cards must link to /latest/:slug')
 
   // Verify LatestPage contains zero Storyblok URLs

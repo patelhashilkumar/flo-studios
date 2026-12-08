@@ -1,16 +1,12 @@
-import { useState, useRef, useEffect, useMemo } from 'react'
+import { useState, useRef, useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { MOTION_REELS } from '../data/motionReels'
-import CasementGrid from './CasementGrid'
 import './WorkSection.css'
 
-gsap.registerPlugin(ScrollTrigger)
 
 const WORK_ITEMS = [
   {
-    title: 'C4Future — Carbon Intelligence',
+    title: 'C4Future ΓÇö Carbon Intelligence',
     slug: 'c4future',
     href: '/work/c4future',
     tags: ['development', 'product'],
@@ -28,7 +24,7 @@ const WORK_ITEMS = [
     category: 'Team Messaging',
     image: '/work/relay/relay-thumb.webp',
     metric: 'AI Workspace',
-    description: 'Team chat with a teammate built in — unified channel architecture, live huddles, and autonomous workflows.',
+    description: 'Team chat with a teammate built in ΓÇö unified channel architecture, live huddles, and autonomous workflows.',
     size: 'regular',
   },
   {
@@ -109,49 +105,75 @@ const FILTER_CATEGORIES = [
   { id: 'creator', label: 'Creator' },
 ]
 
-const FEATURED_LIMIT = 5
 
 function hasWorkItemVideo(item) {
   return Boolean(item && (item.videoWebm || item.videoMp4 || item.video))
 }
 
-export default function WorkSection() {
-  const [activeFilter, setActiveFilter] = useState('all')
-  const gridRef = useRef(null)
-  const headerRef = useRef(null)
+function ProjectGallery({ items }) {
+  const viewport = useRef(null)
+  const [active, setActive] = useState(0)
+  const current = items[active]
 
-  const casementCards = useMemo(() => {
-    // Audit work item video sources
-    WORK_ITEMS.forEach(hasWorkItemVideo)
-    if (activeFilter === 'all') {
-      return WORK_ITEMS.slice(0, FEATURED_LIMIT)
-    }
-    return WORK_ITEMS.filter((item) => item.tags.includes(activeFilter)).slice(0, FEATURED_LIMIT)
-  }, [activeFilter])
-
-  const gridHeight = 'clamp(880px, 92vh, 1200px)'
-  const gridMinHeight = 820
+  function selectProject(index) {
+    const panel = viewport.current.children[index]
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    viewport.current.scrollTo({ top: panel.offsetTop, behavior: reducedMotion ? 'instant' : 'smooth' })
+  }
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        headerRef.current,
-        { y: 35, opacity: 0 },
-        {
-          y: 0, opacity: 1, duration: 0.8, ease: 'power3.out',
-          scrollTrigger: { trigger: headerRef.current, start: 'top 85%' },
-        }
-      )
-
-    })
-    return () => ctx.revert()
+    const frame = viewport.current
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.intersectionRatio > 0.5) setActive(Number(entry.target.dataset.index))
+      }
+    }, { root: frame, threshold: 0.51 })
+    for (const panel of frame.children) observer.observe(panel)
+    return () => observer.disconnect()
   }, [])
+
+  return (
+    <div className="project-gallery">
+      <div>
+        <div className="project-gallery__stage" ref={viewport} tabIndex={0}
+          role="region" aria-label="Project previews" data-lenis-prevent>
+          {items.map((item, index) => (
+            <div key={item.slug} data-index={index} className="project-gallery__slide">
+              {index === active && hasWorkItemVideo(item) ? (
+                <video controls playsInline preload="none" poster={item.image} aria-label={item.title}>
+                  {item.videoWebm && <source src={item.videoWebm} type="video/webm" />}
+                  {item.videoMp4 && <source src={item.videoMp4} type="video/mp4" />}
+                </video>
+              ) : <img src={item.image} alt={item.title} loading="lazy" decoding="async" />}
+            </div>
+          ))}
+        </div>
+        <div className="project-gallery__caption" aria-live="polite">
+          <span>{current.category}</span>
+          {current.href && <Link to={current.href} aria-label={`View ${current.title} case study`}>View case study ↗</Link>}
+        </div>
+      </div>
+      <div className="project-gallery__index" role="group" aria-label="Choose a project">
+        {items.map((item, index) => (
+          <button key={item.slug} type="button" aria-pressed={active === index}
+            onClick={() => selectProject(index)}>
+            <small>{String(index + 1).padStart(2, '0')}</small>{item.title}
+          </button>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+export default function WorkSection() {
+  const [activeFilter, setActiveFilter] = useState('all')
+  const items = activeFilter === 'all' ? WORK_ITEMS : WORK_ITEMS.filter(item => item.tags.includes(activeFilter))
 
   return (
     <section className="work-section" id="proof-of-work">
       <div className="container">
         {/* Section Header */}
-        <div className="work-section__header" ref={headerRef}>
+        <div className="work-section__header">
           <div className="work-section__title-wrap">
             <h2 className="work-section__headline">
               Selected work across product engineering, AI systems, and motion.
@@ -159,15 +181,14 @@ export default function WorkSection() {
           </div>
 
           <div className="work-section__filter-bar">
-            <div className="work-section__filters" role="tablist" aria-label="Filter case studies">
+            <div className="work-section__filters" role="group" aria-label="Filter case studies">
               {FILTER_CATEGORIES.map((cat) => {
                 const isActive = activeFilter === cat.id
                 return (
                   <button
                     key={cat.id}
                     type="button"
-                    role="tab"
-                    aria-selected={isActive}
+                    aria-pressed={isActive}
                     className={`work-section__filter ${isActive ? 'work-section__filter--active' : ''}`}
                     onClick={() => setActiveFilter(cat.id)}
                   >
@@ -177,34 +198,12 @@ export default function WorkSection() {
               })}
             </div>
             <div className="work-section__filter-meta">
-              <span>{casementCards.length} Featured Works</span>
+              <span>{items.length} Featured Works</span>
             </div>
           </div>
         </div>
 
-        {/* CasementGrid Component Showcase */}
-        <div className="work-section__casement" ref={gridRef}>
-          <CasementGrid
-            cards={casementCards}
-            clickAction="lightbox"
-            playMode="hover"
-            heightMode="frame"
-            height={gridHeight}
-            minHeight={gridMinHeight}
-            gap={14}
-            radius={20}
-            hoverGrow={1}
-            reflowSpeed={0.35}
-            dimOthers={0.28}
-            hoverZoom={1.06}
-            captionMode="always"
-            showIndex={false}
-            showBadge={false}
-            showCategory={false}
-            shadeOpacity={0.82}
-            titleFontSize={32}
-          />
-        </div>
+        <ProjectGallery key={activeFilter} items={items} />
 
         {/* Footer Link */}
         <div className="work-section__cta">

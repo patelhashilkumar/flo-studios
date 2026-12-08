@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom'
 import gsap from 'gsap'
 import SEO from '../components/SEO'
 import BlogCardArt from '../components/BlogCardArt'
-import { getAllBlogs } from '../data/blogsData'
+import { BLOG_SUMMARIES as blogs } from '../data/blogSummaries'
 
 const pageV = {
   initial: { opacity: 0 },
@@ -14,7 +14,6 @@ const pageV = {
 
 export default function LatestPage() {
   const heroRef = useRef(null)
-  const blogs = getAllBlogs()
 
   useEffect(() => {
     const ctx = gsap.context(() => {

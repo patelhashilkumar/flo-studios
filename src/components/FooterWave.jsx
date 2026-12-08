@@ -51,6 +51,8 @@ export default function FooterWave({ dark: explicitDark }) {
     canvas.addEventListener('pointermove', onMove, { passive: true })
     canvas.addEventListener('pointerleave', onLeave, { passive: true })
 
+    const bottomEdge = []
+
     const draw = (now) => {
       const w = canvas.clientWidth
       const h = canvas.clientHeight
@@ -63,16 +65,16 @@ export default function FooterWave({ dark: explicitDark }) {
       // Three signature Flo wave ribbons: swell and taper, thickening under cursor
       for (let i = 0; i < 3; i++) {
         const y0 = h * (0.32 + 0.18 * i)
-        const top = []
-        const bottom = []
+        ctx.beginPath()
         for (let px = 0; px <= w + 8; px += 8) {
           const mid = y0 + Math.sin(px * 0.004 + t * 1.2 + i * 1.3) * 14 + Math.sin(px * 0.009 - t * 0.8 + i) * 6
           const swell = (0.5 + 0.5 * Math.sin(px * 0.006 - t * 1.5 + i * 2)) ** 2
           const dx = px - mouse.x
           const dy = mid - mouse.y
           const half = 1 + 10 * swell + 8 * Math.exp(-(dx * dx + dy * dy) / 12000)
-          top.push([px, mid - half])
-          bottom.push([px, mid + half])
+          if (px === 0) ctx.moveTo(px, mid - half)
+          else ctx.lineTo(px, mid - half)
+          bottomEdge[px / 8] = mid + half
         }
 
         ctx.fillStyle = currentDark
@@ -87,9 +89,9 @@ export default function FooterWave({ dark: explicitDark }) {
               'rgba(14, 14, 18, 0.18)',
             ][i]
 
-        ctx.beginPath()
-        top.forEach(([px, y], k) => (k ? ctx.lineTo(px, y) : ctx.moveTo(px, y)))
-        bottom.reverse().forEach(([px, y]) => ctx.lineTo(px, y))
+        for (let k = Math.floor((w + 8) / 8); k >= 0; k--) {
+          ctx.lineTo(k * 8, bottomEdge[k])
+        }
         ctx.fill()
       }
     }
