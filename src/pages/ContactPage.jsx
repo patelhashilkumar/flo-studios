@@ -122,8 +122,8 @@ export default function ContactPage() {
             <div className="contact-founder-card">
               <div className="contact-founder-header">
                 <div className="contact-founder-avatars">
-                  <img src="/images/founders/aman.jpg" alt="Aman Pal | Co-Founder" className="contact-founder-img" />
-                  <img src="/images/founders/mohit.jpg" alt="Mohit Ninama | Co-Founder" className="contact-founder-img contact-founder-img--overlap" />
+                  <img src="/images/founders/aman.webp" alt="Aman Pal | Co-Founder" className="contact-founder-img" />
+                  <img src="/images/founders/mohit.webp" alt="Mohit Ninama | Co-Founder" className="contact-founder-img contact-founder-img--overlap" />
                 </div>
                 <div className="contact-founder-meta">
                   <h2 className="contact-founder-names">Aman Pal & Mohit Ninama</h2>

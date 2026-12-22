@@ -13,14 +13,14 @@ const LEADERS = [
     role: 'Co-Founder',
     linkedin: 'https://www.linkedin.com/in/aman-pal-841bb2417/',
     initials: 'AP',
-    image: '/images/founders/aman.jpg'
+    image: '/images/founders/aman.webp'
   },
   {
     name: 'Mohit Ninama',
     role: 'Co-Founder',
     linkedin: 'https://www.linkedin.com/in/mohit-ninama-b64939402/',
     initials: 'MN',
-    image: '/images/founders/mohit.jpg'
+    image: '/images/founders/mohit.webp'
   }
 ]
 
@@ -31,9 +31,9 @@ const CONSTELLATION_CENTER = {
 
 const CONSTELLATION_AVATARS = [
   { id: 1, x: 26, y: 16, size: 28, img: 'https://a-us.storyblok.com/f/1004432/1282x1604/179f8beb3a/jackdecaluwe_insrument_cco_about_page.png/m/', alt: 'Creative Direction' },
-  { id: 2, x: 50, y: 11, size: 26, img: '/images/founders/aman.jpg', alt: 'Aman Pal' },
+  { id: 2, x: 50, y: 11, size: 26, img: '/images/founders/aman.webp', alt: 'Aman Pal' },
   { id: 3, x: 72, y: 14, size: 30, img: 'https://a-us.storyblok.com/f/1004432/1282x1604/f7881acef8/coryna-sorin-2.png/m/', alt: 'Operations' },
-  { id: 4, x: 38, y: 22, size: 22, img: '/images/founders/mohit.jpg', alt: 'Mohit Ninama' },
+  { id: 4, x: 38, y: 22, size: 22, img: '/images/founders/mohit.webp', alt: 'Mohit Ninama' },
   { id: 5, x: 60, y: 24, size: 28, img: 'https://a-us.storyblok.com/f/1004432/1282x1604/e5ec3755bd/tessa-baston.png/m/', alt: 'People & Culture' },
   { id: 6, x: 84, y: 18, size: 22, img: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80', alt: 'Strategy Lead' },
   { id: 7, x: 16, y: 22, size: 24, img: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&auto=format&fit=crop&q=80', alt: 'Design Engineer' },
@@ -53,13 +53,13 @@ const CONSTELLATION_AVATARS = [
   { id: 21, x: 26, y: 72, size: 26, img: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?w=100&auto=format&fit=crop&q=80', alt: 'Frontend Engineer' },
   { id: 22, x: 40, y: 70, size: 24, img: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&auto=format&fit=crop&q=80', alt: 'Strategy Director' },
   { id: 23, x: 58, y: 72, size: 26, img: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80', alt: 'Copywriter' },
-  { id: 24, x: 74, y: 68, size: 24, img: '/images/founders/aman.jpg', alt: 'Aman Pal' },
+  { id: 24, x: 74, y: 68, size: 24, img: '/images/founders/aman.webp', alt: 'Aman Pal' },
   { id: 25, x: 86, y: 76, size: 22, img: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=100&auto=format&fit=crop&q=80', alt: 'Designer' },
   { id: 26, x: 94, y: 74, size: 20, img: 'https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=100&auto=format&fit=crop&q=80', alt: 'Developer' },
   { id: 27, x: 34, y: 84, size: 24, img: 'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=100&auto=format&fit=crop&q=80', alt: 'Creative Director' },
   { id: 28, x: 48, y: 88, size: 26, img: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&auto=format&fit=crop&q=80', alt: 'QA Lead' },
   { id: 29, x: 66, y: 86, size: 28, img: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&auto=format&fit=crop&q=80', alt: 'Product Strategist' },
-  { id: 30, x: 78, y: 86, size: 22, img: '/images/founders/mohit.jpg', alt: 'Mohit Ninama' },
+  { id: 30, x: 78, y: 86, size: 22, img: '/images/founders/mohit.webp', alt: 'Mohit Ninama' },
   { id: 31, x: 22, y: 86, size: 20, img: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=100&auto=format&fit=crop&q=80', alt: 'Brand Designer' },
   { id: 32, x: 90, y: 88, size: 22, img: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&auto=format&fit=crop&q=80', alt: 'Motion Technologist' }
 ]

@@ -16,6 +16,8 @@ const HERO_REELS = [
     badge: 'APPLE MOTION',
     webmSrc: MOTION_REELS.apple.webm,
     mp4Src: MOTION_REELS.apple.mp4,
+    webmMobileSrc: MOTION_REELS.apple.webmMobile,
+    mp4MobileSrc: MOTION_REELS.apple.mp4Mobile,
     posterSrc: MOTION_REELS.apple.poster,
   },
   {
@@ -24,6 +26,8 @@ const HERO_REELS = [
     badge: 'BLITZIT 2.0',
     webmSrc: MOTION_REELS.blitzit.webm,
     mp4Src: MOTION_REELS.blitzit.mp4,
+    webmMobileSrc: MOTION_REELS.blitzit.webmMobile,
+    mp4MobileSrc: MOTION_REELS.blitzit.mp4Mobile,
     posterSrc: MOTION_REELS.blitzit.poster,
   },
   {
@@ -32,6 +36,8 @@ const HERO_REELS = [
     badge: 'SV SHOWCASE',
     webmSrc: MOTION_REELS.sv.webm,
     mp4Src: MOTION_REELS.sv.mp4,
+    webmMobileSrc: MOTION_REELS.sv.webmMobile,
+    mp4MobileSrc: MOTION_REELS.sv.mp4Mobile,
     posterSrc: MOTION_REELS.sv.poster,
   },
 ]
@@ -177,6 +183,8 @@ export default function Hero() {
               }
             }}
           >
+            {currentReel?.webmMobileSrc && <source src={currentReel.webmMobileSrc} type="video/webm" media="(max-width: 768px)" />}
+            {currentReel?.mp4MobileSrc && <source src={currentReel.mp4MobileSrc} type="video/mp4" media="(max-width: 768px)" />}
             {currentReel?.webmSrc && <source src={currentReel.webmSrc} type="video/webm" />}
             {currentReel?.mp4Src && <source src={currentReel.mp4Src} type="video/mp4" />}
             <track kind="captions" />
