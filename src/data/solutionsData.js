@@ -15,7 +15,7 @@ export const SOLUTIONS = {
     slug: 'digital-product-development',
     path: '/digital-product-development',
     division: '1. Development Division (Primary Flagship)',
-    title: 'Digital Product & Full-Stack Engineering Studio | Flo Studios (London & USA)',
+    title: 'Digital Product & Full-Stack Development | Flo Studios',
     description:
       'Flo Studios engineers full-stack SaaS platforms, web applications, mobile apps, and AI systems for venture-backed startups across London, UK and the United States with zero broken handoffs.',
     h1: 'Digital product engineering from architecture to scale.',
@@ -53,7 +53,7 @@ export const SOLUTIONS = {
     slug: 'ai-development',
     path: '/ai-development',
     division: '1. Development Division — AI Engineering',
-    title: 'AI Engineering, ML Systems & Agentic Products | Flo Studios (London & USA)',
+    title: 'AI Engineering & Agent Development | Flo Studios',
     description:
       'Flo Studios designs and ships production AI applications, RAG pipelines, XGBoost predictive models, and autonomous workflows for startups in London and the USA.',
     h1: 'Production AI systems engineered beyond thin wrappers.',
@@ -91,7 +91,7 @@ export const SOLUTIONS = {
     slug: 'mvp-development',
     path: '/mvp-development',
     division: '1. Development Division — Startup MVP Studio',
-    title: 'MVP Development Agency for Startups (London & USA) | Flo Studios',
+    title: 'MVP Development for Startups | Flo Studios',
     description:
       'Launch investor-ready software MVPs in 4–12 weeks. Flo Studios handles product strategy, UI/UX, full-stack engineering, QA, and launch for UK and US founders.',
     h1: 'Zero-to-one MVP engineering built to survive scale.',
@@ -129,7 +129,7 @@ export const SOLUTIONS = {
     slug: 'london',
     path: '/london',
     division: 'London, United Kingdom Studio',
-    title: 'London Software, AI & Product Engineering Studio | Flo Studios',
+    title: 'London Software & AI Product Studio | Flo Studios',
     description:
       'Based at Sugar House Ln, London E15 2QS — Flo Studios partners with UK startups and enterprises on full-stack web apps, AI systems, MVP builds, and brand motion.',
     h1: 'Product engineering and AI built in London.',
@@ -197,7 +197,7 @@ export const SOLUTIONS = {
     slug: 'creator-systems',
     path: '/creator-systems',
     division: '2. Creator Division (Secondary Division)',
-    title: 'Creator Division — Content Growth, 3D Motion & Studio Production | Flo Studios',
+    title: 'Creator Growth, 3D & Motion Production | Flo Studios',
     description:
       'Flo Studios secondary Creator Division builds 8-stage content growth systems, 3D CGI motion, and high-retention video production for creators and technology brands.',
     h1: 'High-retention creator systems and 3D motion craft.',

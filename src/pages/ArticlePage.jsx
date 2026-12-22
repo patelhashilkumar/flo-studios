@@ -2,6 +2,7 @@ import { useMemo, useEffect } from 'react'
 import { useParams, Link, Navigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import SEO from '../components/SEO'
+import { articleSeo } from '../data/seo'
 import BlogCardArt from '../components/BlogCardArt'
 import { getBlogBySlug, getRelatedBlogs, getAllBlogs } from '../data/blogsData'
 import './ArticlePage.css'
@@ -39,7 +40,7 @@ export default function ArticlePage() {
     '@type': 'Article',
     headline: post.title,
     description: post.excerpt,
-    datePublished: '2026-10-15T00:00:00Z',
+    datePublished: post.published,
     author: {
       '@type': 'Organization',
       name: 'Flo Studios',
@@ -65,8 +66,7 @@ export default function ArticlePage() {
       exit="exit"
     >
       <SEO
-        title={`${post.title} | Flo Studios`}
-        description={post.excerpt}
+        {...articleSeo(post)}
         canonicalUrl={`https://www.flostudio.co/latest/${post.slug}`}
         structuredData={articleSchema}
         breadcrumbs={[

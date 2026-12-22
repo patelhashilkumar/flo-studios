@@ -457,3 +457,24 @@
 .footer--dark .footer__wave-wrap {
   background-color: #000000;
 }
+
+.lg-footer__trap {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.lg-footer__form-note {
+  min-height: 1.5em;
+  margin: 10px 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: #55555e;
+}
+
+.lg-footer__form-note a { color: inherit; text-decoration: underline; }
+.footer--dark .lg-footer__form-note { color: #55555e; }

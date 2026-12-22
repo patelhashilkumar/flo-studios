@@ -2,6 +2,7 @@ import { useState, useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import SEO from '../components/SEO'
+import { solutionSeo } from '../data/seo'
 import { SOLUTIONS, SOLUTION_LIST, TECH_STACK } from '../data/solutionsData'
 import { CASE_STUDIES } from '../data/caseStudiesData'
 import './SolutionPage.css'
@@ -55,8 +56,7 @@ export default function SolutionPage({ slug }) {
   return (
     <motion.main className="solution-page" variants={pageV} initial="initial" animate="animate" exit="exit">
       <SEO
-        title={data.title}
-        description={data.description}
+        {...solutionSeo(data)}
         canonicalUrl={`https://www.flostudio.co${data.path}`}
         breadcrumbs={[
           { name: 'Home', url: '/' },

@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
+import { PAGE_SEO } from '../data/seo'
 
 export const CANONICAL_DOMAIN = 'https://www.flostudio.co'
 const DEFAULT_IMAGE = `${CANONICAL_DOMAIN}/og-image.jpg`
@@ -12,8 +13,8 @@ const DEFAULT_IMAGE = `${CANONICAL_DOMAIN}/og-image.jpg`
  * ══════════════════════════════════════════════════════════════════
  */
 export default function SEO({
-  title = 'Flo Studios — Product Engineering, AI & MVP Studio | London & USA',
-  description = "Flo Studios is a full-lifecycle product engineering and creative studio serving London, UK and the United States. Primary flagship: 1. Development Division (full-stack software, AI systems, UI/UX, MVP-to-scale with zero broken handoffs). Secondary: 2. Creator Division.",
+  title = PAGE_SEO['/'].title,
+  description = PAGE_SEO['/'].description,
   canonicalUrl,
   ogType = 'website',
   ogImage = DEFAULT_IMAGE,

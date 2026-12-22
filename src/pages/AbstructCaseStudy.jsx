@@ -3,6 +3,7 @@ import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { useRef, useEffect, useState } from 'react'
 import SEO from '../components/SEO'
+import { PAGE_SEO } from '../data/seo'
 import './AbstructCaseStudy.css'
 
 
@@ -277,8 +278,7 @@ export default function AbstructCaseStudy() {
   return (
     <motion.main className="abs" ref={rootRef} variants={pageFade} initial="initial" animate="animate" exit="exit">
       <SEO
-        title="ABSTRUCT | Construction Brand Identity | Flo Studios"
-        description="Flo Studios built a monogram-led identity for ABSTRUCT Construction in ivory, charcoal and signal red, applied from site hoardings to hard hats and digital."
+        {...PAGE_SEO['/work/abstruct']}
         canonicalUrl="https://www.flostudio.co/work/abstruct"
         breadcrumbs={[
           { name: 'Home', item: 'https://www.flostudio.co/', url: 'https://www.flostudio.co/' },

@@ -8,14 +8,26 @@ export default function Footer({ dark: explicitDark }) {
   const location = useLocation()
   const isDark = explicitDark !== undefined ? explicitDark : location.pathname === '/latest'
   const [email, setEmail] = useState('')
-  const [subscribed, setSubscribed] = useState(false)
+  const [trap, setTrap] = useState('')
+  const [status, setStatus] = useState('idle')
 
-  const handleSubscribe = (e) => {
+  const handleSubscribe = async (e) => {
     e.preventDefault()
-    if (email.trim()) {
-      setSubscribed(true)
+    if (status === 'sending') return
+    // Only bots fill the hidden field, so accept quietly and store nothing
+    if (trap) {
+      setStatus('done')
+      return
+    }
+    setStatus('sending')
+    try {
+      const { subscribeToNewsletter } = await import('../services/supabaseService')
+      await subscribeToNewsletter(email)
       setEmail('')
-      setTimeout(() => setSubscribed(false), 4000)
+      setStatus('done')
+    } catch (error) {
+      console.error('Newsletter sign-up failed:', error)
+      setStatus('error')
     }
   }
 
@@ -49,13 +61,35 @@ export default function Footer({ dark: explicitDark }) {
                   className="lg-footer__input"
                   placeholder="Enter your email..."
                   value={email}
-                  onChange={(e) => setEmail(e.target.value)}
+                  onChange={(e) => {
+                    setEmail(e.target.value)
+                    if (status !== 'sending') setStatus('idle')
+                  }}
+                  autoComplete="email"
+                  maxLength={254}
                   required
                 />
-                <button type="submit" className="lg-footer__submit-btn">
-                  {subscribed ? 'Subscribed ✓' : 'Subscribe →'}
+                <input
+                  type="text"
+                  name="company_website"
+                  className="lg-footer__trap"
+                  value={trap}
+                  onChange={(e) => setTrap(e.target.value)}
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                />
+                <button type="submit" className="lg-footer__submit-btn" disabled={status === 'sending'}>
+                  {{ idle: 'Subscribe →', sending: 'Sending…', done: 'Subscribed ✓', error: 'Try again' }[status]}
                 </button>
               </form>
+              <p className="lg-footer__form-note" role="status">
+                {status === 'done' && 'Thanks, you’re on the list.'}
+                {status === 'error' && 'That didn’t go through. Please try again in a moment.'}
+                {(status === 'idle' || status === 'sending') && (
+                  <>Occasional articles, no spam. See our <Link to="/privacy">privacy policy</Link>.</>
+                )}
+              </p>
             </div>
 
             {/* Column 1: Navigate */}

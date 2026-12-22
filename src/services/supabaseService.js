@@ -229,6 +229,18 @@ export async function createInquiry(payload = {}) {
 }
 
 /**
+ * Newsletter sign-ups are stored with the other enquiries, so they show up in the admin page
+ */
+export function subscribeToNewsletter(email) {
+  return createInquiry({
+    name: 'Newsletter subscriber',
+    email,
+    service: 'Newsletter',
+    message: 'Newsletter sign-up from the website footer.',
+  })
+}
+
+/**
  * Admin: Retrieve all contact inquiries
  */
 export async function getInquiries() {

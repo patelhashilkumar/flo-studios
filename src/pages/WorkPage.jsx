@@ -3,6 +3,7 @@ import { useState, useRef, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import SEO from '../components/SEO'
+import { PAGE_SEO } from '../data/seo'
 import { FEATURED_DUO_PAIRS, CATALOG_ITEMS } from '../data/workCatalog'
 import './WorkPage.css'
 
@@ -127,8 +128,7 @@ export default function WorkPage() {
   return (
     <main className="instrument-work-page">
       <SEO
-        title="Work | Flo Studios"
-        description="We create beautiful, functional, technology-forward work that elevates and unifies experiences across all brand surfaces."
+        {...PAGE_SEO['/work']}
         canonicalUrl="https://www.flostudio.co/work"
         breadcrumbs={[
           { name: 'Home', item: 'https://www.flostudio.co/', url: 'https://www.flostudio.co/' },

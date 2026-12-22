@@ -3,6 +3,7 @@ import { motion, useInView, useReducedMotion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { useRef, useEffect, useState } from 'react'
 import SEO from '../components/SEO'
+import { PAGE_SEO } from '../data/seo'
 import FloLogo from '../components/FloLogo'
 import './AboutPage.css'
 
@@ -24,52 +25,25 @@ const LEADERS = [
   }
 ]
 
-const CONSTELLATION_CENTER = {
-  img: 'https://a-us.storyblok.com/f/1004432/1282x1604/a9337ef144/laurel-burton.png/m/',
-  alt: 'Studio Lead'
-}
-
-const CONSTELLATION_AVATARS = [
-  { id: 1, x: 26, y: 16, size: 28, img: 'https://a-us.storyblok.com/f/1004432/1282x1604/179f8beb3a/jackdecaluwe_insrument_cco_about_page.png/m/', alt: 'Creative Direction' },
-  { id: 2, x: 50, y: 11, size: 26, img: '/images/founders/aman.webp', alt: 'Aman Pal' },
-  { id: 3, x: 72, y: 14, size: 30, img: 'https://a-us.storyblok.com/f/1004432/1282x1604/f7881acef8/coryna-sorin-2.png/m/', alt: 'Operations' },
-  { id: 4, x: 38, y: 22, size: 22, img: '/images/founders/mohit.webp', alt: 'Mohit Ninama' },
-  { id: 5, x: 60, y: 24, size: 28, img: 'https://a-us.storyblok.com/f/1004432/1282x1604/e5ec3755bd/tessa-baston.png/m/', alt: 'People & Culture' },
-  { id: 6, x: 84, y: 18, size: 22, img: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80', alt: 'Strategy Lead' },
-  { id: 7, x: 16, y: 22, size: 24, img: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&auto=format&fit=crop&q=80', alt: 'Design Engineer' },
-  { id: 8, x: 90, y: 12, size: 20, img: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=100&auto=format&fit=crop&q=80', alt: 'Product Designer' },
-  { id: 9, x: 10, y: 36, size: 26, img: 'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=100&auto=format&fit=crop&q=80', alt: 'Creative Technologist' },
-  { id: 10, x: 28, y: 34, size: 22, img: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&auto=format&fit=crop&q=80', alt: 'Technical Architect' },
-  { id: 11, x: 74, y: 30, size: 26, img: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=100&auto=format&fit=crop&q=80', alt: 'Brand Strategist' },
-  { id: 12, x: 88, y: 38, size: 24, img: 'https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=100&auto=format&fit=crop&q=80', alt: 'Full-Stack Engineer' },
-  { id: 13, x: 36, y: 40, size: 20, img: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&auto=format&fit=crop&q=80', alt: 'Motion Designer' },
-  { id: 14, x: 64, y: 42, size: 24, img: 'https://images.unsplash.com/photo-1488426862026-3ee34a7d66df?w=100&auto=format&fit=crop&q=80', alt: 'UI Designer' },
-  { id: 15, x: 18, y: 52, size: 26, img: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&auto=format&fit=crop&q=80', alt: '3D Artist' },
-  { id: 16, x: 30, y: 56, size: 22, img: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=100&auto=format&fit=crop&q=80', alt: 'Systems Architect' },
-  { id: 17, x: 68, y: 58, size: 24, img: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=100&auto=format&fit=crop&q=80', alt: 'Design Technologist' },
-  { id: 18, x: 82, y: 54, size: 28, img: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=100&auto=format&fit=crop&q=80', alt: 'Product Lead' },
-  { id: 19, x: 92, y: 60, size: 22, img: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=100&auto=format&fit=crop&q=80', alt: 'Engineer' },
-  { id: 20, x: 14, y: 68, size: 24, img: 'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=100&auto=format&fit=crop&q=80', alt: 'Visual Designer' },
-  { id: 21, x: 26, y: 72, size: 26, img: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?w=100&auto=format&fit=crop&q=80', alt: 'Frontend Engineer' },
-  { id: 22, x: 40, y: 70, size: 24, img: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&auto=format&fit=crop&q=80', alt: 'Strategy Director' },
-  { id: 23, x: 58, y: 72, size: 26, img: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80', alt: 'Copywriter' },
-  { id: 24, x: 74, y: 68, size: 24, img: '/images/founders/aman.webp', alt: 'Aman Pal' },
-  { id: 25, x: 86, y: 76, size: 22, img: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?w=100&auto=format&fit=crop&q=80', alt: 'Designer' },
-  { id: 26, x: 94, y: 74, size: 20, img: 'https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=100&auto=format&fit=crop&q=80', alt: 'Developer' },
-  { id: 27, x: 34, y: 84, size: 24, img: 'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=100&auto=format&fit=crop&q=80', alt: 'Creative Director' },
-  { id: 28, x: 48, y: 88, size: 26, img: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&auto=format&fit=crop&q=80', alt: 'QA Lead' },
-  { id: 29, x: 66, y: 86, size: 28, img: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&auto=format&fit=crop&q=80', alt: 'Product Strategist' },
-  { id: 30, x: 78, y: 86, size: 22, img: '/images/founders/mohit.webp', alt: 'Mohit Ninama' },
-  { id: 31, x: 22, y: 86, size: 20, img: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=100&auto=format&fit=crop&q=80', alt: 'Brand Designer' },
-  { id: 32, x: 90, y: 88, size: 22, img: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&auto=format&fit=crop&q=80', alt: 'Motion Technologist' }
+// The two founders, surrounded by the studio's own projects
+const CONSTELLATION = [
+  { x: 37, y: 47, size: 118, img: LEADERS[0].image, alt: 'Aman Pal, Co-Founder', founder: true },
+  { x: 63, y: 53, size: 118, img: LEADERS[1].image, alt: 'Mohit Ninama, Co-Founder', founder: true },
+  { x: 20, y: 18, size: 84, img: '/work/c4future/carbon-thumb.webp', alt: 'C4Future' },
+  { x: 50, y: 14, size: 66, img: '/work/abstruct/web/abstruct-thumb.webp', alt: 'ABSTRUCT' },
+  { x: 81, y: 20, size: 92, img: '/work/peak-club/peak-head.webp', alt: 'Peak Club' },
+  { x: 10, y: 48, size: 60, img: '/work/relay/relay-thumb.webp', alt: 'Relay' },
+  { x: 91, y: 49, size: 64, img: '/work/ember-salt/ember-fire.jpg', alt: 'Ember & Salt' },
+  { x: 18, y: 79, size: 92, img: '/work/drone-sim/dashboard.webp', alt: 'Multi-Drone 3D Path Optimizer' },
+  { x: 49, y: 85, size: 72, img: '/videos/blitzit-thumb.webp', alt: 'Blitzit 2.0' },
+  { x: 81, y: 80, size: 80, img: '/videos/sv-thumb.webp', alt: 'SV Studio Showreel' },
 ]
 
-const BUILD_WEEK_GRAPHIC = 'https://a-us.storyblok.com/f/1004432/1080x1080/fbdec33941/buildweek_logo_teaser_thumbnail.png/m/'
-
 const IMAGES = [
-  { src: 'https://a-us.storyblok.com/f/1004432/1348x1006/3d7c5fd107/about_page_image2.png/m/', alt: 'Flo Studios collaborative design exploration and creative strategy session' },
-  { src: 'https://a-us.storyblok.com/f/1004432/3840x2160/eb1d22feae/build-week-high-level.png/m/', alt: 'Flo Studios technical architecture and engineering build week sprint' },
-  { src: 'https://a-us.storyblok.com/f/1004432/2353x1568/6518a18c78/about_page_image1.png/m/', alt: 'Flo Studios creative direction and studio team workspace' },
+  { src: '/work/drone-sim/dashboard.webp', alt: 'Multi-Drone 3D Path Optimizer dashboard' },
+  { src: '/work/peak-club/peak-mockup.webp', alt: 'Peak Club brand and app mockups' },
+  { src: '/work/abstruct/web/hero.webp', alt: 'ABSTRUCT brand identity' },
+  { src: '/work/c4future/carbon-thumb.webp', alt: 'C4Future carbon intelligence platform' },
 ]
 
 const PILLARS = [
@@ -303,8 +277,7 @@ export default function AboutPage() {
   return (
     <motion.main className="about" ref={rootRef} variants={pageFade} initial="initial" animate="animate" exit="exit">
       <SEO
-        title="About Flo Studios | Development Division (Primary) & Creator Systems"
-        description="About Flo Studios: Our primary flagship is the Development Division, carrying products from idea to market as one accountable partner. Secondarily powering high-impact creator growth systems."
+        {...PAGE_SEO['/about']}
         canonicalUrl="https://www.flostudio.co/about"
         breadcrumbs={[
           { name: 'Home', item: 'https://www.flostudio.co/', url: 'https://www.flostudio.co/' },
@@ -325,7 +298,7 @@ export default function AboutPage() {
             </span>
           </h1>
           <p className="about__intro">
-            We pair creative direction with technical rigor to build brands, digital products, and motion systems that endure. Collaborating globally with industry pioneers including Google, Spotify, Electronic Arts, and ŌURA.
+            We pair creative direction with technical rigor to build brands, digital products, and motion systems that endure. Our work ranges from AI products like C4Future and Relay to brand systems for ABSTRUCT and Peak Club.
           </p>
           <Link to="/work" className="about__pill">Explore work →</Link>
         </div>
@@ -469,34 +442,22 @@ export default function AboutPage() {
           <div className="about-split__visual about__reveal">
             <div
               className={`about-constellation-card ${constellationPaused ? 'is-paused' : ''}`}
-              aria-label="Flo Studios collective team constellation"
+              aria-label="The founders of Flo Studios and the studio's projects"
             >
-              {/* Central Primary Portrait */}
-              <div className="about-constellation__center">
-                <img
-                  src={CONSTELLATION_CENTER.img}
-                  alt={CONSTELLATION_CENTER.alt}
-                  className="about-constellation__center-img"
-                  loading="lazy"
-                />
-              </div>
-
-              {/* Scattered Surrounding Avatars */}
-              {CONSTELLATION_AVATARS.map((avatar, idx) => (
+              {CONSTELLATION.map((node, idx) => (
                 <div
-                  key={avatar.id}
-                  className="about-constellation__node"
+                  key={node.alt}
+                  className={`about-constellation__node${node.founder ? ' about-constellation__node--founder' : ''}`}
                   style={{
-                    left: `${avatar.x}%`,
-                    top: `${avatar.y}%`,
-                    width: `${avatar.size}px`,
-                    height: `${avatar.size}px`,
-                    animationDelay: `${(idx * 0.18) % 3.6}s`,
+                    left: `${node.x}%`,
+                    top: `${node.y}%`,
+                    '--size': node.size,
+                    animationDelay: `${(idx * 0.36) % 3.6}s`,
                     animationDuration: `${3.8 + ((idx % 5) * 0.6)}s`
                   }}
-                  title={avatar.alt}
+                  title={node.alt}
                 >
-                  <img src={avatar.img} alt={avatar.alt} loading="lazy" />
+                  <img src={node.img} alt={node.alt} loading="lazy" />
                 </div>
               ))}
 
@@ -549,8 +510,8 @@ export default function AboutPage() {
                 {/* Studio Floor Photo */}
                 <div className="about-collage__item about-collage__item--photo-floor">
                   <img
-                    src="https://a-us.storyblok.com/f/1004432/2353x1568/6518a18c78/about_page_image1.png/m/"
-                    alt="Designers and technologists on the studio floor"
+                    src="/work/abstruct/web/billboard.jpg"
+                    alt="ABSTRUCT billboard"
                     loading="lazy"
                   />
                 </div>
@@ -565,8 +526,8 @@ export default function AboutPage() {
                 {/* Studio Timber Table Meeting */}
                 <div className="about-collage__item about-collage__item--photo-table">
                   <img
-                    src="https://a-us.storyblok.com/f/1004432/1348x1006/3d7c5fd107/about_page_image2.png/m/"
-                    alt="Studio cross-functional collaborative meeting"
+                    src="/work/peak-club/peak-mockup.webp"
+                    alt="Peak Club app and brand mockups"
                     loading="lazy"
                   />
                 </div>
@@ -574,8 +535,8 @@ export default function AboutPage() {
                 {/* Whiteboard / Architecture Sprint Board */}
                 <div className="about-collage__item about-collage__item--board">
                   <img
-                    src="https://a-us.storyblok.com/f/1004432/3840x2160/eb1d22feae/build-week-high-level.png/m/"
-                    alt="Technical architecture whiteboard roadmap"
+                    src="/work/drone-sim/dashboard.webp"
+                    alt="Drone path planning dashboard"
                     loading="lazy"
                   />
                 </div>
@@ -659,12 +620,11 @@ export default function AboutPage() {
               aria-label="Flo Winter 2027 Startup Directory card"
             >
               <div className="about-build-week__visual-wrap">
-                <img
-                  src={BUILD_WEEK_GRAPHIC}
-                  alt="Flo Winter 2027 Startup Directory"
-                  className="about-build-week__logo"
-                  loading="lazy"
-                />
+                <div className="about-build-week__mark">
+                  <FloLogo height="56px" color="#0e0e12" />
+                  <strong>Winter 2027</strong>
+                  <span>Startup Directory</span>
+                </div>
               </div>
 
               {/* Bottom Carousel Controls */}

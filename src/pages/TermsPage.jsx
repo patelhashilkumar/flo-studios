@@ -3,6 +3,7 @@ import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import SEO from '../components/SEO'
+import { PAGE_SEO } from '../data/seo'
 import './LegalPage.css'
 
 
@@ -20,8 +21,7 @@ export default function TermsPage() {
       exit="exit"
     >
       <SEO
-        title="Terms of Use | Flo Studios"
-        description="Flo Studios Terms of Use. Governing your access to and use of flostudio.co, intellectual property rights, and terms of service engagements."
+        {...PAGE_SEO['/terms']}
         canonicalUrl="https://www.flostudio.co/terms"
         breadcrumbs={[
           { name: 'Home', item: 'https://www.flostudio.co/', url: 'https://www.flostudio.co/' },

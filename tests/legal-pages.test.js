@@ -32,7 +32,7 @@ test('3. PrivacyPage renders all 12 compliance sections and official company con
   assert.match(privacyJsx, /3\.1 Careers Form/, 'Must include Section 3.1')
   assert.match(privacyJsx, /3\.2 Contact Form/, 'Must include Section 3.2')
   assert.match(privacyJsx, /3\.3 Website Analytics/, 'Must include Section 3.3')
-  assert.match(privacyJsx, /3\.4 Future Mailing List/, 'Must include Section 3.4')
+  assert.match(privacyJsx, /3\.4 Mailing List/, 'Must include Section 3.4')
   assert.match(privacyJsx, /4\. How We Store Your Data/, 'Must include Section 4')
   assert.match(privacyJsx, /5\. How Long We Keep Your Data/, 'Must include Section 5')
   assert.match(privacyJsx, /6\. Cookies/, 'Must include Section 6')

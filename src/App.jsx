@@ -1,6 +1,7 @@
 import { Suspense } from 'react'
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import { AnimatePresence } from 'framer-motion'
+import { Analytics } from '@vercel/analytics/react'
 import FocusLensNavbar from './components/FocusLensNavbar'
 import Footer from './components/Footer'
 import SmoothScroll from './components/SmoothScroll'
@@ -89,6 +90,7 @@ export default function App() {
         </AnimatePresence>
         {location.pathname !== '/admin' && <Footer />}
       </SmoothScroll>
+      {import.meta.env.PROD && location.pathname !== '/admin' && <Analytics />}
     </ErrorBoundary>
   )
 }

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useParams, Link, Navigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import SEO from '../components/SEO'
+import { caseStudySeo } from '../data/seo'
 import { CASE_STUDIES } from '../data/caseStudiesData'
 import './ProjectCaseStudy.css'
 
@@ -171,8 +172,7 @@ export default function ProjectCaseStudy() {
       }}
     >
       <SEO
-        title={`${project.title} | Case Study | Flo Studios`}
-        description={project.leadQuote || project.leadText}
+        {...caseStudySeo(project)}
         canonicalUrl={`https://www.flostudio.co/work/${project.slug}`}
         breadcrumbs={[
           { name: 'Home', item: 'https://www.flostudio.co/', url: 'https://www.flostudio.co/' },

@@ -5,6 +5,7 @@ import { DIVISIONS } from '../src/data/divisionsData.js'
 import { CASE_STUDIES } from '../src/data/caseStudiesData.js'
 import { BLOG_POSTS } from '../src/data/blogsData.js'
 import { SOLUTION_LIST, TECH_STACK } from '../src/data/solutionsData.js'
+import { PAGE_SEO, articleSeo, caseStudySeo, solutionSeo } from '../src/data/seo.js'
 
 const DIST_DIR = path.resolve('dist')
 const DOMAIN = 'https://www.flostudio.co'
@@ -168,9 +169,7 @@ export function buildRoutes() {
   const routes = [
     {
       path: '/',
-      title: 'Flo Studios — Product Engineering, AI & MVP Studio | London & USA',
-      description:
-        'Flo Studios is a full-lifecycle product engineering and creative studio serving London, UK and the United States. Primary flagship: 1. Development Division (full-stack software, AI systems, UI/UX, MVP-to-scale). Secondary: 2. Creator Division.',
+      ...PAGE_SEO['/'],
       bodyHtml: `${navHtml}<main>
         <h1>Flo Studios — A Product Engineering &amp; Creative Studio</h1>
         <p>A product engineering &amp; creative studio in London, UK serving UK &amp; United States startups — building scalable software first, backed by creator systems.</p>
@@ -204,9 +203,7 @@ export function buildRoutes() {
     },
     {
       path: '/services',
-      title: 'Services | 1. Development Division (Primary Flagship) & 2. Creator Division | Flo Studios',
-      description:
-        "Flo Studios' primary flagship is our 11-stage Development Division (product strategy, UI/UX, full-stack & AI engineering, QA, and launch), backed secondarily by our 8-stage Creator Division.",
+      ...PAGE_SEO['/services'],
       schemaGraph: [
         {
           '@type': 'BreadcrumbList',
@@ -293,9 +290,7 @@ export function buildRoutes() {
     },
     {
       path: '/work',
-      title: 'Work & Case Studies — AI, Full-Stack Products, 3D & Brand Systems | Flo Studios',
-      description:
-        'Explore Flo Studios client case studies across full-stack software, AI/ML platforms, 3D simulation, brand identity, and kinetic motion.',
+      ...PAGE_SEO['/work'],
       schemaGraph: [
         {
           '@type': 'BreadcrumbList',
@@ -327,9 +322,7 @@ export function buildRoutes() {
     },
     {
       path: '/about',
-      title: 'About Flo Studios — Leadership, Philosophy & Dual-Division Model | London & USA',
-      description:
-        'Meet Co-Founders Aman Pal and Mohit Ninama and learn how Flo Studios delivers end-to-end product engineering and creator growth for UK and US founders with zero broken handoffs.',
+      ...PAGE_SEO['/about'],
       schemaGraph: [
         {
           '@type': 'BreadcrumbList',
@@ -351,9 +344,7 @@ export function buildRoutes() {
     },
     {
       path: '/latest',
-      title: 'Latest Essays & Research — Product Lifecycle, AI & Creator Systems | Flo Studios',
-      description:
-        'Editorial essays and technical perspectives from Flo Studios on software product lifecycles, zero-handoff execution, design taste, and creator growth.',
+      ...PAGE_SEO['/latest'],
       schemaGraph: [
         {
           '@type': 'BreadcrumbList',
@@ -370,15 +361,12 @@ export function buildRoutes() {
     },
     {
       path: '/careers',
-      title: 'Careers at Flo Studios — Engineering, Design & Motion Roles',
-      description: 'Join Flo Studios across full-stack engineering, AI systems, UI/UX product design, and 3D motion.',
+      ...PAGE_SEO['/careers'],
       bodyHtml: `${navHtml}<main><h1>Careers at Flo Studios</h1><p>Explore engineering, product design, and creative roles at Flo Studios.</p></main>`,
     },
     {
       path: '/contact',
-      title: 'Contact Flo Studios — Book a Discovery Call or Start a Build | London & USA',
-      description:
-        'Partner with Flo Studios Development Division or Creator Division across London, UK and the United States. Book a discovery call or submit your project brief.',
+      ...PAGE_SEO['/contact'],
       schemaGraph: [
         {
           '@type': 'BreadcrumbList',
@@ -397,20 +385,17 @@ export function buildRoutes() {
     },
     {
       path: '/privacy',
-      title: 'Privacy Policy | Flo Studios',
-      description: 'Privacy Policy for Flo Studios (https://www.flostudio.co).',
+      ...PAGE_SEO['/privacy'],
       bodyHtml: `${navHtml}<main><h1>Privacy Policy — Flo Studios</h1></main>`,
     },
     {
       path: '/terms',
-      title: 'Terms of Use | Flo Studios',
-      description: 'Terms of Use for Flo Studios (https://www.flostudio.co).',
+      ...PAGE_SEO['/terms'],
       bodyHtml: `${navHtml}<main><h1>Terms of Use — Flo Studios</h1></main>`,
     },
     {
       path: '/work/abstruct',
-      title: 'ABSTRUCT — Brand Identity & Digital Craft Case Study | Flo Studios',
-      description: 'Monogram-led brand identity, visual system, and digital craft engineered by Flo Studios for ABSTRUCT.',
+      ...PAGE_SEO['/work/abstruct'],
       schemaGraph: [
         {
           '@type': 'BreadcrumbList',
@@ -434,8 +419,7 @@ export function buildRoutes() {
   for (const sol of SOLUTION_LIST) {
     routes.push({
       path: sol.path,
-      title: sol.title,
-      description: sol.description,
+      ...solutionSeo(sol),
       schemaGraph: [
         {
           '@type': 'BreadcrumbList',
@@ -488,8 +472,7 @@ export function buildRoutes() {
   for (const [slug, cs] of Object.entries(CASE_STUDIES)) {
     routes.push({
       path: `/work/${slug}`,
-      title: `${cs.title} — ${cs.discipline} | Flo Studios`,
-      description: cs.leadText || cs.leadQuote,
+      ...caseStudySeo(cs),
       schemaGraph: [
         {
           '@type': 'BreadcrumbList',
@@ -529,8 +512,7 @@ export function buildRoutes() {
     routes.push({
       path: `/latest/${post.slug}`,
       ogType: 'article',
-      title: `${post.title} | Flo Studios`,
-      description: post.excerpt || post.cardExcerpt,
+      ...articleSeo(post),
       schemaGraph: [
         {
           '@type': 'BreadcrumbList',
@@ -543,6 +525,7 @@ export function buildRoutes() {
         {
           '@type': 'Article',
           headline: post.title,
+          datePublished: post.published,
           description: post.excerpt || post.cardExcerpt,
           author: { '@type': 'Organization', name: post.author || 'Flo Studios' },
           publisher: { '@id': `${DOMAIN}/#organization` },

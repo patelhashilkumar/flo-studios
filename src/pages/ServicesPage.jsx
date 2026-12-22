@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react'
 import { motion } from 'framer-motion'
 import { Link, useSearchParams } from 'react-router-dom'
 import SEO from '../components/SEO'
+import { PAGE_SEO } from '../data/seo'
 import ServicesSection from '../components/ServicesSection'
 import { DIVISIONS, getDivisionById } from '../data/divisionsData'
 import { SOLUTION_LIST, TECH_STACK } from '../data/solutionsData'
@@ -104,8 +105,7 @@ export default function ServicesPage() {
   return (
     <motion.main className="services-page" variants={pageFade} initial="initial" animate="animate" exit="exit">
       <SEO
-        title="Services | Development Division (Primary Flagship) & Creator Systems | Flo Studios"
-        description="Flo Studios' primary flagship is our Development Division: partnering with venture-backed founders across the full 11-stage build lifecycle, from strategy, UI/UX, and engineering to launch with zero broken handoffs. Secondarily offering end-to-end Creator Division growth pipelines."
+        {...PAGE_SEO['/services']}
         canonicalUrl="https://www.flostudio.co/services"
         breadcrumbs={[
           { name: 'Home', item: 'https://www.flostudio.co/', url: 'https://www.flostudio.co/' },

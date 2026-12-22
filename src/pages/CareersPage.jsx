@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import gsap from 'gsap'
 import { getJobs, saveSubmission, loadJobsFromCloud } from '../services/adminStorage'
 import SEO from '../components/SEO'
+import { PAGE_SEO } from '../data/seo'
 import './CareersPage.css'
 
 
@@ -352,8 +353,7 @@ export default function CareersPage() {
       ref={heroRef}
     >
       <SEO
-        title={`Careers at Flo Studios | ${activeJob.title || 'Open Roles'}`}
-        description={`Explore career opportunities at Flo Studios. Currently hiring: ${activeJob.title || 'Creative and engineering roles'}. Join a studio pairing taste with engineering.`}
+        {...PAGE_SEO['/careers']}
         canonicalUrl="https://www.flostudio.co/careers"
         breadcrumbs={[
           { name: 'Home', item: 'https://www.flostudio.co/', url: 'https://www.flostudio.co/' },

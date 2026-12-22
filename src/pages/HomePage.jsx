@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
 import SEO from '../components/SEO'
+import { PAGE_SEO } from '../data/seo'
 import Hero from '../components/Hero'
 import WorkSection from '../components/WorkSection'
 import HomeServicesSpotlight from '../components/HomeServicesSpotlight'
@@ -18,8 +19,7 @@ export default function HomePage() {
   return (
     <motion.main variants={pageVariants} initial="initial" animate="animate" exit="exit">
       <SEO
-        title="Flo Studios — Product Engineering, AI & MVP Studio | London & USA"
-        description="Flo Studios is a full-lifecycle product engineering and creative studio serving London, UK and the United States. Primary flagship: 1. Development Division (full-stack software, AI systems, UI/UX, MVP-to-scale with zero broken handoffs). Secondary: 2. Creator Division."
+        {...PAGE_SEO['/']}
         canonicalUrl="https://www.flostudio.co/"
       />
       <Hero />

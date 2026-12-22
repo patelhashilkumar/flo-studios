@@ -3,6 +3,7 @@ import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import SEO from '../components/SEO'
+import { PAGE_SEO } from '../data/seo'
 import './LegalPage.css'
 
 
@@ -20,8 +21,7 @@ export default function PrivacyPage() {
       exit="exit"
     >
       <SEO
-        title="Privacy Policy | Flo Studios"
-        description="Flo Studios Privacy Policy. Explaining what personal data we collect, how we use and protect it in compliance with UK GDPR, EU GDPR, and applicable laws."
+        {...PAGE_SEO['/privacy']}
         canonicalUrl="https://www.flostudio.co/privacy"
         breadcrumbs={[
           { name: 'Home', item: 'https://www.flostudio.co/', url: 'https://www.flostudio.co/' },
@@ -34,7 +34,7 @@ export default function PrivacyPage() {
           <span className="legal-page__tag">LEGAL &amp; COMPLIANCE</span>
           <h1 className="legal-page__title">Privacy Policy</h1>
           <div className="legal-page__meta-bar">
-            <span className="legal-page__updated">Last updated: October 2026</span>
+            <span className="legal-page__updated">Last updated: December 2026</span>
             <div className="legal-page__switch-links">
               <span>Looking for terms?</span>
               <Link to="/terms" className="legal-page__switch-link">Terms of Use →</Link>
@@ -99,7 +99,8 @@ export default function PrivacyPage() {
               When you submit an enquiry through our Contact page, we collect the following information:
             </p>
             <ul className="legal-page__list">
-              <li>Email address</li>
+              <li>Name, email address and, if you choose to give it, phone number</li>
+              <li>The service you are interested in</li>
               <li>The nature or description of your enquiry, which may include details about a potential project or collaboration</li>
             </ul>
             <p>
@@ -108,18 +109,18 @@ export default function PrivacyPage() {
 
             <h3 className="legal-page__subsection-title">3.3 Website Analytics</h3>
             <p>
-              We use Google Analytics to collect anonymised data about how visitors use our website. This includes information such as pages visited, time spent on the site, general geographic location at a country or region level, device type, and referral source. This data is aggregated and does not identify you as an individual.
+              We use Vercel Web Analytics to understand how our website is used. It records information such as the pages viewed, the referring site, approximate location, and the type of browser and device. It does not use cookies, and it reports visits in aggregate so that we cannot identify you as an individual.
             </p>
             <p>
-              The lawful basis for this processing is our legitimate interest in understanding how our website is being used so that we can improve it. Google Analytics may use cookies to collect this data. You can opt out of Google Analytics tracking at any time by using the Google Analytics Optout Browser Add-on, available at{' '}
-              <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer" className="legal-page__link">
-                tools.google.com/dlpage/gaoptout
+              The lawful basis for this processing is our legitimate interest in understanding how our website is being used so that we can improve it. You can read more in{' '}
+              <a href="https://vercel.com/docs/analytics/privacy-policy" target="_blank" rel="noopener noreferrer" className="legal-page__link">
+                Vercel’s analytics privacy documentation
               </a>.
             </p>
 
-            <h3 className="legal-page__subsection-title">3.4 Future Mailing List</h3>
+            <h3 className="legal-page__subsection-title">3.4 Mailing List</h3>
             <p>
-              We intend to introduce a mailing list in the future through which visitors can subscribe to receive updates, articles, and communications from Flo Studios. When this is implemented, we will collect your email address for this purpose, and we will only send communications to individuals who have explicitly opted in. You will always have the right to unsubscribe. We will update this Privacy Policy at that point to reflect the specific details of how that data is collected and managed.
+              If you enter your email address in the sign-up form at the foot of our website, we store it so that we can send you occasional updates and articles from Flo Studios. The lawful basis for this is your consent. You can withdraw it at any time by emailing us, and we will remove your address from the list.
             </p>
           </section>
 
@@ -129,7 +130,7 @@ export default function PrivacyPage() {
               All personal data submitted through our website forms is stored securely in our internal database, hosted on Supabase. Supabase is a cloud-based database platform that employs industry-standard security measures including encryption at rest and in transit. Access to this database is restricted to authorised members of the Flo Studios team only.
             </p>
             <p>
-              We do not transfer your personal data to any third parties for storage, processing, or any other purpose, with the exception of Google Analytics as described in Section 3.3, which processes anonymised, aggregated data only.
+              We do not sell your personal data. We share it only with the providers that help us run this website: Supabase, which stores form submissions; Vercel, which hosts the website and provides the analytics described in Section 3.3; and Cal.com, which receives the details you enter if you book a call through our Contact page.
             </p>
             <p>
               As a UK-based company using a cloud infrastructure provider, some data may be stored on servers located outside the UK or EU. Where this is the case, we ensure that appropriate safeguards are in place in accordance with UK GDPR requirements, including reliance on standard contractual clauses or adequacy decisions where applicable.
@@ -148,14 +149,14 @@ export default function PrivacyPage() {
               Data submitted through the Contact Form will be retained for as long as is necessary to respond to your enquiry and to maintain a record of that communication, typically no longer than twenty-four months from the date of submission unless an ongoing business relationship is established, in which case your data will be retained for the duration of that relationship and for a reasonable period thereafter.
             </p>
             <p>
-              Analytics data collected through Google Analytics is retained in accordance with Google’s own data retention policies, which you can review in Google’s Privacy Policy.
+              Mailing list addresses are kept until you ask us to remove them. Analytics data is held by Vercel in aggregated form under its own retention policies.
             </p>
           </section>
 
           <section className="legal-page__section">
             <h2 className="legal-page__section-title">6. Cookies</h2>
             <p>
-              This website uses cookies in limited circumstances. A cookie is a small text file placed on your device when you visit a website. We use cookies in connection with Google Analytics to help us understand how visitors interact with our website. These are analytics cookies and do not identify you personally. No marketing, advertising, or tracking cookies are currently used on this website.
+              A cookie is a small text file placed on your device when you visit a website. We do not set analytics, marketing or advertising cookies. The booking calendar on our Contact page is provided by Cal.com, which may set cookies needed for it to work.
             </p>
             <p>
               You can control and manage cookies through your browser settings. Please note that disabling certain cookies may affect the functionality of some parts of this website. For more information about cookies and how to manage them, you can visit{' '}

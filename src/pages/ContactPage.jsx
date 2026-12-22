@@ -5,6 +5,7 @@ import { lazy, Suspense, useRef, useEffect, useState } from 'react'
 import gsap from 'gsap'
 import CalBookingWidget from '../components/CalBookingWidget'
 import SEO from '../components/SEO'
+import { PAGE_SEO } from '../data/seo'
 
 const MotionContactForm = lazy(() => import('../components/MotionContactForm'))
 
@@ -43,8 +44,7 @@ export default function ContactPage() {
   return (
     <motion.main className="contact-page" variants={pageFade} initial="initial" animate="animate" exit="exit" ref={heroRef}>
       <SEO
-        title="Contact Flo Studios | Start a Project"
-        description="Partner with Flo Studios founders. Direct 15-minute discovery calls or structured project briefs for our Development Division and Creator Division."
+        {...PAGE_SEO['/contact']}
         canonicalUrl="https://www.flostudio.co/contact"
         breadcrumbs={[
           { name: 'Home', item: 'https://www.flostudio.co/', url: 'https://www.flostudio.co/' },

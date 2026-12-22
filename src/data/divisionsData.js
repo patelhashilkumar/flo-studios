@@ -48,7 +48,6 @@ export const DIVISIONS = [
         discipline: 'Product Strategy',
         category: 'Discovery',
         location: 'Stage 01',
-        image: 'https://framerusercontent.com/images/mpNkv7vlfahUMsPEJwZ8bCRFoY.jpg',
         description:
           "We start by deeply understanding the founder's vision, goals, and constraints - translating a raw idea into clear product requirements, defined scope, and a shared understanding of what's being built and why.",
         desc: "We start by deeply understanding the founder's vision, goals, and constraints - translating a raw idea into clear product requirements, defined scope, and a shared understanding of what's being built and why.",
@@ -62,7 +61,6 @@ export const DIVISIONS = [
         discipline: 'Market Intelligence',
         category: 'Discovery',
         location: 'Stage 02',
-        image: 'https://framerusercontent.com/images/Tbt5OfH99FAPX0gTOTpdDgIvS0k.jpg',
         description:
           "Validating the idea against real market conditions and identifying the right technical approach - competitor analysis, user needs, and the technology choices that will actually support the product's goals at scale.",
         desc: "Validating the idea against real market conditions and identifying the right technical approach - competitor analysis, user needs, and the technology choices that will actually support the product's goals at scale.",
@@ -76,7 +74,6 @@ export const DIVISIONS = [
         discipline: 'Scoping & Setup',
         category: 'Discovery',
         location: 'Stage 03',
-        image: 'https://framerusercontent.com/images/hCsL2Fj3mIg4D4NKuTSE4ZX74lI.jpg',
         description:
           'Clear timelines, cost estimates, and a structured proposal - followed by formal project setup, so both sides start with full alignment on scope, deliverables, and expectations.',
         desc: 'Clear timelines, cost estimates, and a structured proposal - followed by formal project setup, so both sides start with full alignment on scope, deliverables, and expectations.',
@@ -90,7 +87,6 @@ export const DIVISIONS = [
         discipline: 'UI/UX Architecture',
         category: 'Design',
         location: 'Stage 04',
-        image: 'https://framerusercontent.com/images/6TNedQuYuRry5tCguhRkT7A2A.jpg',
         description:
           "Designing the product's interface and experience - wireframes through high-fidelity design - built around real user behavior, not just visual polish, ensuring the product is as usable as it is attractive.",
         desc: "Designing the product's interface and experience - wireframes through high-fidelity design - built around real user behavior, not just visual polish, ensuring the product is as usable as it is attractive.",
@@ -104,7 +100,6 @@ export const DIVISIONS = [
         discipline: 'Systems Engineering',
         category: 'Build',
         location: 'Stage 05',
-        image: 'https://framerusercontent.com/images/h0kj4w9Kv742dKw44nr7kdj4kBA.jpg',
         description:
           'Defining the technical foundation of the product - system architecture, tech stack, database design, and a clear development roadmap - before a single line of production code is written.',
         desc: 'Defining the technical foundation of the product - system architecture, tech stack, database design, and a clear development roadmap - before a single line of production code is written.',
@@ -118,7 +113,6 @@ export const DIVISIONS = [
         discipline: 'Full-Stack Build',
         category: 'Build',
         location: 'Stage 06',
-        image: 'https://framerusercontent.com/images/hUByl2uUdtAmQ8vWCUDiBj1pRLc.jpg',
         description:
           'Full-stack build of the product - web, app, or web app - executed against the architecture and design already agreed upon, with structured progress checkpoints throughout.',
         desc: 'Full-stack build of the product - web, app, or web app - executed against the architecture and design already agreed upon, with structured progress checkpoints throughout.',
@@ -132,7 +126,6 @@ export const DIVISIONS = [
         discipline: 'QA & Testing',
         category: 'Launch',
         location: 'Stage 07',
-        image: 'https://framerusercontent.com/images/emC6pcmjB7cWoT2kjdEQgwEM5E.jpg',
         description:
           'Rigorous testing across functionality, performance, security, and usability to catch issues before they reach real users - not an afterthought, but a dedicated phase.',
         desc: 'Rigorous testing across functionality, performance, security, and usability to catch issues before they reach real users - not an afterthought, but a dedicated phase.',
@@ -146,7 +139,6 @@ export const DIVISIONS = [
         discipline: 'Release Readiness',
         category: 'Launch',
         location: 'Stage 08',
-        image: 'https://framerusercontent.com/images/zafbjJHQ4CKtNULrFqONzgnF9J8.jpg',
         description:
           'Final readiness checks - performance optimization, environment setup, launch checklists, and contingency planning - to ensure the product goes live without surprises.',
         desc: 'Final readiness checks - performance optimization, environment setup, launch checklists, and contingency planning - to ensure the product goes live without surprises.',
@@ -160,7 +152,6 @@ export const DIVISIONS = [
         discipline: 'Production Launch',
         category: 'Launch',
         location: 'Stage 09',
-        image: 'https://framerusercontent.com/images/rBdJWX2roUxwTqeqATk7TUnaji0.jpg',
         description:
           'Managing the actual release of the product into the real world - deployment execution, monitoring, and hands-on support through the critical first moments of going live.',
         desc: 'Managing the actual release of the product into the real world - deployment execution, monitoring, and hands-on support through the critical first moments of going live.',
@@ -174,7 +165,6 @@ export const DIVISIONS = [
         discipline: 'Operations & Upkeep',
         category: 'Scale',
         location: 'Stage 10',
-        image: 'https://framerusercontent.com/images/cq4fbtwlLzMSkWzsrZOuJUPzQ.jpg',
         description:
           "Ongoing technical support, bug fixes, and system upkeep after launch - because a product's real test begins the moment users start using it.",
         desc: "Ongoing technical support, bug fixes, and system upkeep after launch - because a product's real test begins the moment users start using it.",
@@ -188,7 +178,6 @@ export const DIVISIONS = [
         discipline: 'Continuous Evolution',
         category: 'Scale',
         location: 'Stage 11',
-        image: 'https://framerusercontent.com/images/621kKqEkjtoC67BteNeK1pEJI.jpg',
         description:
           "Using real user data and performance insights to continuously refine and evolve the product - new features, performance improvements, and iteration based on what's actually happening in the market, not assumptions.",
         desc: "Using real user data and performance insights to continuously refine and evolve the product - new features, performance improvements, and iteration based on what's actually happening in the market, not assumptions.",
@@ -241,7 +230,6 @@ export const DIVISIONS = [
         discipline: 'Ideation & Format',
         category: 'Creative',
         location: 'Stage 01',
-        image: 'https://framerusercontent.com/images/mpNkv7vlfahUMsPEJwZ8bCRFoY.jpg',
         description:
           'We identify content ideas and formats aligned to the creator\'s niche, current audience behavior, and platform trends - not generic "content calendars," but ideas built to move that specific channel forward at its specific stage.',
         desc: 'We identify content ideas and formats aligned to the creator\'s niche, current audience behavior, and platform trends - not generic "content calendars," but ideas built to move that specific channel forward at its specific stage.',
@@ -255,7 +243,6 @@ export const DIVISIONS = [
         discipline: 'Script Architecture',
         category: 'Creative',
         location: 'Stage 02',
-        image: 'https://framerusercontent.com/images/Tbt5OfH99FAPX0gTOTpdDgIvS0k.jpg',
         description:
           "Structured scripts or talking-point frameworks (depending on the creator's style and platform) designed to maximize retention, hook strength, and message clarity from the first second. Structured as per the content style and needs of the channel and creator.",
         desc: "Structured scripts or talking-point frameworks (depending on the creator's style and platform) designed to maximize retention, hook strength, and message clarity from the first second. Structured as per the content style and needs of the channel and creator.",
@@ -269,7 +256,6 @@ export const DIVISIONS = [
         discipline: 'Visual Mapping',
         category: 'Production',
         location: 'Stage 03',
-        image: 'https://framerusercontent.com/images/hCsL2Fj3mIg4D4NKuTSE4ZX74lI.jpg',
         description:
           'Visual / shot planning that translates the script into a clear production roadmap, where every frame is meaningful and supports the end goal - ensuring the creator (or our production team) knows exactly what to shoot and how before cameras roll.',
         desc: 'Visual / shot planning that translates the script into a clear production roadmap, where every frame is meaningful and supports the end goal - ensuring the creator (or our production team) knows exactly what to shoot and how before cameras roll.',
@@ -283,7 +269,6 @@ export const DIVISIONS = [
         discipline: 'Narrative Cuts',
         category: 'Production',
         location: 'Stage 04',
-        image: 'https://framerusercontent.com/images/6TNedQuYuRry5tCguhRkT7A2A.jpg',
         description:
           "Full editing of raw footage into a polished final cut - pacing, cuts, visual style, and structure tailored to the platform and the creator's brand identity. All of it crafted using techniques ensured to work towards the motive",
         desc: "Full editing of raw footage into a polished final cut - pacing, cuts, visual style, and structure tailored to the platform and the creator's brand identity. All of it crafted using techniques ensured to work towards the motive",
@@ -297,7 +282,6 @@ export const DIVISIONS = [
         discipline: 'Audio & Sound',
         category: 'Production',
         location: 'Stage 05',
-        image: 'https://framerusercontent.com/images/h0kj4w9Kv742dKw44nr7kdj4kBA.jpg',
         description:
           'Audio mixing, sound effects, and music selection / integration to elevate production quality, keep viewers engaged throughout and create Depth in the videos.',
         desc: 'Audio mixing, sound effects, and music selection / integration to elevate production quality, keep viewers engaged throughout and create Depth in the videos.',
@@ -311,7 +295,6 @@ export const DIVISIONS = [
         discipline: 'Packaging & CTR',
         category: 'Packaging',
         location: 'Stage 06',
-        image: 'https://framerusercontent.com/images/hUByl2uUdtAmQ8vWCUDiBj1pRLc.jpg',
         description:
           "Thumbnails, titles, and cover art engineered specifically to drive click-through - informed by what's proven to work at the creator's current audience size and niche and crafted with precision by specialized designers.",
         desc: "Thumbnails, titles, and cover art engineered specifically to drive click-through - informed by what's proven to work at the creator's current audience size and niche and crafted with precision by specialized designers.",
@@ -325,7 +308,6 @@ export const DIVISIONS = [
         discipline: 'Channel Distribution',
         category: 'Distribution',
         location: 'Stage 07',
-        image: 'https://framerusercontent.com/images/emC6pcmjB7cWoT2kjdEQgwEM5E.jpg',
         description:
           'Strategic planning for how, when, and where content gets published across platforms (YouTube, Instagram, TikTok, etc.), including repurposing and format adaptation per platform. Preparations are made according to the Funnel made by the specialist to drive in the most accurate traffic.',
         desc: 'Strategic planning for how, when, and where content gets published across platforms (YouTube, Instagram, TikTok, etc.), including repurposing and format adaptation per platform. Preparations are made according to the Funnel made by the specialist to drive in the most accurate traffic.',
@@ -339,7 +321,6 @@ export const DIVISIONS = [
         discipline: 'Audience Analytics',
         category: 'Analytics',
         location: 'Stage 08',
-        image: 'https://framerusercontent.com/images/zafbjJHQ4CKtNULrFqONzgnF9J8.jpg',
         description:
           'Post-publish performance analysis - not just views and likes, but retention curves, audience behavior, and growth signals - feeding insights back into the next ideation cycle to keep the pipeline improving over time and the funnel is calibrated as per the needs.',
         desc: 'Post-publish performance analysis - not just views and likes, but retention curves, audience behavior, and growth signals - feeding insights back into the next ideation cycle to keep the pipeline improving over time and the funnel is calibrated as per the needs.',

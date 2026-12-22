@@ -4,6 +4,7 @@ import { useRef, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import gsap from 'gsap'
 import SEO from '../components/SEO'
+import { PAGE_SEO } from '../data/seo'
 import BlogCardArt from '../components/BlogCardArt'
 import { BLOG_SUMMARIES as blogs } from '../data/blogSummaries'
 
@@ -37,8 +38,7 @@ export default function LatestPage() {
       ref={heroRef}
     >
       <SEO
-        title="Latest Dispatches & Essays | Flo Studios"
-        description="Breaking news, insights, and articles from Flo Studios on digital product architecture, craft, and creator media engines."
+        {...PAGE_SEO['/latest']}
         canonicalUrl="https://www.flostudio.co/latest"
         breadcrumbs={[
           { name: 'Home', item: 'https://www.flostudio.co/', url: 'https://www.flostudio.co/' },

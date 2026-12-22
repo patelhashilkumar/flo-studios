@@ -257,7 +257,12 @@ export async function saveSubmission(entry = {}) {
     return newSubmission
   }
 
-  // Offline / unconfigured preview mode: persist metadata-only record to localStorage
+  // Saving only to the visitor's own browser would look like success while losing the enquiry
+  if (import.meta.env?.PROD) {
+    throw new Error('Enquiries cannot be delivered: the database is not configured.')
+  }
+
+  // Local preview without a database: keep a metadata-only copy in this browser
   const current = getSubmissions().filter((s) => s.id !== newSubmission.id)
   const storage = getStorage()
   if (storage) {
