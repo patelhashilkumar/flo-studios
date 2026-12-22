@@ -1,6 +1,6 @@
 # Flo Studios website
 
-The marketing site for [flostudio.co](https://www.flostudio.co): React 19 and Vite, with Supabase for enquiries and job applications, hosted on Vercel.
+The marketing site for [flostudio.co](https://www.flostudio.co): React 19, Vite, React Router, Framer Motion, GSAP and Three.js, with Supabase for enquiries and job applications, hosted on Vercel.
 
 ## Getting started
 
