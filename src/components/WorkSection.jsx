@@ -152,6 +152,7 @@ function ProjectGallery({ items }) {
     }
 
     const measure = () => {
+      if (!stage.current) return
       height = stage.current.offsetHeight
       metrics = stageMetrics(stage.current.offsetWidth, height)
       stage.current.style.setProperty('--card-w', `${metrics.cardWidth}px`)

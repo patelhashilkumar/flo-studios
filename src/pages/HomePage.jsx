@@ -1,72 +1,12 @@
-import { lazy, Suspense, useState, useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
 import SEO from '../components/SEO'
 import Hero from '../components/Hero'
 import WorkSection from '../components/WorkSection'
 import HomeServicesSpotlight from '../components/HomeServicesSpotlight'
 import CapabilitiesSection from '../components/CapabilitiesSection'
+import JourneySection from '../components/JourneySection'
 import PurposeSection from '../components/PurposeSection'
 import NewsSection from '../components/NewsSection'
-
-// Lazy-load the heavy 3D canvas (Three.js / React Three Fiber) below the fold
-const loadWorkflowSection = () => import('../WorkflowSection')
-const WorkflowSection = lazy(loadWorkflowSection)
-
-function WorkflowSkeleton() {
-  return (
-    <section className="workflow-section workflow-section--loading" aria-busy="true" aria-label="Loading interactive workflow">
-      <div className="workflow-ui">
-        <div className="workflow-header">
-          <h2 className="workflow-title">The Journey</h2>
-          <p className="workflow-desc">
-            How Flo Studios engineers digital products and cinematic motion from concept to global launch.
-          </p>
-        </div>
-      </div>
-      <div className="workflow-canvas-container workflow-skeleton-loader">
-        <div className="workflow-skeleton-pulse" />
-      </div>
-    </section>
-  )
-}
-
-function DeferredWorkflowSection() {
-  const [shouldRender, setShouldRender] = useState(() => typeof IntersectionObserver === 'undefined')
-  const containerRef = useRef(null)
-
-  useEffect(() => {
-    const node = containerRef.current
-    if (!node) return
-
-    if (typeof IntersectionObserver === 'undefined') return
-
-    // A 1000px rootMargin triggers mount well ahead of entering viewport
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setShouldRender(true)
-          observer.disconnect()
-        }
-      },
-      { rootMargin: '1000px 0px' }
-    )
-
-    observer.observe(node)
-    return () => observer.disconnect()
-  }, [])
-
-  return (
-    <div ref={containerRef}>
-      {shouldRender ? (
-        <Suspense fallback={<WorkflowSkeleton />}>
-          <WorkflowSection />
-        </Suspense>
-      ) : (
-        <WorkflowSkeleton />
-      )}
-    </div>
-  )
-}
 
 const pageVariants = {
   initial: { opacity: 0, y: 20 },
@@ -86,7 +26,7 @@ export default function HomePage() {
       <WorkSection />
       <HomeServicesSpotlight />
       <CapabilitiesSection />
-      <DeferredWorkflowSection />
+      <JourneySection />
       <PurposeSection />
       <NewsSection />
     </motion.main>

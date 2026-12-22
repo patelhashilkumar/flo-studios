@@ -27,15 +27,10 @@ test('1. Video preload optimization prevents massive multi-megabyte payload on i
   )
 })
 
-test('2. WorkflowSection 3D WebGL canvas is deferred via viewport proximity in HomePage', () => {
+test('2. Homepage ships no WebGL engine or lazy 3D section', () => {
   const homeCode = fs.readFileSync(path.join(repoRoot, 'src/pages/HomePage.jsx'), 'utf8')
-
-  // HomePage must use an IntersectionObserver or deferred sentinel before rendering WorkflowSection
-  assert.match(
-    homeCode,
-    /IntersectionObserver/,
-    'HomePage must use IntersectionObserver to defer mounting WorkflowSection until user scrolls'
-  )
+  assert.match(homeCode, /<JourneySection \/>/)
+  assert.ok(!/three|WorkflowSection|Canvas/i.test(homeCode), 'HomePage must not pull in a 3D engine')
 })
 
 test('3. Font loading does not block initial render', () => {
