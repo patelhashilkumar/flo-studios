@@ -1,8 +1,9 @@
-import { useEffect } from 'react'
+import { useLayoutEffect } from 'react'
 import Lenis from 'lenis'
 
 export default function SmoothScroll({ children }) {
-  useEffect(() => {
+  // Layout effect, so page components can subscribe to window.__lenis in their own effects
+  useLayoutEffect(() => {
     if (typeof window !== 'undefined' && 'scrollRestoration' in window.history) {
       window.history.scrollRestoration = 'manual'
     }

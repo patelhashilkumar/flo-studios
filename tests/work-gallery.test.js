@@ -1,5 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import fs from 'node:fs'
+import path from 'node:path'
 import { dwell, layoutCards, stageMetrics } from '../src/utils/workGalleryLayout.js'
 
 const metrics = stageMetrics(1280, 800)
@@ -40,4 +42,14 @@ test('5. Cards fit inside small and large stages', () => {
     assert.ok(m.centerX + m.cardWidth / 2 <= w, `${w}x${h} overflows`)
     assert.ok(m.cardHeight < h)
   }
+})
+
+test('6. Gallery is driven by GSAP in step with Lenis and stops drawing once unmounted', () => {
+  const read = (file) => fs.readFileSync(path.resolve(file), 'utf8')
+  const gallery = read('src/components/WorkSection.jsx')
+  assert.match(gallery, /scrub:/)
+  assert.ok(gallery.includes("lenis?.on('scroll', ScrollTrigger.update)"))
+  assert.ok(gallery.includes("lenis?.off('scroll', ScrollTrigger.update)"))
+  assert.match(gallery, /const draw = \(\) => \{[^}]*if \(!mounted\) return/, 'reverting GSAP on unmount must not touch cleared refs')
+  assert.match(read('src/components/SmoothScroll.jsx'), /useLayoutEffect\(/, 'Lenis must exist before page effects run')
 })

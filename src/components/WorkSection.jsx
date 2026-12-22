@@ -1,9 +1,13 @@
 import { useState, useRef, useEffect } from 'react'
 import { Link } from 'react-router-dom'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { MOTION_REELS } from '../data/motionReels'
 import { observeVisibility } from '../utils/observeVisibility'
 import { dwell, layoutCards, stageMetrics } from '../utils/workGalleryLayout'
 import './WorkSection.css'
+
+gsap.registerPlugin(ScrollTrigger)
 
 const WORK_ITEMS = [
   {
@@ -105,26 +109,26 @@ function ProjectGallery({ items }) {
   const track = useRef(null)
   const stage = useRef(null)
   const cursor = useRef(null)
+  const followCursor = useRef(null)
   const cards = useRef([])
   const names = useRef([])
   const [active, setActive] = useState(0)
   const [visible, setVisible] = useState(false)
   const [previewing, setPreviewing] = useState(-1)
 
-  // Drive card and name positions straight from page scroll, without React renders
+  // GSAP eases the gallery towards the page scroll; positions are written directly, without React renders
   useEffect(() => {
-    let frame = 0
-    const draw = () => {
-      frame = 0
-      const height = stage.current.offsetHeight
-      const metrics = stageMetrics(stage.current.offsetWidth, height)
-      const { cardWidth, cardHeight, centerX, compact } = metrics
-      const range = track.current.offsetHeight - height
-      const progress = range > 0 ? Math.min(1, Math.max(0, -track.current.getBoundingClientRect().top / range)) : 0
-      const position = dwell(progress * (items.length - 1))
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const state = { progress: 0 }
+    let mounted = true
+    let metrics
+    let height
 
-      stage.current.style.setProperty('--card-w', `${cardWidth}px`)
-      stage.current.style.setProperty('--card-h', `${cardHeight}px`)
+    const draw = () => {
+      // Reverting the tween on unmount renders it once more, after React has cleared the refs
+      if (!mounted) return
+      const { cardWidth, cardHeight, centerX, compact } = metrics
+      const position = dwell(state.progress * (items.length - 1))
 
       layoutCards(items.length, position, metrics).forEach((card, i) => {
         const el = cards.current[i]
@@ -146,16 +150,47 @@ function ProjectGallery({ items }) {
       }
       setActive(Math.round(position))
     }
-    const schedule = () => { frame ||= requestAnimationFrame(draw) }
 
-    draw()
-    window.addEventListener('scroll', schedule, { passive: true })
-    const resize = new ResizeObserver(schedule)
+    const measure = () => {
+      height = stage.current.offsetHeight
+      metrics = stageMetrics(stage.current.offsetWidth, height)
+      stage.current.style.setProperty('--card-w', `${metrics.cardWidth}px`)
+      stage.current.style.setProperty('--card-h', `${metrics.cardHeight}px`)
+      draw()
+    }
+    measure()
+
+    const ctx = gsap.context(() => {
+      gsap.to(state, {
+        progress: 1,
+        ease: 'none',
+        onUpdate: draw,
+        scrollTrigger: {
+          trigger: track.current,
+          start: 'top top',
+          end: 'bottom bottom',
+          scrub: reducedMotion ? true : 0.5,
+        },
+      })
+      followCursor.current = {
+        x: gsap.quickTo(cursor.current, 'x', { duration: 0.35, ease: 'power3' }),
+        y: gsap.quickTo(cursor.current, 'y', { duration: 0.35, ease: 'power3' }),
+      }
+    })
+
+    // Update ScrollTrigger in the same frame Lenis moves the page
+    const lenis = window.__lenis
+    lenis?.on('scroll', ScrollTrigger.update)
+
+    const resize = new ResizeObserver(measure)
     resize.observe(stage.current)
+    document.fonts?.ready.then(() => { if (mounted) ScrollTrigger.refresh() })
+
     return () => {
-      cancelAnimationFrame(frame)
-      window.removeEventListener('scroll', schedule)
+      mounted = false
+      lenis?.off('scroll', ScrollTrigger.update)
       resize.disconnect()
+      ctx.revert()
     }
   }, [items])
 
@@ -182,12 +217,17 @@ function ProjectGallery({ items }) {
 
   function moveCursor(event) {
     const box = stage.current.getBoundingClientRect()
-    cursor.current.style.transform = `translate3d(${event.clientX - box.left}px, ${event.clientY - box.top}px, 0)`
+    const x = event.clientX - box.left
+    const y = event.clientY - box.top
+    // Appear at the pointer on entry, then trail it smoothly
+    const entering = event.type === 'pointerenter'
+    followCursor.current?.x(x, entering ? x : undefined)
+    followCursor.current?.y(y, entering ? y : undefined)
   }
 
   return (
     <div className="project-gallery" ref={track} style={{ '--steps': items.length - 1 }}>
-      <div className="project-gallery__stage" ref={stage} onPointerMove={moveCursor}>
+      <div className="project-gallery__stage" ref={stage} onPointerEnter={moveCursor} onPointerMove={moveCursor}>
         <div className="project-gallery__index" role="group" aria-label="Choose a project">
           {items.map((item, index) => (
             <button key={item.slug} type="button" ref={(el) => { names.current[index] = el }}
