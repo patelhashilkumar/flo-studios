@@ -1,3 +1,4 @@
+import { pageFade } from '../utils/pageTransitions'
 import { useState, useRef, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import gsap from 'gsap'
@@ -5,11 +6,6 @@ import { getJobs, saveSubmission, loadJobsFromCloud } from '../services/adminSto
 import SEO from '../components/SEO'
 import './CareersPage.css'
 
-const pageV = {
-  initial: { opacity: 0 },
-  animate: { opacity: 1, transition: { duration: 0.5 } },
-  exit: { opacity: 0, transition: { duration: 0.3 } }
-}
 
 const DEFAULT_REGION_OPTIONS = [
   { value: '', label: 'Select Region' },
@@ -349,7 +345,7 @@ export default function CareersPage() {
   return (
     <motion.main
       className="careers-page"
-      variants={pageV}
+      variants={pageFade}
       initial="initial"
       animate="animate"
       exit="exit"

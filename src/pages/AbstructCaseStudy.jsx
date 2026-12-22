@@ -1,14 +1,10 @@
+import { pageFade } from '../utils/pageTransitions'
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { useRef, useEffect, useState } from 'react'
 import SEO from '../components/SEO'
 import './AbstructCaseStudy.css'
 
-const pageV = {
-  initial: { opacity: 0 },
-  animate: { opacity: 1, transition: { duration: 0.5 } },
-  exit: { opacity: 0, transition: { duration: 0.3 } },
-}
 
 const IMG = '/work/abstruct/web/'
 const RAW = '/work/abstruct/'
@@ -22,11 +18,11 @@ const PALETTE = [
 ]
 
 const VARIANTS = [
-  { name: 'Primary', src: 'logo-colored.png', bg: '#111111' },
-  { name: 'Reversed', src: 'logo-white.png', bg: '#C31C18' },
-  { name: 'Mono black', src: 'logo-black.png', bg: '#EBE5DC' },
-  { name: 'Horizontal', src: 'logo-horizontal.png', bg: '#111111', wide: true },
-  { name: 'Vertical', src: 'logo-vertical.png', bg: '#111111' },
+  { name: 'Primary', src: 'logo-colored.webp', bg: '#111111' },
+  { name: 'Reversed', src: 'logo-white.webp', bg: '#C31C18' },
+  { name: 'Mono black', src: 'logo-black.webp', bg: '#EBE5DC' },
+  { name: 'Horizontal', src: 'logo-horizontal.webp', bg: '#111111', wide: true },
+  { name: 'Vertical', src: 'logo-vertical.webp', bg: '#111111' },
 ]
 
 const LINES = [
@@ -95,8 +91,8 @@ function PaletteMotion() {
 
 // Two typographic voices from the supplied specimen, kept apart: the light alphabet, and the heavy and regular display lines
 const SPECIMENS = [
-  { src: 'type-light.png', label: 'Light', note: 'Wide, airy capitals for wordmarks and small print', alt: 'Neue Grostek light alphabet, A to Z', cls: 'abs__tm-light' },
-  { src: 'type-heavy.png', label: 'Heavy & regular', note: 'Tight, heavy headlines with a regular companion line', alt: 'Aa 123 in heavy weight above Neue Grostek in regular weight', cls: 'abs__tm-heavy' },
+  { src: 'type-light.webp', label: 'Light', note: 'Wide, airy capitals for wordmarks and small print', alt: 'Neue Grostek light alphabet, A to Z', cls: 'abs__tm-light' },
+  { src: 'type-heavy.webp', label: 'Heavy & regular', note: 'Tight, heavy headlines with a regular companion line', alt: 'Aa 123 in heavy weight above Neue Grostek in regular weight', cls: 'abs__tm-heavy' },
 ]
 function TypeMotion() {
   return (
@@ -181,7 +177,7 @@ function BeamScene() {
     }
     const onScroll = () => {
       target = readTarget()
-      if (!raf) raf = requestAnimationFrame(tick)
+      if (!raf && target !== cur) raf = requestAnimationFrame(tick)
     }
     target = readTarget()
     cur = target
@@ -195,13 +191,13 @@ function BeamScene() {
     <section className="abs__beam" data-theme="light" aria-label="We build trust" ref={secRef}>
       <div className="abs__beam-stick">
         <figure className="abs__beam-fig" ref={figRef} role="img" aria-label="We build trust. A hand-drawn steel beam is lowered by a crane onto two beams, sparks fly, and the words land.">
-          <span className="abs__layer" ref={lRef}><img src={RAW + 'beams-left.png'} alt="" decoding="async" /></span>
-          <span className="abs__layer" ref={rRef}><img src={RAW + 'beams-right.png'} alt="" decoding="async" /></span>
-          <span className="abs__layer abs__rope" ref={ropeRef}><img src={RAW + 'beams-rope.png'} alt="" decoding="async" /></span>
-          <span className="abs__layer" ref={asmRef}><img src={RAW + 'beams-asm.png'} alt="" decoding="async" /></span>
-          <span className="abs__layer" ref={w1Ref}><img src={RAW + 'beams-we.png'} alt="" decoding="async" /></span>
-          <span className="abs__layer" ref={w2Ref}><img src={RAW + 'beams-build.png'} alt="" decoding="async" /></span>
-          <span className="abs__layer" ref={w3Ref}><img src={RAW + 'beams-trust.png'} alt="" decoding="async" /></span>
+          <span className="abs__layer" ref={lRef}><img src={RAW + 'beams-left.webp'} alt="" loading="lazy" decoding="async" /></span>
+          <span className="abs__layer" ref={rRef}><img src={RAW + 'beams-right.webp'} alt="" loading="lazy" decoding="async" /></span>
+          <span className="abs__layer abs__rope" ref={ropeRef}><img src={RAW + 'beams-rope.webp'} alt="" loading="lazy" decoding="async" /></span>
+          <span className="abs__layer" ref={asmRef}><img src={RAW + 'beams-asm.webp'} alt="" loading="lazy" decoding="async" /></span>
+          <span className="abs__layer" ref={w1Ref}><img src={RAW + 'beams-we.webp'} alt="" loading="lazy" decoding="async" /></span>
+          <span className="abs__layer" ref={w2Ref}><img src={RAW + 'beams-build.webp'} alt="" loading="lazy" decoding="async" /></span>
+          <span className="abs__layer" ref={w3Ref}><img src={RAW + 'beams-trust.webp'} alt="" loading="lazy" decoding="async" /></span>
           <span className="abs__spark abs__spark--l" aria-hidden="true">{SPARKS.map((a) => <i key={a} style={{ '--a': `${a}deg` }} />)}</span>
           <span className="abs__spark abs__spark--r" aria-hidden="true">{SPARKS.map((a) => <i key={a} style={{ '--a': `${a}deg` }} />)}</span>
         </figure>
@@ -215,7 +211,7 @@ function PhonePanel({ kind, tap }) {
   if (kind === 'hero') {
     return (
       <div className="abs__pn abs__pn--hero">
-        <img className="abs__pn-logo" src={RAW + 'logo-white.png'} alt="" />
+        <img className="abs__pn-logo" src={RAW + 'logo-white.webp'} alt="" />
         <p className="abs__pn-h">Spaces that last</p>
         <p className="abs__pn-p">Construction solutions for a stronger tomorrow.</p>
         <span className={`abs__pn-go abs__pn-go--${tap}`}>→</span>
@@ -226,7 +222,7 @@ function PhonePanel({ kind, tap }) {
   if (kind === 'services') {
     return (
       <div className="abs__pn abs__pn--light">
-        <img className="abs__pn-logo abs__pn-logo--sm" src={RAW + 'logo-black.png'} alt="" />
+        <img className="abs__pn-logo abs__pn-logo--sm" src={RAW + 'logo-black.webp'} alt="" />
         <p className="abs__pn-k">Our services</p>
         {['Residential', 'Commercial', 'Project management'].map((t) => <p className="abs__pn-row" key={t}>{t}<span>→</span></p>)}
         <img className="abs__pn-card abs__pn-card--s" src={IMG + 'billboard.jpg'} alt="" />
@@ -244,7 +240,7 @@ function PhonePanel({ kind, tap }) {
   }
   return (
     <div className="abs__pn abs__pn--red">
-      <img className="abs__pn-logo" src={RAW + 'logo-white.png'} alt="" />
+      <img className="abs__pn-logo" src={RAW + 'logo-white.webp'} alt="" />
       <p className="abs__pn-h abs__pn-h--bold">Let&rsquo;s build a stronger tomorrow.</p>
       <span className="abs__pn-btn">Get a quote<i className="abs__pn-go--cta" /></span>
     </div>
@@ -279,7 +275,7 @@ export default function AbstructCaseStudy() {
   }, [])
 
   return (
-    <motion.main className="abs" ref={rootRef} variants={pageV} initial="initial" animate="animate" exit="exit">
+    <motion.main className="abs" ref={rootRef} variants={pageFade} initial="initial" animate="animate" exit="exit">
       <SEO
         title="ABSTRUCT | Construction Brand Identity | Flo Studios"
         description="Flo Studios built a monogram-led identity for ABSTRUCT Construction in ivory, charcoal and signal red, applied from site hoardings to hard hats and digital."
@@ -316,7 +312,7 @@ export default function AbstructCaseStudy() {
         <span className="abs__curtain" aria-hidden="true" />
         <h1 className="sr-only">ABSTRUCT Construction: building stability, shaping the future</h1>
         <div className="abs__intro-mark">
-          <img src={RAW + 'logo-black.png'} alt="ABSTRUCT Construction monogram" fetchPriority="high" />
+          <img src={RAW + 'logo-black.webp'} alt="ABSTRUCT Construction monogram" fetchPriority="high" />
         </div>
         <p className="abs__scroll" aria-hidden="true"><span>Scroll</span><i /></p>
       </section>
@@ -455,7 +451,7 @@ export default function AbstructCaseStudy() {
               <p className="abs__status"><b>9:41</b><span className="abs__status-ic"><i /><i /><i /></span></p>
               <i className="abs__glint" />
             </div>
-            <img className="abs__frame-img" src={RAW + 'phone-frame.png'} alt="ABSTRUCT mobile site playing inside a phone: Spaces that last, services, work, and a call to action" loading="lazy" decoding="async" />
+            <img className="abs__frame-img" src={RAW + 'phone-frame.webp'} alt="ABSTRUCT mobile site playing inside a phone: Spaces that last, services, work, and a call to action" loading="lazy" decoding="async" />
           </div>
         </div>
       </section>

@@ -31,17 +31,14 @@ function WorkflowSkeleton() {
 }
 
 function DeferredWorkflowSection() {
-  const [shouldRender, setShouldRender] = useState(false)
+  const [shouldRender, setShouldRender] = useState(() => typeof IntersectionObserver === 'undefined')
   const containerRef = useRef(null)
 
   useEffect(() => {
     const node = containerRef.current
     if (!node) return
 
-    if (typeof IntersectionObserver === 'undefined') {
-      setShouldRender(true)
-      return
-    }
+    if (typeof IntersectionObserver === 'undefined') return
 
     // A 1000px rootMargin triggers mount well ahead of entering viewport
     const observer = new IntersectionObserver(

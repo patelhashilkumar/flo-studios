@@ -6,15 +6,12 @@ import './WorkSection.css'
 
 const WORK_ITEMS = [
   {
-    title: 'C4Future ΓÇö Carbon Intelligence',
+    title: 'C4Future - Carbon Intelligence',
     slug: 'c4future',
     href: '/work/c4future',
     tags: ['development', 'product'],
     category: 'Climate AI',
     image: '/work/c4future/carbon-thumb.webp',
-    metric: 'Carbon Intelligence',
-    description: 'Estimate, explain, and compare product lifecycle emissions before production with XGBoost and TreeSHAP.',
-    size: 'hero',
   },
   {
     title: 'Relay Collaboration Platform',
@@ -23,9 +20,6 @@ const WORK_ITEMS = [
     tags: ['development', 'product'],
     category: 'Team Messaging',
     image: '/work/relay/relay-thumb.webp',
-    metric: 'AI Workspace',
-    description: 'Team chat with a teammate built in ΓÇö unified channel architecture, live huddles, and autonomous workflows.',
-    size: 'regular',
   },
   {
     title: 'SV Studio Showreel',
@@ -35,9 +29,6 @@ const WORK_ITEMS = [
     image: MOTION_REELS.sv.poster,
     videoWebm: MOTION_REELS.sv.webm,
     videoMp4: MOTION_REELS.sv.mp4,
-    metric: 'Direction & Animation',
-    description: 'Commercial brand direction, tactile physics simulation, and studio showreel montage.',
-    size: 'large',
   },
   {
     title: 'Blitzit 2.0 Interface',
@@ -47,9 +38,6 @@ const WORK_ITEMS = [
     image: MOTION_REELS.blitzit.poster,
     videoWebm: MOTION_REELS.blitzit.webm,
     videoMp4: MOTION_REELS.blitzit.mp4,
-    metric: 'App & Micro-Interactions',
-    description: 'Precision interaction design, spatial soundscapes, and fluid 60fps micro-interactions.',
-    size: 'large',
   },
   {
     title: 'ABSTRUCT',
@@ -58,10 +46,6 @@ const WORK_ITEMS = [
     tags: ['creator', 'brand'],
     category: 'Brand Identity',
     image: '/work/abstruct/web/abstruct-thumb.webp',
-    bgColor: '#c31c18',
-    metric: 'Construction Identity',
-    description: 'Monogram-led identity, visual system, and digital craft for a modern construction architecture firm.',
-    size: 'regular',
   },
   {
     title: 'Apple Product Motion',
@@ -71,9 +55,6 @@ const WORK_ITEMS = [
     image: MOTION_REELS.apple.poster,
     videoWebm: MOTION_REELS.apple.webm,
     videoMp4: MOTION_REELS.apple.mp4,
-    metric: 'CGI & 3D Motion',
-    description: 'Photorealistic CGI rendering, fluid dynamics, and 3D kinetic product motion.',
-    size: 'large',
   },
   {
     title: 'Peak Club Snowboarding',
@@ -82,9 +63,6 @@ const WORK_ITEMS = [
     tags: ['creator', 'brand', 'product'],
     category: 'Alpine Apparel & Telemetry',
     image: '/work/peak-club/peak-head.webp',
-    metric: 'Alpine Collective',
-    description: 'Dynamic apparel identity, brand visual system, mobile app mockups, and winter campaign branding.',
-    size: 'regular',
   },
   {
     title: 'Ember & Salt',
@@ -93,9 +71,6 @@ const WORK_ITEMS = [
     tags: ['creator', 'brand'],
     category: 'Hospitality & Dining',
     image: '/work/ember-salt/ember-fire.jpg',
-    metric: 'Open-Fire Hearth',
-    description: 'Seasonal open-fire dining experience inspired by land, sea, and flame.',
-    size: 'regular',
   },
 ]
 

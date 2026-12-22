@@ -36,9 +36,10 @@ test('2. WorkPage JSX renders edge-to-edge wordmark, Instrument Serif intro, and
     'Renders verbatim Instrument intro headline'
   )
 
+  const catalog = fs.readFileSync(path.resolve('src/data/workCatalog.js'), 'utf8')
   // Asymmetric duo rows (65/35 & 35/65)
-  assert.ok(code.includes("layout: 'wide-narrow'"), 'Renders wide-narrow asymmetric duo rows')
-  assert.ok(code.includes("layout: 'narrow-wide'"), 'Renders narrow-wide asymmetric duo rows')
+  assert.ok(catalog.includes("layout: 'wide-narrow'"), 'Renders wide-narrow asymmetric duo rows')
+  assert.ok(catalog.includes("layout: 'narrow-wide'"), 'Renders narrow-wide asymmetric duo rows')
 
   // Outro manifesto
   assert.ok(

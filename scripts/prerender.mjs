@@ -28,6 +28,9 @@ function renderRouteHtml(template, route) {
   const ogImage = route.ogImage || DEFAULT_OG_IMAGE
 
   let html = template
+  if (route.path !== '/') {
+    html = html.replace(/<link\b[^>]*href="\/videos\/apple-thumb\.webp"[^>]*>/g, '')
+  }
   html = replaceTag(html, /<title>[\s\S]*?<\/title>/i, `<title>${escHtml(route.title)}</title>`)
   html = replaceTag(
     html,

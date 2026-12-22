@@ -1,14 +1,10 @@
+import { legalPageTransition } from '../utils/pageTransitions'
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import SEO from '../components/SEO'
 import './LegalPage.css'
 
-const pageV = {
-  initial: { opacity: 0, y: 12 },
-  animate: { opacity: 1, y: 0, transition: { duration: 0.4, ease: [0.16, 1, 0.3, 1] } },
-  exit: { opacity: 0, transition: { duration: 0.2 } },
-}
 
 export default function PrivacyPage() {
   useEffect(() => {
@@ -18,7 +14,7 @@ export default function PrivacyPage() {
   return (
     <motion.main
       className="legal-page"
-      variants={pageV}
+      variants={legalPageTransition}
       initial="initial"
       animate="animate"
       exit="exit"

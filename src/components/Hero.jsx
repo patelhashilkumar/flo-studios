@@ -1,3 +1,4 @@
+import { observeVisibility } from '../utils/observeVisibility'
 import { useState, useRef, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import gsap from 'gsap'
@@ -89,34 +90,7 @@ export default function Hero() {
     const target = videoCardRef.current
     if (!target) return
 
-    let isIntersecting = true
-    const updateVisibility = () => {
-      const isVisible = typeof document !== 'undefined' && !document.hidden && isIntersecting
-      setIsInView(isVisible)
-    }
-
-    let observer = null
-    if (typeof IntersectionObserver !== 'undefined') {
-      observer = new IntersectionObserver(
-        ([entry]) => {
-          isIntersecting = Boolean(entry?.isIntersecting)
-          updateVisibility()
-        },
-        { threshold: 0 }
-      )
-      observer.observe(target)
-    }
-
-    if (typeof document !== 'undefined') {
-      document.addEventListener('visibilitychange', updateVisibility)
-    }
-
-    return () => {
-      if (observer) observer.disconnect()
-      if (typeof document !== 'undefined') {
-        document.removeEventListener('visibilitychange', updateVisibility)
-      }
-    }
+    return observeVisibility(target, setIsInView)
   }, [])
 
   useEffect(() => {

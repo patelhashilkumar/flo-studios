@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import {
   getSubmissions,
@@ -207,50 +207,48 @@ export default function AdminPage() {
   useEffect(() => {
     logout() // Purge any legacy localStorage auth tokens
 
-    const initAuthAndData = async () => {
-      if (!isSupabaseConfigured()) {
-        setUnlocked(false)
-        setAdminUser(null)
-        return
-      }
-      const { session, user } = await getAdminSession()
-      if (session && user && isAuthorizedAdminUser(user)) {
-        setUnlocked(true)
-        setAdminUser(user)
-        const [cloudSubs, cloudJobs] = await Promise.all([
-          loadSubmissionsFromCloud(),
-          loadJobsFromCloud()
-        ])
-        setSubmissions(Array.isArray(cloudSubs) ? cloudSubs : [])
-        setJobs(Array.isArray(cloudJobs) ? cloudJobs : [])
-      } else {
-        setUnlocked(false)
-        setAdminUser(null)
+    let active = true
+    let receivedAuthEvent = false
+    const applySession = (user) => {
+      const authorized = Boolean(user && isAuthorizedAdminUser(user))
+      setUnlocked(authorized)
+      setAdminUser(authorized ? user : null)
+      if (!authorized) {
+        setSubmissions([])
+        setJobs([])
       }
     }
 
-    initAuthAndData()
-
-    // Listen to Supabase Auth state transitions
-    const { data: authListener } = onAuthChange((event, session) => {
-      if (session?.user && isAuthorizedAdminUser(session.user)) {
-        setUnlocked(true)
-        setAdminUser(session.user)
-        loadSubmissionsFromCloud().then((res) => setSubmissions(Array.isArray(res) ? res : []))
-        loadJobsFromCloud().then((res) => setJobs(Array.isArray(res) ? res : []))
-      } else if (event === 'SIGNED_OUT' || !session) {
-        setUnlocked(false)
-        setAdminUser(null)
-        setSubmissions([])
-      }
+    if (isSupabaseConfigured()) {
+      getAdminSession().then(({ session, user }) => {
+        if (active && !receivedAuthEvent) applySession(session ? user : null)
+      })
+    }
+    const { data: authListener } = onAuthChange((_event, session) => {
+      receivedAuthEvent = true
+      if (active) applySession(session?.user)
     })
 
     return () => {
+      active = false
       if (authListener?.subscription?.unsubscribe) {
         authListener.subscription.unsubscribe()
       }
     }
   }, [])
+
+  // Session restoration, sign-in and token refresh can all report the same user.
+  const adminId = adminUser?.id
+  useEffect(() => {
+    if (!adminId) return
+    let active = true
+    Promise.all([loadSubmissionsFromCloud(), loadJobsFromCloud()]).then(([entries, postings]) => {
+      if (!active) return
+      setSubmissions(Array.isArray(entries) ? entries : [])
+      setJobs(Array.isArray(postings) ? postings : [])
+    })
+    return () => { active = false }
+  }, [adminId])
 
   // Listen to live storage mutations only while unlocked
   useEffect(() => {
@@ -300,12 +298,6 @@ export default function AdminPage() {
       if (!error && data?.session && isAuthorizedAdminUser(user)) {
         setUnlocked(true)
         setAdminUser(user)
-        const [cloudSubs, cloudJobs] = await Promise.all([
-          loadSubmissionsFromCloud(),
-          loadJobsFromCloud()
-        ])
-        setSubmissions(Array.isArray(cloudSubs) ? cloudSubs : [])
-        setJobs(Array.isArray(cloudJobs) ? cloudJobs : [])
         setIsSubmittingAuth(false)
         return
       }
@@ -479,37 +471,31 @@ export default function AdminPage() {
   }
 
   // Filtered dataset for Inquiries
-  const filteredSubmissions = submissions.filter((item) => {
-    // Tab filter
-    if (activeTab === 'message' && item.type !== 'message') return false
-    if (activeTab === 'job' && item.type !== 'job') return false
-    if (activeTab === 'starred' && !item.starred) return false
+  const filteredSubmissions = useMemo(() => {
+    const query = searchQuery.trim() ? searchQuery.toLowerCase() : ''
+    return submissions.filter(item => {
+      if (activeTab === 'message' && item.type !== 'message') return false
+      if (activeTab === 'job' && item.type !== 'job') return false
+      if (activeTab === 'starred' && !item.starred) return false
+      if (statusFilter !== 'all' && item.status !== statusFilter) return false
+      if (!query) return true
+      return [item.name, item.email, item.role, item.service, item.message || item.coverNote]
+        .some(value => value?.toLowerCase().includes(query))
+    })
+  }, [submissions, activeTab, statusFilter, searchQuery])
 
-    // Status dropdown filter
-    if (statusFilter !== 'all' && item.status !== statusFilter) return false
-
-    // Search query
-    if (searchQuery.trim()) {
-      const q = searchQuery.toLowerCase()
-      const matchName = item.name?.toLowerCase().includes(q)
-      const matchEmail = item.email?.toLowerCase().includes(q)
-      const matchRole = item.role?.toLowerCase().includes(q)
-      const matchService = item.service?.toLowerCase().includes(q)
-      const matchContent = (item.message || item.coverNote || '').toLowerCase().includes(q)
-      return matchName || matchEmail || matchRole || matchService || matchContent
+  const { messageCount, jobCount, newCount, starredCount } = useMemo(() => {
+    const counts = { messageCount: 0, jobCount: 0, newCount: 0, starredCount: 0 }
+    for (const item of submissions) {
+      if (item?.type === 'message') counts.messageCount++
+      if (item?.type === 'job') counts.jobCount++
+      if (item?.status === 'new') counts.newCount++
+      if (item?.starred) counts.starredCount++
     }
-
-    return true
-  })
-
-  // KPI Calculations
-  const safeSubmissions = Array.isArray(submissions) ? submissions : []
+    return counts
+  }, [submissions])
   const safeJobs = Array.isArray(jobs) ? jobs : []
-  const totalCount = safeSubmissions.length
-  const messageCount = safeSubmissions.filter((s) => s?.type === 'message').length
-  const jobCount = safeSubmissions.filter((s) => s?.type === 'job').length
-  const newCount = safeSubmissions.filter((s) => s?.status === 'new').length
-  const starredCount = safeSubmissions.filter((s) => s?.starred).length
+  const totalCount = submissions.length
   const activeJobsCount = safeJobs.filter((j) => j?.status === 'active').length
 
   /* ═══════════════════════════════════════════════════
@@ -853,7 +839,7 @@ export default function AdminPage() {
 
             <div className="admin-jobs-grid">
               {safeJobs.map((job) => {
-                const jobCandidateCount = safeSubmissions.filter(
+                const jobCandidateCount = submissions.filter(
                   (s) => s?.type === 'job' && (s?.jobId === job?.id || s?.role === job?.title)
                 ).length
                 return (

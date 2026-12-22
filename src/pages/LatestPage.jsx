@@ -1,3 +1,4 @@
+import { pageFade } from '../utils/pageTransitions'
 import { motion } from 'framer-motion'
 import { useRef, useEffect } from 'react'
 import { Link } from 'react-router-dom'
@@ -6,11 +7,6 @@ import SEO from '../components/SEO'
 import BlogCardArt from '../components/BlogCardArt'
 import { BLOG_SUMMARIES as blogs } from '../data/blogSummaries'
 
-const pageV = {
-  initial: { opacity: 0 },
-  animate: { opacity: 1, transition: { duration: 0.5 } },
-  exit: { opacity: 0, transition: { duration: 0.3 } },
-}
 
 export default function LatestPage() {
   const heroRef = useRef(null)
@@ -34,7 +30,7 @@ export default function LatestPage() {
   return (
     <motion.main
       className="latest-page"
-      variants={pageV}
+      variants={pageFade}
       initial="initial"
       animate="animate"
       exit="exit"

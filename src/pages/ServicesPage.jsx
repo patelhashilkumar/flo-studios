@@ -1,3 +1,4 @@
+import { pageFade } from '../utils/pageTransitions'
 import { useMemo, useState } from 'react'
 import { motion } from 'framer-motion'
 import { Link, useSearchParams } from 'react-router-dom'
@@ -23,11 +24,6 @@ const SERVICE_FAQS = [
   },
 ]
 
-const pageV = {
-  initial: { opacity: 0 },
-  animate: { opacity: 1, transition: { duration: 0.5 } },
-  exit: { opacity: 0, transition: { duration: 0.3 } },
-}
 
 export default function ServicesPage() {
   const [searchParams] = useSearchParams()
@@ -106,7 +102,7 @@ export default function ServicesPage() {
   )
 
   return (
-    <motion.main className="services-page" variants={pageV} initial="initial" animate="animate" exit="exit">
+    <motion.main className="services-page" variants={pageFade} initial="initial" animate="animate" exit="exit">
       <SEO
         title="Services | Development Division (Primary Flagship) & Creator Systems | Flo Studios"
         description="Flo Studios' primary flagship is our Development Division: partnering with venture-backed founders across the full 11-stage build lifecycle, from strategy, UI/UX, and engineering to launch with zero broken handoffs. Secondarily offering end-to-end Creator Division growth pipelines."
@@ -117,7 +113,6 @@ export default function ServicesPage() {
         ]}
         schema={servicesSchema}
       />
-
 
       {/* Interactive Two-Division Services Engine */}
       <ServicesSection defaultDivision={initialDivision} id="services-divisions" />

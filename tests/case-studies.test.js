@@ -1,3 +1,5 @@
+import { FEATURED_DUO_PAIRS, CATALOG_ITEMS } from '../src/data/workCatalog.js'
+import { observeVideoPlayback } from '../src/utils/observeVisibility.js'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
@@ -82,43 +84,17 @@ test('4. App.jsx registers /work/:slug and WorkPage links point to internal case
   assert.ok(appSrc.includes('path="/work/:slug"'), 'App.jsx must route /work/:slug')
   assert.ok(appSrc.includes('ProjectCaseStudy'), 'App.jsx must import and use ProjectCaseStudy')
 
-  const workPageSrc = fs.readFileSync(path.join(rootDir, 'src/pages/WorkPage.jsx'), 'utf-8')
-  assert.ok(workPageSrc.includes("href: '/work/drone-sim'"), 'WorkPage must link to /work/drone-sim')
-  assert.ok(workPageSrc.includes("href: '/work/c4future'"), 'WorkPage must link to /work/c4future')
-  assert.ok(workPageSrc.includes("href: '/work/ember-salt'"), 'WorkPage must link to /work/ember-salt')
-  assert.ok(workPageSrc.includes("href: '/work/relay'"), 'WorkPage must link to /work/relay')
-  assert.ok(workPageSrc.includes("href: '/work/peak-club'"), 'WorkPage must link to /work/peak-club')
-  assert.ok(workPageSrc.includes("href: '/work/apple-motion'"), 'WorkPage must link to /work/apple-motion')
-  assert.ok(workPageSrc.includes("href: '/work/blitzit-motion'"), 'WorkPage must link to /work/blitzit-motion')
-  assert.ok(workPageSrc.includes("href: '/work/sv-showreel'"), 'WorkPage must link to /work/sv-showreel')
+  for (const slug of EXPECTED_SLUGS) {
+    assert.ok(CATALOG_ITEMS.some(item => item.href === '/work/' + slug), slug)
+  }
 })
 
 test('5. Projects do not repeat across duo showcase rows or catalog lists', () => {
-  const workPageSrc = fs.readFileSync(path.join(rootDir, 'src/pages/WorkPage.jsx'), 'utf-8')
-
-  // Extract FEATURED_DUO_PAIRS block
-  const duoBlockMatch = workPageSrc.match(/const FEATURED_DUO_PAIRS = \[([\s\S]*?)\]\n\n\/\/ Catalog/m)
-  assert.ok(duoBlockMatch, 'FEATURED_DUO_PAIRS block must exist')
-  const duoHrefs = [...duoBlockMatch[1].matchAll(/href:\s*'([^']+)'/g)].map((m) => m[1])
-  const uniqueDuoHrefs = new Set(duoHrefs)
-  assert.strictEqual(
-    uniqueDuoHrefs.size,
-    duoHrefs.length,
-    `Featured duo showcase has duplicate projects: ${duoHrefs.filter((e, i, a) => a.indexOf(e) !== i)}`
-  )
-  assert.strictEqual(duoHrefs.length, 9, 'All 9 unique projects must be in the featured duo rows')
-
-  // Extract CATALOG_ITEMS block
-  const catalogBlockMatch = workPageSrc.match(/const CATALOG_ITEMS = \[([\s\S]*?)\]/m)
-  assert.ok(catalogBlockMatch, 'CATALOG_ITEMS block must exist')
-  const catalogHrefs = [...catalogBlockMatch[1].matchAll(/href:\s*'([^']+)'/g)].map((m) => m[1])
-  const uniqueCatalogHrefs = new Set(catalogHrefs)
-  assert.strictEqual(
-    uniqueCatalogHrefs.size,
-    catalogHrefs.length,
-    `Catalog archive has duplicate projects: ${catalogHrefs.filter((e, i, a) => a.indexOf(e) !== i)}`
-  )
-  assert.strictEqual(catalogHrefs.length, 9, 'All 9 unique projects must be in the catalog items')
+  const rows = FEATURED_DUO_PAIRS.flatMap(row => [row.left, row.right].filter(Boolean))
+  assert.deepEqual(rows.map(item => item.href), CATALOG_ITEMS.map(item => item.href))
+  assert.equal(new Set(rows.map(item => item.href)).size, 9)
+  assert.equal(rows.length, 9)
+  assert.ok(rows.every(item => item.catalogTitle && item.image))
 
   // Verify WorkSection has no duplicate slugs
   const workSectionSrc = fs.readFileSync(path.join(rootDir, 'src/components/WorkSection.jsx'), 'utf-8')
@@ -137,12 +113,41 @@ test('5. Projects do not repeat across duo showcase rows or catalog lists', () =
   assert.ok(!workSectionSrc.includes('iru-launch'), 'WorkSection must not contain iru')
 })
 
-test('6. Video performance optimizations pause offscreen videos in WorkPage and ProjectCaseStudy', () => {
-  const workPageSrc = fs.readFileSync(path.join(rootDir, 'src/pages/WorkPage.jsx'), 'utf-8')
-  assert.ok(workPageSrc.includes('IntersectionObserver'), 'WorkPage must use IntersectionObserver for offscreen media')
-  assert.ok(workPageSrc.includes('video.pause()'), 'WorkPage must pause offscreen video to conserve CPU/GPU')
-
-  const caseStudySrc = fs.readFileSync(path.join(rootDir, 'src/pages/ProjectCaseStudy.jsx'), 'utf-8')
-  assert.ok(caseStudySrc.includes('video.pause()'), 'ProjectCaseStudy must pause offscreen video')
-  assert.ok(caseStudySrc.includes('document.hidden'), 'ProjectCaseStudy must pause video on background tab')
+test('6. Preview playback tracks viewport, tab visibility, and cleanup', () => {
+  let observe, disconnected = false
+  const doc = new EventTarget()
+  doc.hidden = false
+  const calls = []
+  const video = {
+    play: () => { calls.push('play'); return Promise.resolve() },
+    pause: () => calls.push('pause'),
+  }
+  const originalDocument = globalThis.document
+  const originalObserver = globalThis.IntersectionObserver
+  globalThis.document = doc
+  globalThis.IntersectionObserver = class {
+    constructor(callback) { observe = callback }
+    observe(target) { assert.equal(target, video) }
+    disconnect() { disconnected = true }
+  }
+  try {
+    const stop = observeVideoPlayback(video, 0.05)
+    observe([{ isIntersecting: true, intersectionRatio: 1 }])
+    doc.hidden = true
+    doc.dispatchEvent(new Event('visibilitychange'))
+    observe([{ isIntersecting: false, intersectionRatio: 0 }])
+    doc.hidden = false
+    doc.dispatchEvent(new Event('visibilitychange'))
+    assert.deepEqual(calls, ['pause', 'play', 'pause', 'pause', 'pause'])
+    stop()
+    const count = calls.length
+    doc.dispatchEvent(new Event('visibilitychange'))
+    assert.equal(calls.length, count)
+    assert.ok(disconnected)
+  } finally {
+    if (originalDocument === undefined) delete globalThis.document
+    else globalThis.document = originalDocument
+    if (originalObserver === undefined) delete globalThis.IntersectionObserver
+    else globalThis.IntersectionObserver = originalObserver
+  }
 })

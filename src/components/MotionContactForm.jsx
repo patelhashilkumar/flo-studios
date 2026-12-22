@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react'
 import { motion, useMotionValue, useTransform, animate, AnimatePresence } from 'framer-motion'
 import './MotionContactForm.css'
-import { saveSubmission } from '../services/adminStorage'
 
 /* ═══════════════════════════════════════════════════
    MATHEMATICAL EASING & 3D PROJECTION HELPERS
@@ -981,6 +980,7 @@ export default function MotionContactForm({ activeSubject, initialDivision }) {
 
     setStatus('pending')
     try {
+      const { saveSubmission } = await import('../services/adminStorage')
       const saved = await saveSubmission({
         type: 'message',
         name: trimmedName,

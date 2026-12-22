@@ -1,8 +1,9 @@
+import { observeVideoPlayback } from '../utils/observeVisibility'
 import { useState, useRef, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import SEO from '../components/SEO'
-import { MOTION_REELS } from '../data/motionReels'
+import { FEATURED_DUO_PAIRS, CATALOG_ITEMS } from '../data/workCatalog'
 import './WorkPage.css'
 
 const FILTER_ITEMS = [
@@ -15,129 +16,6 @@ const FILTER_ITEMS = [
 const DISPLAY_MODES = [
   { id: 'stack', label: 'STACK' },
   { id: 'grid', label: 'GRID' },
-]
-
-// Asymmetric featured duo rows matching Instrument.com (65/35, 35/65 rhythm)
-const FEATURED_DUO_PAIRS = [
-  {
-    id: 'row-1',
-    layout: 'wide-narrow',
-    left: {
-      client: 'ABSTRUCT Infrastructure',
-      title: 'Monogram-led identity, visual system, and physical applications for a progressive infrastructure brand.',
-      category: 'brand',
-      tag: '#BRAND',
-      image: '/work/abstruct/web/abstruct-thumb.png',
-      href: '/work/abstruct',
-      aspectRatio: '16 / 9',
-      bgColor: '#c31c18',
-    },
-    right: {
-      client: 'Multi-Drone 3D Path Optimizer',
-      title: 'Real-time UAV path planning simulation platform powered by 3D RRT* and B-Spline trajectory smoothing.',
-      category: 'product',
-      tag: '#PRODUCT',
-      image: '/work/drone-sim/dashboard.webp',
-      href: '/work/drone-sim',
-      aspectRatio: '4 / 3',
-    },
-  },
-  {
-    id: 'row-2',
-    layout: 'narrow-wide',
-    left: {
-      client: 'Apple Product Motion',
-      title: 'Spatial product visualization, kinematic camera choreography, and dynamic real-time 3D motion graphics.',
-      category: 'product',
-      tag: '#PRODUCT',
-      video: MOTION_REELS.apple.mp4,
-      image: MOTION_REELS.apple.poster,
-      href: '/work/apple-motion',
-      aspectRatio: '4 / 3',
-    },
-    right: {
-      client: 'Peak Club Snowboarding',
-      title: 'Dynamic apparel identity, brand visual system, mobile app mockups, and winter campaign branding.',
-      category: 'brand',
-      tag: '#BRAND  #PRODUCT',
-      image: '/work/peak-club/peak-head.webp',
-      href: '/work/peak-club',
-      aspectRatio: '16 / 9',
-      isFrame: true,
-    },
-  },
-  {
-    id: 'row-3',
-    layout: 'wide-narrow',
-    left: {
-      client: 'Ember & Salt',
-      title: 'Seasonal open-fire dining experience inspired by land, sea, and flame — bespoke brand identity and digital booking architecture.',
-      category: 'brand',
-      tag: '#BRAND  #MARKETING',
-      image: '/work/ember-salt/ember-fire.jpg',
-      href: '/work/ember-salt',
-      aspectRatio: '16 / 9',
-    },
-    right: {
-      client: 'Blitzit 2.0 Interface',
-      title: 'Fluid micro-interactions, gesture response curves, and state architecture for next-generation productivity.',
-      category: 'product',
-      tag: '#PRODUCT',
-      video: MOTION_REELS.blitzit.mp4,
-      image: MOTION_REELS.blitzit.poster,
-      href: '/work/blitzit-motion',
-      aspectRatio: '4 / 3',
-    },
-  },
-  {
-    id: 'row-4',
-    layout: 'narrow-wide',
-    left: {
-      client: 'C4Future — Carbon Intelligence',
-      title: 'Estimate, explain, and compare product lifecycle emissions before production with XGBoost and TreeSHAP attribution.',
-      category: 'product',
-      tag: '#PRODUCT',
-      image: '/work/c4future/carbon-thumb.webp',
-      href: '/work/c4future',
-      aspectRatio: '4 / 3',
-    },
-    right: {
-      client: 'Relay Collaboration Platform',
-      title: 'Team chat with a teammate built in — unified channel architecture, live huddles, and autonomous workflows.',
-      category: 'product',
-      tag: '#PRODUCT',
-      image: '/work/relay/relay-thumb.webp',
-      href: '/work/relay',
-      aspectRatio: '16 / 9',
-    },
-  },
-  {
-    id: 'row-5',
-    layout: 'full',
-    left: {
-      client: 'SV Studio Showreel',
-      title: 'Creative direction, kinetic typographic systems, and high-fidelity studio production reel.',
-      category: 'marketing',
-      tag: '#MARKETING  #BRAND',
-      video: MOTION_REELS.sv.mp4,
-      image: MOTION_REELS.sv.poster,
-      href: '/work/sv-showreel',
-      aspectRatio: '16 / 9',
-    },
-  },
-]
-
-// Catalog archive strictly featuring Flo Studios client projects (each project appears once)
-const CATALOG_ITEMS = [
-  { title: 'ABSTRUCT Identity', tag: '#BRAND', category: 'brand', image: '/work/abstruct/web/abstruct-thumb.webp', href: '/work/abstruct', bgColor: '#c31c18' },
-  { title: 'Drone 3D Optimizer', tag: '#PRODUCT', category: 'product', image: '/work/drone-sim/dashboard.webp', href: '/work/drone-sim' },
-  { title: 'Apple Product Motion', tag: '#PRODUCT', category: 'product', image: MOTION_REELS.apple.poster, href: '/work/apple-motion' },
-  { title: 'Peak Club Snowboarding', tag: '#BRAND  #PRODUCT', category: 'brand', image: '/work/peak-club/peak-head.webp', href: '/work/peak-club' },
-  { title: 'Ember & Salt', tag: '#BRAND  #MARKETING', category: 'brand', image: '/work/ember-salt/ember-fire.jpg', href: '/work/ember-salt' },
-  { title: 'Blitzit 2.0 Interface', tag: '#PRODUCT', category: 'product', image: MOTION_REELS.blitzit.poster, href: '/work/blitzit-motion' },
-  { title: 'C4Future Carbon AI', tag: '#PRODUCT', category: 'product', image: '/work/c4future/carbon-thumb.webp', href: '/work/c4future' },
-  { title: 'Relay Team Chat', tag: '#PRODUCT', category: 'product', image: '/work/relay/relay-thumb.webp', href: '/work/relay' },
-  { title: 'SV Studio Showreel', tag: '#MARKETING  #BRAND', category: 'marketing', image: MOTION_REELS.sv.poster, href: '/work/sv-showreel' },
 ]
 
 const springBead = {
@@ -175,19 +53,7 @@ function CardMedia({ item }) {
     const video = videoRef.current
     if (!video) return
 
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          video.play().catch(() => {})
-        } else {
-          video.pause()
-        }
-      },
-      { threshold: 0.05 }
-    )
-
-    io.observe(video)
-    return () => io.disconnect()
+    return observeVideoPlayback(video, 0.05)
   }, [item.video])
 
   return (
@@ -207,7 +73,7 @@ function CardMedia({ item }) {
           loop
           playsInline
           className="media-video"
-          preload="metadata"
+          preload="none"
         />
       ) : (
         <img
@@ -222,6 +88,21 @@ function CardMedia({ item }) {
         <span>{item.video ? '▶' : '||'}</span>
       </div>
     </div>
+  )
+}
+
+function FeaturedCard({ item, size }) {
+  return (
+    <article className={`work-card-featured work-card--${size}`}>
+      <ProjectLink href={item.href} external={item.external} className="work-card-featured__media-link" ariaLabel={`View ${item.client}`}>
+        <CardMedia item={item} />
+      </ProjectLink>
+      <div className="work-card-featured__meta">
+        <p className="client-name">{item.client}</p>
+        <h2 className="project-title">{item.title}</h2>
+        <p className="project-tag">{item.tag}</p>
+      </div>
+    </article>
   )
 }
 
@@ -388,87 +269,24 @@ export default function WorkPage() {
         {view === 'stack' ? (
           /* ── Asymmetric Duo Rows (Stack Mode: Each Project Shown Once Without Repeating) ── */
           <section className="work-duo-showcase" aria-label="Featured projects stack">
-            {filteredDuoRows.map((row) => {
-              const showLeft = matchesFilter(row.left)
-              const showRight = matchesFilter(row.right)
-
-              if (row.layout === 'full') {
-                if (!showLeft) return null
-                return (
-                  <div key={row.id} className="work-duo-row work-duo-row--full">
-                    <article className="work-card-featured work-card--full">
-                      <ProjectLink
-                        href={row.left.href}
-                        external={row.left.external}
-                        className="work-card-featured__media-link"
-                        ariaLabel={`View ${row.left.client}`}
-                      >
-                        <CardMedia item={row.left} />
-                      </ProjectLink>
-                      <div className="work-card-featured__meta">
-                        <p className="client-name">{row.left.client}</p>
-                        <h2 className="project-title">{row.left.title}</h2>
-                        <p className="project-tag">{row.left.tag}</p>
-                      </div>
-                    </article>
-                  </div>
-                )
-              }
-
-              if (!showLeft && !showRight) return null
-
-              return (
-                <div key={row.id} className={`work-duo-row work-duo-row--${row.layout}`}>
-                  {showLeft && (
-                    <article className={`work-card-featured ${row.layout === 'wide-narrow' ? 'work-card--wide' : 'work-card--narrow'}`}>
-                      <ProjectLink
-                        href={row.left.href}
-                        external={row.left.external}
-                        className="work-card-featured__media-link"
-                        ariaLabel={`View ${row.left.client}`}
-                      >
-                        <CardMedia item={row.left} />
-                      </ProjectLink>
-                      <div className="work-card-featured__meta">
-                        <p className="client-name">{row.left.client}</p>
-                        <h2 className="project-title">{row.left.title}</h2>
-                        <p className="project-tag">{row.left.tag}</p>
-                      </div>
-                    </article>
-                  )}
-
-                  {showRight && (
-                    <article className={`work-card-featured ${row.layout === 'wide-narrow' ? 'work-card--narrow' : 'work-card--wide'}`}>
-                      <ProjectLink
-                        href={row.right.href}
-                        external={row.right.external}
-                        className="work-card-featured__media-link"
-                        ariaLabel={`View ${row.right.client}`}
-                      >
-                        <CardMedia item={row.right} />
-                      </ProjectLink>
-                      <div className="work-card-featured__meta">
-                        <p className="client-name">{row.right.client}</p>
-                        <h2 className="project-title">{row.right.title}</h2>
-                        <p className="project-tag">{row.right.tag}</p>
-                      </div>
-                    </article>
-                  )}
-                </div>
-              )
-            })}
+            {filteredDuoRows.map((row) => (
+              <div key={row.id} className={`work-duo-row work-duo-row--${row.layout}`}>
+                {matchesFilter(row.left) && <FeaturedCard item={row.left} size={row.layout.split('-')[0]} />}
+                {matchesFilter(row.right) && <FeaturedCard item={row.right} size={row.layout.split('-')[1]} />}
+              </div>
+            ))}
           </section>
         ) : (
           /* ── Full Grid Mode: Comprehensive 6-Column Grid (Each Project Shown Once) ── */
           <section className="catalog-section" aria-label="Project grid catalog">
             <div className="catalog-grid catalog-grid--full">
-              {filteredCatalog.map((item, idx) => (
-                <article key={`${item.title}-${idx}`} className="catalog-card">
+              {filteredCatalog.map((item) => (
+                <article key={item.href} className="catalog-card">
                   <ProjectLink
                     href={item.href}
                     external={item.external}
                     className="catalog-card__link"
-                    ariaLabel={item.title}
+                    ariaLabel={item.catalogTitle}
                   >
                     <div
                       className="catalog-card__media"
@@ -476,13 +294,13 @@ export default function WorkPage() {
                     >
                       <img
                         src={item.image}
-                        alt={item.title}
+                        alt={item.catalogTitle}
                         loading="lazy"
                         style={item.bgColor ? { backgroundColor: item.bgColor } : undefined}
                       />
                     </div>
                   </ProjectLink>
-                  <h3 className="catalog-card__client">{item.title}</h3>
+                  <h3 className="catalog-card__client">{item.catalogTitle}</h3>
                   <p className="catalog-card__tag">{item.tag}</p>
                 </article>
               ))}

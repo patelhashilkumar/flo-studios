@@ -1,3 +1,5 @@
+import { pageFade } from '../utils/pageTransitions'
+import { observeVideoPlayback } from '../utils/observeVisibility'
 import { useEffect, useRef, useState } from 'react'
 import { useParams, Link, Navigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
@@ -5,11 +7,6 @@ import SEO from '../components/SEO'
 import { CASE_STUDIES } from '../data/caseStudiesData'
 import './ProjectCaseStudy.css'
 
-const pageV = {
-  initial: { opacity: 0 },
-  animate: { opacity: 1, transition: { duration: 0.5 } },
-  exit: { opacity: 0, transition: { duration: 0.3 } },
-}
 
 function DynamicPalette({ palette }) {
   const ref = useRef(null)
@@ -150,32 +147,7 @@ export default function ProjectCaseStudy() {
     const video = videoRef.current
     if (!video) return
 
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          video.play().catch(() => {})
-        } else {
-          video.pause()
-        }
-      },
-      { threshold: 0.08 }
-    )
-
-    const handleVisibility = () => {
-      if (document.hidden) {
-        video.pause()
-      } else if (video.getBoundingClientRect().bottom > 0) {
-        video.play().catch(() => {})
-      }
-    }
-
-    io.observe(video)
-    document.addEventListener('visibilitychange', handleVisibility)
-
-    return () => {
-      io.disconnect()
-      document.removeEventListener('visibilitychange', handleVisibility)
-    }
+    return observeVideoPlayback(video, 0.08)
   }, [project])
 
   if (!project) {
@@ -188,7 +160,7 @@ export default function ProjectCaseStudy() {
     <motion.main
       className="pcs"
       ref={rootRef}
-      variants={pageV}
+      variants={pageFade}
       initial="initial"
       animate="animate"
       exit="exit"
@@ -252,12 +224,11 @@ export default function ProjectCaseStudy() {
                 <video
                   ref={videoRef}
                   className="pcs__hero-video"
-                  autoPlay
                   loop
                   muted
                   playsInline
                   poster={project.heroMedia.poster}
-                  preload="metadata"
+                  preload="none"
                 >
                   {project.heroMedia.webm && <source src={project.heroMedia.webm} type="video/webm" />}
                   <source src={project.heroMedia.mp4} type="video/mp4" />

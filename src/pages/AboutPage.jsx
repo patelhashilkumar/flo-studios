@@ -1,15 +1,11 @@
-import { motion } from 'framer-motion'
+import { pageFade } from '../utils/pageTransitions'
+import { motion, useInView, useReducedMotion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { useRef, useEffect, useState } from 'react'
 import SEO from '../components/SEO'
 import FloLogo from '../components/FloLogo'
 import './AboutPage.css'
 
-const pageV = {
-  initial: { opacity: 0 },
-  animate: { opacity: 1, transition: { duration: 0.5 } },
-  exit: { opacity: 0, transition: { duration: 0.3 } },
-}
 
 const LEADERS = [
   {
@@ -171,21 +167,27 @@ export default function AboutPage() {
   const [buildWeekPaused, setBuildWeekPaused] = useState(false)
   const [buildWeekStep, setBuildWeekStep] = useState(0)
 
+  const collageRef = useRef(null)
+  const buildWeekRef = useRef(null)
+  const collageVisible = useInView(collageRef)
+  const buildWeekVisible = useInView(buildWeekRef)
+  const reducedMotion = useReducedMotion()
+
   useEffect(() => {
-    if (collagePaused) return
+    if (collagePaused || !collageVisible || reducedMotion) return
     const id = setInterval(() => {
       setCollageStep((prev) => (prev + 1) % 5)
     }, 3200)
     return () => clearInterval(id)
-  }, [collagePaused])
+  }, [collagePaused, collageVisible, reducedMotion])
 
   useEffect(() => {
-    if (buildWeekPaused) return
+    if (buildWeekPaused || !buildWeekVisible || reducedMotion) return
     const id = setInterval(() => {
       setBuildWeekStep((prev) => (prev + 1) % 8)
     }, 2800)
     return () => clearInterval(id)
-  }, [buildWeekPaused])
+  }, [buildWeekPaused, buildWeekVisible, reducedMotion])
 
   useEffect(() => {
     const root = rootRef.current
@@ -212,22 +214,18 @@ export default function AboutPage() {
 
     // Scroll theme switcher: the last section whose top has crossed 80% of the viewport sets the theme.
     const sections = [...root.querySelectorAll('section[data-theme]')]
-    const how = root.querySelector('.about__how')
-    const lines = [...root.querySelectorAll('.about__merge-line')]
-    const merged = root.querySelector('.about__merge-tag')
-    if (lines.length) {
-      lines.forEach((l) => { l.style.strokeDasharray = l.getTotalLength() })
-    }
     let inkTo = 0, ink = 0, raf = 0
     const canvases = [...root.querySelectorAll('canvas[data-g]')]
+    const visibleCanvases = new Set()
+    const sizes = new WeakMap()
     const mouse = new WeakMap()
 
     const paint = (now) => {
       ink += (inkTo - ink) * (still ? 1 : 0.1)
       const v = Math.round(ink), rgb = `${v},${v},${v}`
-      canvases.forEach((c) => {
-        const r = c.getBoundingClientRect()
-        if (r.bottom < 0 || r.top > window.innerHeight || !c.width) return
+      visibleCanvases.forEach((c) => {
+        const r = sizes.get(c)
+        if (!r || !c.width) return
         const x = c.getContext('2d'), t0 = shownAt.get(c)
         const p = still ? 1 : t0 ? Math.min((now - t0) / 1600, 1) : 0
         x.clearRect(0, 0, r.width, r.height)
@@ -241,18 +239,14 @@ export default function AboutPage() {
       sections.forEach((s) => { if (s.getBoundingClientRect().top <= trigger) theme = s.dataset.theme })
       root.dataset.theme = theme
       inkTo = theme === 'dark' ? 255 : 0
-      if (how && merged) {
-        const r = how.getBoundingClientRect()
-        const p = still ? 1 : Math.max(0, Math.min(1, (window.innerHeight * 0.85 - r.top) / (r.height * 0.9)))
-        lines.forEach((l) => { l.style.strokeDashoffset = l.getTotalLength() * (1 - p) })
-        merged.classList.toggle('is-on', p > 0.92)
-      }
       if (still) paint(0)
     }
 
     const fit = (c) => {
       const d = Math.min(window.devicePixelRatio || 1, 2)
-      c.width = c.clientWidth * d; c.height = c.clientHeight * d
+      const width = c.clientWidth, height = c.clientHeight
+      sizes.set(c, { width, height })
+      c.width = width * d; c.height = height * d
       c.getContext('2d').setTransform(d, 0, 0, d, 0, 0)
       if (still) paint(0)
     }
@@ -267,21 +261,38 @@ export default function AboutPage() {
     window.addEventListener('resize', onScroll)
     onScroll()
 
-    const onMove = (e) => canvases.forEach((c) => {
+    const onMove = (e) => visibleCanvases.forEach((c) => {
       const r = c.getBoundingClientRect()
       mouse.set(c, { x: e.clientX - r.left, y: e.clientY - r.top })
     })
-    if (!still) {
-      window.addEventListener('pointermove', onMove, { passive: true })
-      const frame = (now) => {
-        paint(now)
-        raf = requestAnimationFrame(frame)
-      }
+    const frame = (now) => {
+      paint(now)
       raf = requestAnimationFrame(frame)
     }
+    const syncCanvasLoop = () => {
+      if (!visibleCanvases.size || document.hidden) {
+        cancelAnimationFrame(raf)
+        raf = 0
+      } else if (!still) {
+        if (!raf) raf = requestAnimationFrame(frame)
+      } else {
+        paint(0)
+      }
+    }
+    const visibility = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) visibleCanvases.add(entry.target)
+        else visibleCanvases.delete(entry.target)
+      }
+      syncCanvasLoop()
+    })
+    canvases.forEach(c => visibility.observe(c))
+    document.addEventListener('visibilitychange', syncCanvasLoop)
+    if (!still) window.addEventListener('pointermove', onMove, { passive: true })
 
     return () => {
-      io.disconnect(); ro.disconnect()
+      io.disconnect(); ro.disconnect(); visibility.disconnect()
+      document.removeEventListener('visibilitychange', syncCanvasLoop)
       if (raf) cancelAnimationFrame(raf)
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', onScroll)
@@ -290,7 +301,7 @@ export default function AboutPage() {
   }, [])
 
   return (
-    <motion.main className="about" ref={rootRef} variants={pageV} initial="initial" animate="animate" exit="exit">
+    <motion.main className="about" ref={rootRef} variants={pageFade} initial="initial" animate="animate" exit="exit">
       <SEO
         title="About Flo Studios | Development Division (Primary) & Creator Systems"
         description="About Flo Studios: Our primary flagship is the Development Division, carrying products from idea to market as one accountable partner. Secondarily powering high-impact creator growth systems."
@@ -508,6 +519,7 @@ export default function AboutPage() {
         <div className="container about-split__container">
           <div className="about-split__visual about__reveal">
             <div
+              ref={collageRef}
               className={`about-collage-card ${collagePaused ? 'is-paused' : ''}`}
               aria-label="Studio collaborative process collage"
             >
@@ -642,6 +654,7 @@ export default function AboutPage() {
 
           <div className="about-split__visual about__reveal">
             <div
+              ref={buildWeekRef}
               className={`about-build-week-card ${buildWeekPaused ? 'is-paused' : ''}`}
               aria-label="Flo Winter 2027 Startup Directory card"
             >

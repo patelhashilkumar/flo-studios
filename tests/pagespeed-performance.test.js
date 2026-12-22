@@ -91,7 +91,7 @@ test('5. Agent Discoverability: valid llms.txt and ai-catalog.json manifests exi
   assert.ok(fs.existsSync(llmsPath), 'public/llms.txt must exist')
   const llmsContent = fs.readFileSync(llmsPath, 'utf8')
   assert.match(llmsContent, /^#\s+[^\n]+/m, 'llms.txt must start with H1 header (# Title)')
-  assert.match(llmsContent, /\[[^\]]+\]\(https?:\/\/[^\)]+\)/, 'llms.txt must contain markdown links')
+  assert.match(llmsContent, /\[[^\]]+\]\(https?:\/\/[^)]+\)/, 'llms.txt must contain markdown links')
 
   // 2. ai-catalog.json must be valid JSON with specVersion and entries array
   assert.ok(fs.existsSync(catalogPath), 'public/ai-catalog.json must exist')

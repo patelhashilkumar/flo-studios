@@ -1,16 +1,12 @@
+import { pageFade } from '../utils/pageTransitions'
 import { motion } from 'framer-motion'
 import { useSearchParams } from 'react-router-dom'
-import { useRef, useEffect, useState } from 'react'
+import { lazy, Suspense, useRef, useEffect, useState } from 'react'
 import gsap from 'gsap'
-import MotionContactForm from '../components/MotionContactForm'
 import CalBookingWidget from '../components/CalBookingWidget'
 import SEO from '../components/SEO'
 
-const pageV = {
-  initial: { opacity: 0 },
-  animate: { opacity: 1, transition: { duration: 0.5 } },
-  exit: { opacity: 0, transition: { duration: 0.3 } },
-}
+const MotionContactForm = lazy(() => import('../components/MotionContactForm'))
 
 export default function ContactPage() {
   const [searchParams] = useSearchParams()
@@ -45,7 +41,7 @@ export default function ContactPage() {
   }, [])
 
   return (
-    <motion.main className="contact-page" variants={pageV} initial="initial" animate="animate" exit="exit" ref={heroRef}>
+    <motion.main className="contact-page" variants={pageFade} initial="initial" animate="animate" exit="exit" ref={heroRef}>
       <SEO
         title="Contact Flo Studios | Start a Project"
         description="Partner with Flo Studios founders. Direct 15-minute discovery calls or structured project briefs for our Development Division and Creator Division."
@@ -113,7 +109,9 @@ export default function ContactPage() {
               </div>
             ) : (
               <div id="contact-panel-message" role="tabpanel" aria-labelledby="contact-tab-message">
-                <MotionContactForm activeSubject={activeSubject} initialDivision={divisionParam} />
+                <Suspense fallback={<p role="status">Loading form...</p>}>
+                  <MotionContactForm activeSubject={activeSubject} initialDivision={divisionParam} />
+                </Suspense>
               </div>
             )}
           </div>

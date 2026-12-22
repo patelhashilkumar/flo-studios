@@ -8,7 +8,7 @@ const showcaseCssPath = path.resolve('src/components/ShowcaseMotionArt.css')
 const homeSpotlightJsxPath = path.resolve('src/components/HomeServicesSpotlight.jsx')
 
 test('1. ShowcaseMotionArt exports vector motion graphic component with development and creator scenes', () => {
-  const jsx = fs.readFileSync(showcaseJsxPath, 'utf8')
+  const jsx = fs.readFileSync(showcaseJsxPath, 'utf8') + fs.readFileSync(path.resolve('src/components/ShowcaseScene.jsx'), 'utf8')
 
   // Component definition and export
   assert.match(jsx, /export default function ShowcaseMotionArt/, 'Should export ShowcaseMotionArt component')
@@ -22,9 +22,11 @@ test('1. ShowcaseMotionArt exports vector motion graphic component with developm
   assert.match(jsx, /viewBox="0 0 200 120"/, 'Should use standard 200x120 vector canvas')
 
   // Performance safeguards
-  assert.match(jsx, /useInView/, 'Should use useInView for viewport-based lifecycle')
-  assert.match(jsx, /pauseAnimations/, 'Should pause SMIL animations when off-screen')
-  assert.match(jsx, /unpauseAnimations/, 'Should resume SMIL animations when in viewport')
+  assert.match(jsx, /useArtworkVisibility/)
+  const lifecycle = fs.readFileSync(path.resolve('src/components/useArtworkVisibility.js'), 'utf8')
+  assert.match(lifecycle, /useInView/)
+  assert.match(lifecycle, /pauseAnimations/)
+  assert.match(lifecycle, /unpauseAnimations/)
 })
 
 test('2. HomeServicesSpotlight replaces static preview boxes with ShowcaseMotionArt', () => {

@@ -1,12 +1,9 @@
 import { useRef, useEffect } from 'react'
-import { useLocation } from 'react-router-dom'
 import './FooterWave.css'
 
-export default function FooterWave({ dark: explicitDark }) {
+export default function FooterWave({ dark: isDark }) {
   const canvasRef = useRef(null)
   const drawRef = useRef(null)
-  const location = useLocation()
-  const isDark = explicitDark !== undefined ? explicitDark : location.pathname === '/latest'
   const darkRef = useRef(isDark)
 
   useEffect(() => {
@@ -22,13 +19,17 @@ export default function FooterWave({ dark: explicitDark }) {
 
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const ctx = canvas.getContext('2d')
+    if (!ctx) return
+    let width = 0, height = 0
     let raf = 0
     let mouse = { x: -9999, y: -9999 }
 
     const fit = () => {
       const d = Math.min(window.devicePixelRatio || 1, 2)
-      canvas.width = canvas.clientWidth * d
-      canvas.height = canvas.clientHeight * d
+      width = canvas.clientWidth
+      height = canvas.clientHeight
+      canvas.width = width * d
+      canvas.height = height * d
       ctx.setTransform(d, 0, 0, d, 0, 0)
     }
 
@@ -54,8 +55,8 @@ export default function FooterWave({ dark: explicitDark }) {
     const bottomEdge = []
 
     const draw = (now) => {
-      const w = canvas.clientWidth
-      const h = canvas.clientHeight
+      const w = width
+      const h = height
       if (!w || !h) return
 
       ctx.clearRect(0, 0, w, h)

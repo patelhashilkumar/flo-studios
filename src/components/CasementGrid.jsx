@@ -79,56 +79,21 @@ function useQuery(query, fallback) {
 /* ------------------------------------------------------------------ */
 function TileVideo({ src, videoWebm, videoMp4, playing, poster, className, label }) {
   const ref = useRef(null)
-  const playPromiseRef = useRef(null)
-  const [debouncedPlaying, setDebouncedPlaying] = useState(false)
   const [isVideoActive, setIsVideoActive] = useState(false)
 
-  // Debounce play trigger (180ms) so casual mouse movement during scroll never spins up hardware video decoders
   useEffect(() => {
-    if (!playing) {
-      setDebouncedPlaying(false)
-      return
-    }
+    const video = ref.current
+    if (!playing || !video) return
     const timer = setTimeout(() => {
-      setDebouncedPlaying(true)
+      video.muted = true
+      if (video.ended) video.currentTime = 0
+      video.play().catch(() => {})
     }, 180)
-    return () => clearTimeout(timer)
-  }, [playing])
-
-  useEffect(() => {
-    const v = ref.current
-    if (!v) return
-    v.muted = true
-    v.defaultMuted = true
-    if (debouncedPlaying) {
-      if (v.ended) {
-        v.currentTime = 0
-      }
-      const attempt = v.play()
-      playPromiseRef.current = attempt
-      if (attempt && typeof attempt.catch === 'function') {
-        attempt.catch(() => {})
-      }
-    } else {
-      setIsVideoActive(false)
-      if (playPromiseRef.current) {
-        playPromiseRef.current
-          .then(() => {
-            if (!v.paused) v.pause()
-          })
-          .catch(() => {})
-      } else {
-        v.pause()
-      }
-    }
-  }, [debouncedPlaying])
-
-  useEffect(() => {
-    const v = ref.current
     return () => {
-      if (v) v.pause()
+      clearTimeout(timer)
+      video.pause()
     }
-  }, [])
+  }, [playing, src, videoMp4, videoWebm])
 
   return (
     <div className="casement-media-wrap">
@@ -152,6 +117,7 @@ function TileVideo({ src, videoWebm, videoMp4, playing, poster, className, label
         preload="none"
         aria-label={label}
         onPlaying={() => setIsVideoActive(true)}
+        onPause={() => setIsVideoActive(false)}
       >
         {videoWebm && <source src={videoWebm} type="video/webm" />}
         {videoMp4 && <source src={videoMp4} type="video/mp4" />}

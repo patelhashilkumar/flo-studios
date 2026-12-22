@@ -1,3 +1,4 @@
+import { observeVisibility } from './utils/observeVisibility';
 import { useRef, useMemo, useEffect, useState } from 'react';
 import * as THREE from 'three';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
@@ -418,6 +419,17 @@ function Scene({ progressRef, activeIndex, setActiveIndex }) {
   const bankRef = useRef();
   const shadowRef = useRef();
   const currentLookAt = useRef(new THREE.Vector3());
+  const vectors = useRef(null);
+  if (vectors.current === null) {
+    vectors.current = {
+      point: new THREE.Vector3(),
+      tangent: new THREE.Vector3(),
+      normal: new THREE.Vector3(),
+      lookTarget: new THREE.Vector3(),
+      targetCamPos: new THREE.Vector3(),
+      targetLookAt: new THREE.Vector3(),
+    };
+  }
   const isInitial = useRef(true);
   
   // Smooth Catmull-Rom flight corridor
@@ -489,13 +501,14 @@ function Scene({ progressRef, activeIndex, setActiveIndex }) {
     if (newIndex !== activeIndex) setActiveIndex(newIndex);
 
     const t = Math.min(p, 0.99);
-    const point = curve.getPointAt(t);
-    const tangent = curve.getTangentAt(t);
+    const { point, tangent, normal, lookTarget, targetCamPos, targetLookAt } = vectors.current;
+    curve.getPointAt(t, point);
+    curve.getTangentAt(t, tangent);
     
     // Position and orient the red plane
     if (planeRef.current) {
       planeRef.current.position.copy(point);
-      const lookTarget = point.clone().add(tangent);
+      lookTarget.copy(point).add(tangent);
       planeRef.current.lookAt(lookTarget);
       
       // Dynamic aerodynamic roll into curves and authentic pitch
@@ -516,24 +529,16 @@ function Scene({ progressRef, activeIndex, setActiveIndex }) {
     }
 
     // Dynamic 3/4 Isometric camera framed to capture plane and tower together
-    const normal = new THREE.Vector3(-tangent.z, 0, tangent.x).normalize();
+    normal.set(-tangent.z, 0, tangent.x).normalize();
     const isMobile = size.width < 768;
     const distBehind = isMobile ? 10.5 : 8.6;
     const distAbove = isMobile ? 6.2 : 5.4;
     const distSide = isMobile ? 0.9 : 2.8;
 
-    const cameraOffset = new THREE.Vector3()
-      .copy(tangent).multiplyScalar(-distBehind)
-      .add(new THREE.Vector3(0, distAbove, 0))
-      .add(normal.clone().multiplyScalar(distSide));
-
-    const targetCamPos = point.clone().add(cameraOffset);
-
-    // Frame the plane and tower together comfortably in view
-    const targetLookAt = point.clone()
-      .add(tangent.clone().multiplyScalar(isMobile ? 0.8 : 1.5))
-      .add(normal.clone().multiplyScalar(isMobile ? 0.25 : 0.75))
-      .add(new THREE.Vector3(0, isMobile ? 0.2 : 0.5, 0));
+    targetCamPos.copy(point).addScaledVector(tangent, -distBehind).addScaledVector(normal, distSide);
+    targetCamPos.y += distAbove;
+    targetLookAt.copy(point).addScaledVector(tangent, isMobile ? 0.8 : 1.5).addScaledVector(normal, isMobile ? 0.25 : 0.75);
+    targetLookAt.y += isMobile ? 0.2 : 0.5;
 
     // Immediate framing on initial frame prevents lag/empty camera angle while WebGL compiles
     if (isInitial.current) {
@@ -626,6 +631,9 @@ export default function WorkflowSection() {
   const sectionRef = useRef(null);
   const progressObj = useRef({ value: 0 });
   const [activeIndex, setActiveIndex] = useState(0);
+
+  const [visible, setVisible] = useState(false);
+  useEffect(() => observeVisibility(sectionRef.current, setVisible), []);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -731,6 +739,7 @@ export default function WorkflowSection() {
       {/* 3D Canvas */}
       <div className="workflow-canvas-container">
         <Canvas
+          frameloop={visible ? "always" : "demand"}
           camera={{ position: [5.7, 9.4, 6.8], fov: 46 }}
           dpr={[1, 1.5]}
           gl={{

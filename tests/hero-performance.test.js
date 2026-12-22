@@ -14,19 +14,7 @@ test('1. Hero component optimizes performance by pausing video when offscreen or
     'utf8'
   )
 
-  // 1. Checks IntersectionObserver usage on video card
-  assert.match(
-    heroCode,
-    /new\s+IntersectionObserver\(\s*\(\[entry\]\)\s*=>\s*\{[\s\S]+?isIntersecting[\s\S]+?observer\.observe\(target\)/,
-    'Hero must observe video card viewport intersection with IntersectionObserver'
-  )
-
-  // 2. Checks visibilitychange event listener for tab switching
-  assert.match(
-    heroCode,
-    /document\.addEventListener\(['"]visibilitychange['"]/,
-    'Hero must listen for document visibilitychange to pause video when tab is hidden'
-  )
+  assert.ok(heroCode.includes('observeVisibility(target, setIsInView)'), 'Hero uses shared viewport and tab visibility handling')
 
   // 3. Pauses video when not in view
   assert.match(
