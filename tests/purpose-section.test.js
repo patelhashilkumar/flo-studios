@@ -25,7 +25,9 @@ test('2. The headline is one accessible heading that still reads without motion'
   assert.doesNotMatch(css, /\.purpose__char[^}]*opacity:\s*0/, 'letters must not depend on JavaScript to appear')
 })
 
-test('3. PurposeSection keeps the site type pairing', () => {
+test('3. PurposeSection keeps the grey headline and the site type pairing', () => {
+  assert.match(css, /\.purpose__headline \{[^}]*color: #b0b0b4/)
+  assert.doesNotMatch(jsx, /color:/, 'the headline must stay grey, without a colour animation')
   assert.match(css, /\.purpose__headline[\s\S]*?--font-serif[\s\S]*?font-style: italic/)
   assert.match(css, /\.purpose__lead[\s\S]*?--font-manrope/)
   assert.ok(!css.toLowerCase().includes('panchang'))
