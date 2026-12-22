@@ -1,57 +1,97 @@
-# Flo Studios website
+<p align="center">
+  <img src="docs/assets/banner.svg" alt="Flo Studios" width="100%">
+</p>
 
-The marketing site for [flostudio.co](https://www.flostudio.co): React 19, Vite, React Router, Framer Motion, GSAP and Three.js, with Supabase for enquiries and job applications, hosted on Vercel.
+<p align="center">
+  <img alt="React: 19" src="https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white">
+  <img alt="build: Vite" src="https://img.shields.io/badge/build-Vite-646CFF?logo=vite&logoColor=white">
+  <img alt="database: Supabase" src="https://img.shields.io/badge/database-Supabase-3FCF8E?logo=supabase&logoColor=white">
+  <img alt="3D: Three.js" src="https://img.shields.io/badge/3D-Three.js-000000?logo=threedotjs&logoColor=white">
+  <img alt="hosting: Vercel" src="https://img.shields.io/badge/hosting-Vercel-000000?logo=vercel&logoColor=white">
+</p>
 
-## Getting started
+<p align="center"><b>The marketing site for flostudio.co</b><br>
+<i>Case studies, services, articles, careers and enquiry forms, with a static HTML page for every route.</i></p>
+
+<p align="center">
+  <a href="https://www.flostudio.co"><b>🌐 flostudio.co</b></a> |
+  <a href="#-quickstart"><b>💻 Quickstart</b></a> |
+  <a href="#️-where-things-are"><b>🗺️ Where things are</b></a> |
+  <a href="#️-supabase-setup"><b>🗄️ Supabase setup</b></a>
+</p>
+
+---
+
+## 🛠️ How it fits together
+
+```mermaid
+flowchart LR
+    A["Pages<br/>React Router"] --> B["Build<br/>Vite + prerender"]
+    B --> C["Vercel"]
+    A --> D[("Supabase<br/>enquiries and applications")]
+    D --> E["Edge function<br/>email alerts"]
+```
+
+---
+
+## 💻 Quickstart
 
 You need Node.js 22 or newer.
 
-```sh
+```bash
+git clone https://github.com/patelhashilkumar/flo-studios.git
+cd flo-studios
 npm install
 cp .env.example .env   # then fill in the two Supabase values
-npm run dev            # http://localhost:5173
+npm run dev
 ```
 
-Without the Supabase values the site still runs, but forms only save to your own browser.
-
-## Commands
+Open **http://localhost:5173**. Without the Supabase values the site still runs, but forms only save to your own browser.
 
 | Command | What it does |
 |---|---|
 | `npm run dev` | Local development server |
-| `npm run build` | Production build, then writes a static HTML page for every route |
+| `npm run build` | Production build, then a static HTML page for every route |
 | `npm run lint` | Code style and common mistakes |
 | `npm test` | Fast checks of logic, content and configuration |
-| `npm run test:browser` | Opens the built site in Chrome and uses it like a visitor. Uses a fake database |
+| `npm run test:browser` | Opens the built site in Chrome and uses it like a visitor, with a fake database |
 | `npm run indexnow` | Tells search engines about updated pages |
 
-GitHub runs all of the checks on every push (`.github/workflows/checks.yml`).
+GitHub runs the checks on every push (`.github/workflows/checks.yml`).
 
-## Where things are
+---
+
+## 🗺️ Where things are
 
 | Path | Contents |
 |---|---|
 | `src/pages` | One file per page. `src/pages/admin` holds the parts of the admin page |
 | `src/components` | Sections and shared pieces |
-| `src/data` | Page content: case studies, articles, services, jobs, search titles (`seo.js`) |
+| `src/data` | Case studies, articles, services, jobs, search titles (`seo.js`) |
 | `src/services` | Everything that talks to Supabase |
 | `src/journeyScene.js` | The 3D scene in the Journey section |
 | `scripts/prerender.mjs` | Writes the static HTML that search engines read |
 | `supabase` | Database schema, migrations and the email alert function |
 
-### Adding things
+<details>
+<summary><b>Adding a page, article or image</b></summary>
 
-- **A page:** add the route in `src/App.jsx`, its title in `src/data/seo.js`, an entry in `scripts/prerender.mjs`, and a line in `public/sitemap.xml`. A test fails if a route would return a 404 on Vercel.
-- **An article:** add it to `src/data/blogSummaries.js` and `src/data/blogsData.js`, with its real `published` date.
-- **An image:** use WebP, keep it in `public`, and only use images we own.
+* **A page:** add the route in `src/App.jsx`, its title in `src/data/seo.js`, an entry in `scripts/prerender.mjs`, and a line in `public/sitemap.xml`. A test fails if a route would return a 404 on Vercel.
+* **An article:** add it to `src/data/blogSummaries.js` and `src/data/blogsData.js`, with its real `published` date.
+* **An image:** use WebP, keep it in `public`, and only use images we own.
 
-## Going live
+</details>
 
-Vercel deploys `main`. Other branches get a private preview link. Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` in the Vercel project settings.
+---
 
-To see visitor numbers, open the project in Vercel and turn on **Analytics**.
+## 🚀 Going live
 
-## Supabase setup
+Vercel deploys `main`. Other branches get a private preview link. Set `VITE_SUPABASE_URL` and
+`VITE_SUPABASE_ANON_KEY` in the Vercel project settings. For visitor numbers, turn on **Analytics** in Vercel.
+
+---
+
+## 🗄️ Supabase setup
 
 **New project:** run `supabase/schema.sql` in the SQL editor, then every file in `supabase/migrations` in date order.
 
@@ -59,7 +99,8 @@ To see visitor numbers, open the project in Vercel and turn on **Analytics**.
 
 Only `hashilisbest@gmail.com` can open `/admin`. To change that, update the address in `STUDIO_ADMIN_EMAIL` (`src/services/supabaseService.js`) and in the database function `is_studio_admin()`, then set `{"role": "studio_admin"}` in that account's `app_metadata`. Passwords are managed in Supabase under **Authentication → Users** and never belong in this code, which is public.
 
-### Email alerts for new enquiries
+<details>
+<summary><b>Email alerts for new enquiries</b></summary>
 
 1. Create a [Resend](https://resend.com) account, verify a sending domain and create an API key.
 2. In Supabase, open **Edge Functions**, create `notify-enquiry`, and paste in `supabase/functions/notify-enquiry/index.ts`. Turn off JWT verification for it, because it checks its own secret.
@@ -74,3 +115,5 @@ Only `hashilisbest@gmail.com` can open `/admin`. To change that, update the addr
 
 4. Open **Database → Webhooks** and add one for inserts on `contact_inquiries` and one for `job_applications`. Point both at the function and add the header `x-webhook-secret` with the same random text.
 5. Send a test message from the Contact page.
+
+</details>
