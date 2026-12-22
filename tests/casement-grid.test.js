@@ -111,8 +111,8 @@ test('5. Homepage gallery connects project filters, case studies and playable re
   const source = fs.readFileSync(path.join(repoRoot, 'src/components/WorkSection.jsx'), 'utf8')
   assert.ok(source.includes('<ProjectGallery key={activeFilter} items={items}'))
   assert.ok(source.includes('WORK_ITEMS.filter(item => item.tags.includes(activeFilter))'))
-  assert.ok(source.includes('<Link to={current.href}'))
-  assert.ok(source.includes('<video controls playsInline preload="none"'))
+  assert.equal((source.match(/href: '\/work\//g) || []).length, (source.match(/slug: '/g) || []).length, 'every project links to its case study')
+  assert.match(source, /<video[\s\S]*?muted[\s\S]*?preload="none"/)
 })
 
 test('6. Motion reels (Apple Product Motion, Blitzit 2.0 Interface) are categorized under Creator and excluded from Development', () => {
