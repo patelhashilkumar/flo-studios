@@ -45,6 +45,7 @@ export default function Footer({ dark: explicitDark }) {
               <form className="lg-footer__newsletter" onSubmit={handleSubscribe}>
                 <input
                   type="email"
+                  aria-label="Email address"
                   className="lg-footer__input"
                   placeholder="Enter your email..."
                   value={email}

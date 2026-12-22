@@ -738,4 +738,8 @@
 
 @media (max-width: 600px) {
   .latest-page__grid { grid-template-columns: 1fr; }
+  .contact-mode-wrap { width: 100%; }
+  .contact-mode-switcher { display: flex; width: 100%; }
+  .contact-mode-tab { flex: 1 1 0; min-width: 0; justify-content: center; padding: 10px 8px; font-size: 0.8125rem; }
+  .contact-mode-tab__pill { display: none; }
 }
