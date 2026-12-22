@@ -32,3 +32,6 @@ skills-lock.json
 *.sln
 *.sw?
 video-originals/
+
+test-results/
+playwright-report/
