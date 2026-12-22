@@ -84,7 +84,7 @@ const WORK_ITEMS = [
     label: 'Ember & Salt',
     href: '/work/ember-salt',
     category: 'Hospitality & Dining',
-    image: '/work/ember-salt/ember-fire.jpg',
+    image: '/work/ember-salt/ember-fire.webp',
   },
 ]
 

@@ -40,8 +40,8 @@ const CHIPS = ['Spaces that last', 'Building with purpose', 'Design · Build · 
 
 // Applications: street, site and mobile
 const APPLICATIONS = [
-  { src: 'billboard.jpg', alt: 'ABSTRUCT oversized wordmark on a construction site hoarding' },
-  { src: 'website-mockup.jpg', alt: 'ABSTRUCT website homepage design, ivory and black with a red accent plane' },
+  { src: 'billboard.webp', alt: 'ABSTRUCT oversized wordmark on a construction site hoarding' },
+  { src: 'website-mockup.webp', alt: 'ABSTRUCT website homepage design, ivory and black with a red accent plane' },
 ]
 
 // Animated palette: swatches wipe in, then the active one widens in turn (hover or focus takes over)
@@ -216,7 +216,7 @@ function PhonePanel({ kind, tap }) {
         <p className="abs__pn-h">Spaces that last</p>
         <p className="abs__pn-p">Construction solutions for a stronger tomorrow.</p>
         <span className={`abs__pn-go abs__pn-go--${tap}`}>→</span>
-        <img className="abs__pn-bg" src={IMG + 'building-with-purpose.jpg'} alt="" />
+        <img className="abs__pn-bg" src={IMG + 'building-with-purpose.webp'} alt="" />
       </div>
     )
   }
@@ -226,7 +226,7 @@ function PhonePanel({ kind, tap }) {
         <img className="abs__pn-logo abs__pn-logo--sm" src={RAW + 'logo-black.webp'} alt="" />
         <p className="abs__pn-k">Our services</p>
         {['Residential', 'Commercial', 'Project management'].map((t) => <p className="abs__pn-row" key={t}>{t}<span>→</span></p>)}
-        <img className="abs__pn-card abs__pn-card--s" src={IMG + 'billboard.jpg'} alt="" />
+        <img className="abs__pn-card abs__pn-card--s" src={IMG + 'billboard.webp'} alt="" />
       </div>
     )
   }
@@ -234,8 +234,8 @@ function PhonePanel({ kind, tap }) {
     return (
       <div className="abs__pn abs__pn--light">
         <p className="abs__pn-k">People · Spaces · Progress</p>
-        <img className="abs__pn-card" src={IMG + 'worker-red-gear.jpg'} alt="" />
-        <img className="abs__pn-card abs__pn-card--b" src={IMG + 'helmet-profile.jpg'} alt="" />
+        <img className="abs__pn-card" src={IMG + 'worker-red-gear.webp'} alt="" />
+        <img className="abs__pn-card abs__pn-card--b" src={IMG + 'helmet-profile.webp'} alt="" />
       </div>
     )
   }
@@ -332,7 +332,7 @@ export default function AbstructCaseStudy() {
       {/* 2. Full-width image, centred statement, body copy */}
       <section className="abs__chapters" data-theme="light">
         <div className="container">
-          <figure className="abs__frame abs__bleed abs__reveal"><img src={IMG + 'billboard-night.jpg'} alt="Illuminated ABSTRUCT billboard in a city at night" loading="lazy" decoding="async" /></figure>
+          <figure className="abs__frame abs__bleed abs__reveal"><img src={IMG + 'billboard-night.webp'} alt="Illuminated ABSTRUCT billboard in a city at night" loading="lazy" decoding="async" /></figure>
           <div className="abs__center abs__reveal">
             <p className="abs__label">The Challenge</p>
             <p className="abs__big abs__big--center">Create an identity that signals structural strength without the clichés of construction branding.</p>
@@ -347,9 +347,9 @@ export default function AbstructCaseStudy() {
       <section className="abs__mosaic-sec" data-theme="light">
         <div className="container">
           <div className="abs__mosaic abs__bleed abs__reveal">
-            <figure className="abs__frame abs__m1"><img src={IMG + 'helmet-profile.jpg'} alt="White ABSTRUCT hard hat with the black logo, seen in profile" loading="lazy" decoding="async" /></figure>
-            <figure className="abs__frame abs__m2"><img src={IMG + 'worker-red-gear.jpg'} alt="Red ABSTRUCT hard hat and high-visibility vest with the reversed monogram" loading="lazy" decoding="async" /></figure>
-            <figure className="abs__frame abs__m3"><img src={IMG + 'poster.jpg'} alt="ABSTRUCT campaign poster with a monochrome site team outlined in red" loading="lazy" decoding="async" /></figure>
+            <figure className="abs__frame abs__m1"><img src={IMG + 'helmet-profile.webp'} alt="White ABSTRUCT hard hat with the black logo, seen in profile" loading="lazy" decoding="async" /></figure>
+            <figure className="abs__frame abs__m2"><img src={IMG + 'worker-red-gear.webp'} alt="Red ABSTRUCT hard hat and high-visibility vest with the reversed monogram" loading="lazy" decoding="async" /></figure>
+            <figure className="abs__frame abs__m3"><img src={IMG + 'poster.webp'} alt="ABSTRUCT campaign poster with a monochrome site team outlined in red" loading="lazy" decoding="async" /></figure>
           </div>
           <p className="abs__text abs__text--center abs__reveal">Safety equipment, site apparel and campaign posters carry the same monogram, the same black, ivory and signal red.</p>
         </div>
@@ -397,7 +397,7 @@ export default function AbstructCaseStudy() {
           <div className="abs__id abs__reveal">
             <p className="abs__label">Pattern</p>
             <div className="abs__elements">
-              <figure className="abs__bleed"><img src={IMG + 'packaging.jpg'} alt="ABSTRUCT monogram repeat pattern on ivory, used as packaging wrap" loading="lazy" decoding="async" /><figcaption>Monogram repeat, packaging wrap</figcaption></figure>
+              <figure className="abs__bleed"><img src={IMG + 'packaging.webp'} alt="ABSTRUCT monogram repeat pattern on ivory, used as packaging wrap" loading="lazy" decoding="async" /><figcaption>Monogram repeat, packaging wrap</figcaption></figure>
             </div>
           </div>
         </div>
@@ -417,7 +417,7 @@ export default function AbstructCaseStudy() {
       <section className="abs__digital-sec" data-theme="light">
         <div className="container">
           <figure className="abs__frame abs__bleed abs__reveal">
-            <img src={IMG + 'moodboard.jpg'} alt="ABSTRUCT moodboard: concrete architecture, red planes, hard hats and the monogram on ivory and black" loading="lazy" decoding="async" />
+            <img src={IMG + 'moodboard.webp'} alt="ABSTRUCT moodboard: concrete architecture, red planes, hard hats and the monogram on ivory and black" loading="lazy" decoding="async" />
           </figure>
           <div className="abs__digital-copy abs__bleed abs__reveal">
             <p className="abs__text">An ivory and black website with a single red plane, built on the same grid and the same heavy headlines as the print work, scaling down to mobile without losing its weight.</p>

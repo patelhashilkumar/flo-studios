@@ -139,28 +139,20 @@ export default function WorkflowSection() {
         scrollTrigger: {
           trigger: section,
           start: "top top",
-          end: "+=270%",
-          pin: true,
+          end: "bottom bottom",
           scrub: 1.2
         }
       });
     }, section);
 
-    // Refresh ScrollTrigger so pinning start/end calculations sync with actual DOM height
-    const rafId = requestAnimationFrame(() => {
-      ScrollTrigger.refresh();
-    });
-
-    return () => {
-      cancelAnimationFrame(rafId);
-      ctx.revert();
-    };
+    return () => ctx.revert();
   }, []);
 
   const activeStep = WORKFLOW_STEPS[activeIndex] || WORKFLOW_STEPS[0];
 
   return (
-    <section className="workflow-section" id="workflow" ref={sectionRef}>
+    <section className="workflow-track" id="workflow" ref={sectionRef}>
+      <div className="workflow-section">
       {/* 2D UI Overlay */}
       <div className="workflow-ui">
         {/* Simple & Clean Header (Inter font, no Panchang) */}
@@ -248,6 +240,7 @@ export default function WorkflowSection() {
             </div>
           </div>
         </div>
+      </div>
       </div>
     </section>
   );

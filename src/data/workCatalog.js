@@ -61,7 +61,7 @@ export const FEATURED_DUO_PAIRS = [
       title: 'Seasonal open-fire dining experience inspired by land, sea, and flame — bespoke brand identity and digital booking architecture.',
       category: 'brand',
       tag: '#BRAND  #MARKETING',
-      image: '/work/ember-salt/ember-fire.jpg',
+      image: '/work/ember-salt/ember-fire.webp',
       href: '/work/ember-salt',
       catalogTitle: 'Ember & Salt',
       aspectRatio: '16 / 9',

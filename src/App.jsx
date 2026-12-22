@@ -28,7 +28,8 @@ const NotFoundPage = lazyWithRetry(() => import('./pages/NotFoundPage'))
 
 function RouteFallback() {
   return (
-    <div style={{ minHeight: '60vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+    // Full height, so the footer stays off screen and nothing jumps when the page arrives
+    <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
       <div style={{ width: '24px', height: '24px', border: '2px solid rgba(0,0,0,0.08)', borderTopColor: '#000000', borderRadius: '50%', animation: 'flo-spin 0.6s linear infinite' }} />
       <style>{`@keyframes flo-spin { to { transform: rotate(360deg); } }`}</style>
     </div>

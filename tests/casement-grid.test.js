@@ -86,7 +86,7 @@ test('4. readCards parses video and image items with weights and links', () => {
       title: 'ABSTRUCT',
       slug: 'abstruct',
       href: '/work/abstruct',
-      image: '/work/abstruct/web/moodboard.jpg',
+      image: '/work/abstruct/web/moodboard.webp',
       size: 'hero',
     },
     {

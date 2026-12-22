@@ -186,7 +186,7 @@ export const CASE_STUDIES = {
     inkColor: '#F6F1EB',
     heroMedia: {
       type: 'image',
-      src: '/work/ember-salt/ember-fire.jpg',
+      src: '/work/ember-salt/ember-fire.webp',
       alt: 'Ember and Salt wood-fired culinary experience and open flame gastronomy',
       aspectRatio: '16 / 9',
     },
@@ -204,7 +204,7 @@ export const CASE_STUDIES = {
       caption: 'Warm textural typography, raw linen accents, and interactive tasting menus.',
       items: [
         {
-          src: '/work/ember-salt/ember-fire.jpg',
+          src: '/work/ember-salt/ember-fire.webp',
           alt: 'Open flame grilling over aged oak embers at Ember & Salt',
           caption: 'Live wood-fire hearth showcasing seasonal heritage produce',
         },

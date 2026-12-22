@@ -33,7 +33,7 @@ const CONSTELLATION = [
   { x: 50, y: 14, size: 66, img: '/work/abstruct/web/abstruct-thumb.webp', alt: 'ABSTRUCT' },
   { x: 81, y: 20, size: 92, img: '/work/peak-club/peak-head.webp', alt: 'Peak Club' },
   { x: 10, y: 48, size: 60, img: '/work/relay/relay-thumb.webp', alt: 'Relay' },
-  { x: 91, y: 49, size: 64, img: '/work/ember-salt/ember-fire.jpg', alt: 'Ember & Salt' },
+  { x: 91, y: 49, size: 64, img: '/work/ember-salt/ember-fire.webp', alt: 'Ember & Salt' },
   { x: 18, y: 79, size: 92, img: '/work/drone-sim/dashboard.webp', alt: 'Multi-Drone 3D Path Optimizer' },
   { x: 49, y: 85, size: 72, img: '/videos/blitzit-thumb.webp', alt: 'Blitzit 2.0' },
   { x: 81, y: 80, size: 80, img: '/videos/sv-thumb.webp', alt: 'SV Studio Showreel' },
@@ -510,7 +510,7 @@ export default function AboutPage() {
                 {/* Studio Floor Photo */}
                 <div className="about-collage__item about-collage__item--photo-floor">
                   <img
-                    src="/work/abstruct/web/billboard.jpg"
+                    src="/work/abstruct/web/billboard.webp"
                     alt="ABSTRUCT billboard"
                     loading="lazy"
                   />
