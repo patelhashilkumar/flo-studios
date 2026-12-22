@@ -24,7 +24,7 @@
   ],
   "rewrites": [
     {
-      "source": "/((?!assets/|fonts/|images/|videos/|work/|\\.well-known/|llms\\.txt|llms-full\\.txt|ai-catalog\\.json|robots\\.txt|sitemap\\.xml|flo2026studioindexnowkey8842\\.txt|favicon\\.svg|site\\.webmanifest|og-image\\.jpg).*)",
+      "source": "/(admin|privacy-policy|terms-of-use|career|jobs|job|apply|projects|case-studies|service|news|blog|articles|contact-us|lander|landing)",
       "destination": "/index.html"
     }
   ],
@@ -102,6 +102,15 @@
         {
           "key": "Accept-Ranges",
           "value": "bytes"
+        }
+      ]
+    },
+    {
+      "source": "/(images|work)/(.*)\\.(webp|jpg|jpeg|png|svg)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800, stale-while-revalidate=86400"
         }
       ]
     },

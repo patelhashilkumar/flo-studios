@@ -47,12 +47,12 @@ test('3. Font loading does not block initial render', () => {
     'index.html should not include render-blocking fontshare CSS links'
   )
 
-  // Google fonts must be loaded non-blockingly or with print/swap trick
-  assert.match(
-    html,
-    /media=['"]print['"]\s+onload=['"]this\.media=['"]all['"]['"]|rel=['"]preload['"]\s+as=['"]style['"]/,
-    'Google fonts stylesheet link must be non-blocking'
-  )
+  // All fonts are self-hosted, so no third-party font requests are needed
+  const css = fs.readFileSync(path.join(repoRoot, 'src/styles/global.css'), 'utf8')
+  assert.ok(!/fonts\.(googleapis|gstatic)\.com/.test(html + css), 'Fonts must be self-hosted')
+  const fontUrls = [...(html + css).matchAll(/\/fonts\/[\w-]+\.woff2/g)].map((m) => m[0])
+  assert.ok(fontUrls.some((u) => u.includes('Inter')) && fontUrls.some((u) => u.includes('Manrope')))
+  for (const url of fontUrls) assert.ok(fs.existsSync(path.join(repoRoot, 'public', url)), `${url} must exist`)
 })
 
 test('4. Accessibility fixes: no prohibited ARIA attributes, compliant contrast, captions track', () => {
@@ -106,4 +106,16 @@ test('5. Agent Discoverability: valid llms.txt and ai-catalog.json manifests exi
   // 4. robots.txt must advertise Agentmap
   const robots = fs.readFileSync(robotsPath, 'utf8')
   assert.match(robots, /Agentmap:\s*https?:\/\//, 'robots.txt must advertise Agentmap')
+})
+
+test('6. Phones receive smaller hero videos and secondary pages skip the homepage bundle', async () => {
+  const { MOTION_REELS } = await import('../src/data/motionReels.js')
+  const size = (url) => fs.statSync(path.join(repoRoot, 'public', url)).size
+  for (const reel of Object.values(MOTION_REELS)) {
+    assert.ok(size(reel.webmMobile) < size(reel.webm), `${reel.webmMobile} must be smaller than desktop`)
+    assert.ok(size(reel.mp4Mobile) < size(reel.mp4), `${reel.mp4Mobile} must be smaller than desktop`)
+  }
+
+  const appCode = fs.readFileSync(path.join(repoRoot, 'src/App.jsx'), 'utf8')
+  assert.ok(!appCode.includes("from './pages/HomePage'"), 'App.jsx must not statically import HomePage')
 })

@@ -7,6 +7,7 @@ export default defineConfig({
   plugins: [react()],
   build: {
     sourcemap: false,
+    manifest: true,
     rollupOptions: {
       output: {
         manualChunks(id) {
@@ -14,7 +15,10 @@ export default defineConfig({
             if (id.includes('three') || id.includes('@react-three')) {
               return 'vendor-three'
             }
-            if (id.includes('framer-motion') || id.includes('gsap') || id.includes('lenis')) {
+            if (id.includes('gsap')) {
+              return 'vendor-gsap'
+            }
+            if (id.includes('framer-motion') || id.includes('motion-dom') || id.includes('motion-utils') || id.includes('lenis')) {
               return 'vendor-animation'
             }
             if (id.includes('@supabase')) {

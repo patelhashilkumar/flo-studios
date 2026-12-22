@@ -1,5 +1,6 @@
 import fs from 'node:fs'
 import path from 'node:path'
+import { pathToFileURL } from 'node:url'
 import { DIVISIONS } from '../src/data/divisionsData.js'
 import { CASE_STUDIES } from '../src/data/caseStudiesData.js'
 import { BLOG_POSTS } from '../src/data/blogsData.js'
@@ -22,7 +23,50 @@ function replaceTag(html, pattern, replacement) {
   return pattern.test(html) ? html.replace(pattern, replacement) : html
 }
 
-function renderRouteHtml(template, route) {
+// Source module behind each route, so its chunk can be preloaded alongside the entry
+function pageModule(routePath) {
+  const pages = {
+    '/': 'HomePage',
+    '/services': 'ServicesPage',
+    '/work': 'WorkPage',
+    '/work/abstruct': 'AbstructCaseStudy',
+    '/about': 'AboutPage',
+    '/latest': 'LatestPage',
+    '/careers': 'CareersPage',
+    '/contact': 'ContactPage',
+    '/privacy': 'PrivacyPage',
+    '/terms': 'TermsPage',
+    '/404': 'NotFoundPage',
+  }
+  const page =
+    pages[routePath] ||
+    (routePath.startsWith('/work/') ? 'ProjectCaseStudy' : routePath.startsWith('/latest/') ? 'ArticlePage' : 'SolutionPage')
+  return `src/pages/${page}.jsx`
+}
+
+export function preloadTags(manifest, routePath, html) {
+  const files = new Set()
+  const visit = (key) => {
+    const chunk = manifest[key]
+    if (!chunk || files.has(chunk.file)) return
+    files.add(chunk.file)
+    for (const css of chunk.css || []) files.add(css)
+    for (const dep of chunk.imports || []) visit(dep)
+  }
+  const moduleKey = pageModule(routePath)
+  if (!manifest[moduleKey]) throw new Error(`No built chunk for ${moduleKey} (${routePath})`)
+  visit(moduleKey)
+  return [...files]
+    .filter((file) => !html.includes(`/${file}"`))
+    .map((file) =>
+      file.endsWith('.css')
+        ? `    <link rel="stylesheet" crossorigin href="/${file}">\n`
+        : `    <link rel="modulepreload" crossorigin href="/${file}">\n`
+    )
+    .join('')
+}
+
+function renderRouteHtml(template, route, manifest) {
   const canonical = `${DOMAIN}${route.path === '/' ? '/' : route.path}`
   const ogType = route.ogType || 'website'
   const ogImage = route.ogImage || DEFAULT_OG_IMAGE
@@ -101,13 +145,20 @@ function renderRouteHtml(template, route) {
     html = html.replace('</head>', schemaTag)
   }
 
+  if (route.noindex) {
+    html = replaceTag(html, /<meta\s+name="robots"\s+content="[^"]*"\s*\/?>/i, '<meta name="robots" content="noindex, nofollow" />')
+    html = html.replace(/\s*<link\s+rel="canonical"[^>]*>/i, '')
+  }
+
+  html = html.replace('</head>', `${preloadTags(manifest, route.path, html)}  </head>`)
+
   // Populate #root with semantic static HTML for non-JS crawlers (replaced cleanly by React createRoot on hydration)
   html = html.replace('<div id="root"></div>', `<div id="root">${route.bodyHtml}</div>`)
 
   return html
 }
 
-function buildRoutes() {
+export function buildRoutes() {
   const devDiv = DIVISIONS.find((d) => d.id === 'development') || DIVISIONS[0]
   const creatorDiv = DIVISIONS.find((d) => d.id === 'creator') || DIVISIONS[1]
 
@@ -511,10 +562,12 @@ function main() {
     throw new Error(`Missing build output at ${templatePath}. Run vite build first.`)
   }
   const template = fs.readFileSync(templatePath, 'utf8')
+  const manifestDir = path.join(DIST_DIR, '.vite')
+  const manifest = JSON.parse(fs.readFileSync(path.join(manifestDir, 'manifest.json'), 'utf8'))
   const routes = buildRoutes()
 
   for (const route of routes) {
-    const html = renderRouteHtml(template, route)
+    const html = renderRouteHtml(template, route, manifest)
     const outFile =
       route.path === '/'
         ? templatePath
@@ -523,7 +576,18 @@ function main() {
     fs.writeFileSync(outFile, html, 'utf8')
   }
 
+  // Vercel serves 404.html with a real 404 status for unmatched URLs
+  const notFound = {
+    path: '/404',
+    noindex: true,
+    title: '404 | Page Not Found | Flo Studios',
+    description: 'The page you requested could not be found. Return to the Flo Studios homepage or explore our work and open careers.',
+    bodyHtml: '<main><h1>Page Not Found</h1><p><a href="/">Return to Home</a></p></main>',
+  }
+  fs.writeFileSync(path.join(DIST_DIR, '404.html'), renderRouteHtml(template, notFound, manifest), 'utf8')
+  fs.rmSync(manifestDir, { recursive: true })
+
   console.log(`Pre-rendered ${routes.length} static SEO/GEO routes into dist/`)
 }
 
-main()
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main()

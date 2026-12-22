@@ -1,4 +1,4 @@
-import { lazy, Suspense } from 'react'
+import { Suspense } from 'react'
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import { AnimatePresence } from 'framer-motion'
 import FocusLensNavbar from './components/FocusLensNavbar'
@@ -6,33 +6,9 @@ import Footer from './components/Footer'
 import SmoothScroll from './components/SmoothScroll'
 import ScrollToTop from './components/ScrollToTop'
 import ErrorBoundary from './components/ErrorBoundary'
-import HomePage from './pages/HomePage'
+import { HomePage } from './pages/homePageLoader'
+import { lazyWithRetry } from './utils/lazyWithRetry'
 import './pages/Pages.css'
-
-// Resilient lazy-loaded secondary routes: auto-reloads if browser attempts to load stale deployment chunk
-function lazyWithRetry(componentImport) {
-  return lazy(async () => {
-    try {
-      return await componentImport()
-    } catch (error) {
-      try {
-        const canUseStorage = typeof window !== 'undefined' && typeof window.sessionStorage !== 'undefined'
-        const alreadyRefreshed = canUseStorage ? window.sessionStorage.getItem('flo_chunk_retry') : null
-        if (!alreadyRefreshed) {
-          if (canUseStorage) window.sessionStorage.setItem('flo_chunk_retry', 'true')
-          if (typeof window !== 'undefined') {
-            window.location.reload()
-            return { default: () => null }
-          }
-        }
-        if (canUseStorage) window.sessionStorage.removeItem('flo_chunk_retry')
-      } catch {
-        // Fallback gracefully if storage access is denied
-      }
-      throw error
-    }
-  })
-}
 
 const WorkPage = lazyWithRetry(() => import('./pages/WorkPage'))
 const AboutPage = lazyWithRetry(() => import('./pages/AboutPage'))
