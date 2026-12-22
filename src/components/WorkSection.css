@@ -59,7 +59,6 @@
   overflow: hidden;
   clip-path: inset(var(--inset-y, 0) var(--inset-x, 0));
   pointer-events: auto;
-  transition: opacity .35s ease;
 }
 .project-gallery__media :is(img, video) {
   position: absolute;
@@ -126,7 +125,6 @@
 .project-gallery__cursor { display: none; }
 @media (hover: hover) and (pointer: fine) {
   .project-gallery__card { cursor: none; }
-  .project-gallery__stage:has(.project-gallery__media:hover) .project-gallery__media:not(:hover) { opacity: .7; }
   .project-gallery__cursor {
     display: block;
     position: absolute;
