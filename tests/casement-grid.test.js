@@ -107,27 +107,9 @@ test('4. readCards parses video and image items with weights and links', () => {
   assert.equal(cards[1].videoMp4, '/reels/apple.mp4')
 })
 
-test('5. Homepage gallery connects project filters, case studies and playable reels', () => {
+test('5. Homepage gallery connects case studies and playable reels', () => {
   const source = fs.readFileSync(path.join(repoRoot, 'src/components/WorkSection.jsx'), 'utf8')
-  assert.ok(source.includes('<ProjectGallery key={activeFilter} items={items}'))
-  assert.ok(source.includes('WORK_ITEMS.filter(item => item.tags.includes(activeFilter))'))
+  assert.ok(source.includes('<ProjectGallery items={WORK_ITEMS}'))
   assert.equal((source.match(/href: '\/work\//g) || []).length, (source.match(/slug: '/g) || []).length, 'every project links to its case study')
   assert.match(source, /<video[\s\S]*?muted[\s\S]*?preload="none"/)
-})
-
-test('6. Motion reels (Apple Product Motion, Blitzit 2.0 Interface) are categorized under Creator and excluded from Development', () => {
-  const workSectionCode = fs.readFileSync(
-    path.join(repoRoot, 'src/components/WorkSection.jsx'),
-    'utf8'
-  )
-
-  const appleMatch = workSectionCode.match(/title:\s*'Apple Product Motion'[\s\S]*?tags:\s*\[([^\]]+)\]/)
-  assert.ok(appleMatch, 'Apple Product Motion item must exist in WORK_ITEMS')
-  assert.ok(!appleMatch[1].includes("'development'"), 'Apple Product Motion must not have development tag')
-  assert.ok(appleMatch[1].includes("'creator'"), 'Apple Product Motion must have creator tag')
-
-  const blitzitMatch = workSectionCode.match(/title:\s*'Blitzit 2\.0 Interface'[\s\S]*?tags:\s*\[([^\]]+)\]/)
-  assert.ok(blitzitMatch, 'Blitzit 2.0 Interface item must exist in WORK_ITEMS')
-  assert.ok(!blitzitMatch[1].includes("'development'"), 'Blitzit 2.0 Interface must not have development tag')
-  assert.ok(blitzitMatch[1].includes("'creator'"), 'Blitzit 2.0 Interface must have creator tag')
 })

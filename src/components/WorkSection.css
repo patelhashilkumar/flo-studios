@@ -1,112 +1,7 @@
 /* ═══ Proof Of Work Section ═══ */
 .work-section {
-  padding: var(--space-section) 0;
+  padding: 0 0 var(--space-section);
   position: relative;
-}
-
-.work-section__header {
-  display: flex;
-  flex-direction: column;
-  gap: 1.75rem;
-  margin-bottom: 2.25rem;
-}
-
-.work-section__title-wrap {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  max-width: 960px;
-}
-
-.work-section__headline {
-  font-family: var(--font-manrope), 'Manrope', sans-serif;
-  font-size: clamp(2rem, 3.6vw, 3.2rem);
-  font-weight: 800;
-  line-height: 1.12;
-  letter-spacing: -0.035em;
-  color: var(--color-text);
-  margin: 0;
-}
-
-.work-section__filter-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.25rem;
-  width: 100%;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
-  padding-bottom: 1.25rem;
-}
-
-.work-section__filters {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: nowrap;
-  overflow-x: auto;
-  overflow-y: visible;
-  padding: 8px 4px;
-  margin: -8px -4px;
-  scrollbar-width: none;
-  -webkit-overflow-scrolling: touch;
-  max-width: 100%;
-}
-
-.work-section__filters::-webkit-scrollbar {
-  display: none;
-}
-
-.work-section__filter-meta {
-  font-family: var(--font-manrope), sans-serif;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--color-text-tertiary);
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-
-.work-section__filter {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  font-family: var(--font-manrope), 'Manrope', sans-serif;
-  font-size: 13.5px;
-  font-weight: 600;
-  height: 42px;
-  padding: 0 18px;
-  border-radius: var(--radius-full);
-  color: #4b4b54;
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  background: #fafafb;
-  cursor: pointer;
-  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
-  white-space: nowrap;
-  user-select: none;
-  flex-shrink: 0;
-}
-
-.work-section__filter:hover {
-  color: #0e0e12;
-  border-color: rgba(0, 0, 0, 0.22);
-  background: #f0f0f4;
-}
-
-.work-section__filter--active {
-  color: #ffffff;
-  background: #000000;
-  border-color: #000000;
-}
-
-.work-section__filter--active:hover {
-  color: #ffffff;
-  background: #000000;
-  border-color: #000000;
-}
-
-@media (max-width: 768px) {
-  .work-section__filter-meta {
-    display: none;
-  }
 }
 
 .work-section__cta {
@@ -133,10 +28,6 @@
   color: #ffffff;
   border-color: #000000;
   opacity: 1;
-}
-
-@media (max-width: 768px) {
-  .work-section__header { align-items: flex-start; }
 }
 
 /* Pinned vertical gallery: one large project centred, cropped neighbours above and below */

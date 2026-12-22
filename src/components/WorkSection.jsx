@@ -1,13 +1,9 @@
 import { useState, useRef, useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { MOTION_REELS } from '../data/motionReels'
 import { observeVisibility } from '../utils/observeVisibility'
 import { dwell, layoutCards, stageMetrics } from '../utils/workGalleryLayout'
 import './WorkSection.css'
-
-gsap.registerPlugin(ScrollTrigger)
 
 const WORK_ITEMS = [
   {
@@ -15,7 +11,6 @@ const WORK_ITEMS = [
     slug: 'c4future',
     label: 'C4Future',
     href: '/work/c4future',
-    tags: ['development', 'product'],
     category: 'Climate AI',
     image: '/work/c4future/carbon-thumb.webp',
   },
@@ -24,7 +19,6 @@ const WORK_ITEMS = [
     slug: 'relay',
     label: 'Relay',
     href: '/work/relay',
-    tags: ['development', 'product'],
     category: 'Team Messaging',
     image: '/work/relay/relay-thumb.webp',
   },
@@ -33,7 +27,6 @@ const WORK_ITEMS = [
     slug: 'sv-showreel',
     label: 'SV Showreel',
     href: '/work/sv-showreel',
-    tags: ['creator', 'motion', 'brand'],
     category: 'Direction & Animation',
     image: MOTION_REELS.sv.poster,
     videoWebm: MOTION_REELS.sv.webm,
@@ -46,7 +39,6 @@ const WORK_ITEMS = [
     slug: 'blitzit-motion',
     label: 'Blitzit 2.0',
     href: '/work/blitzit-motion',
-    tags: ['creator', 'motion', 'product'],
     category: 'App & Micro-Interactions',
     image: MOTION_REELS.blitzit.poster,
     videoWebm: MOTION_REELS.blitzit.webm,
@@ -59,7 +51,6 @@ const WORK_ITEMS = [
     slug: 'abstruct',
     label: 'Abstruct',
     href: '/work/abstruct',
-    tags: ['creator', 'brand'],
     category: 'Brand Identity',
     image: '/work/abstruct/web/abstruct-thumb.webp',
   },
@@ -68,7 +59,6 @@ const WORK_ITEMS = [
     slug: 'apple-motion',
     label: 'Apple Motion',
     href: '/work/apple-motion',
-    tags: ['creator', 'motion', 'product'],
     category: 'CGI & 3D Motion',
     image: MOTION_REELS.apple.poster,
     videoWebm: MOTION_REELS.apple.webm,
@@ -81,7 +71,6 @@ const WORK_ITEMS = [
     slug: 'peak-club',
     label: 'Peak Club',
     href: '/work/peak-club',
-    tags: ['creator', 'brand', 'product'],
     category: 'Alpine Apparel & Telemetry',
     image: '/work/peak-club/peak-head.webp',
   },
@@ -90,18 +79,10 @@ const WORK_ITEMS = [
     slug: 'ember-salt',
     label: 'Ember & Salt',
     href: '/work/ember-salt',
-    tags: ['creator', 'brand'],
     category: 'Hospitality & Dining',
     image: '/work/ember-salt/ember-fire.jpg',
   },
 ]
-
-const FILTER_CATEGORIES = [
-  { id: 'all', label: 'All' },
-  { id: 'development', label: 'Development' },
-  { id: 'creator', label: 'Creator' },
-]
-
 
 function hasWorkItemVideo(item) {
   return Boolean(item && (item.videoWebm || item.videoMp4 || item.video))
@@ -238,49 +219,11 @@ function ProjectGallery({ items }) {
 }
 
 export default function WorkSection() {
-  const [activeFilter, setActiveFilter] = useState('all')
-  const items = activeFilter === 'all' ? WORK_ITEMS : WORK_ITEMS.filter(item => item.tags.includes(activeFilter))
-
-  // The section changes height with the filter, so later scroll animations need new positions
-  useEffect(() => { ScrollTrigger.refresh() }, [activeFilter])
-
   return (
     <section className="work-section" id="proof-of-work">
-      <div className="container">
-        {/* Section Header */}
-        <div className="work-section__header">
-          <div className="work-section__title-wrap">
-            <h2 className="work-section__headline">
-              Selected work across product engineering, AI systems, and motion.
-            </h2>
-          </div>
+      <h2 className="sr-only">Selected work across product engineering, AI systems, and motion.</h2>
 
-          <div className="work-section__filter-bar">
-            <div className="work-section__filters" role="group" aria-label="Filter case studies">
-              {FILTER_CATEGORIES.map((cat) => {
-                const isActive = activeFilter === cat.id
-                return (
-                  <button
-                    key={cat.id}
-                    type="button"
-                    aria-pressed={isActive}
-                    className={`work-section__filter ${isActive ? 'work-section__filter--active' : ''}`}
-                    onClick={() => setActiveFilter(cat.id)}
-                  >
-                    <span className="work-section__filter-label">{cat.label}</span>
-                  </button>
-                )
-              })}
-            </div>
-            <div className="work-section__filter-meta">
-              <span>{items.length} Featured Works</span>
-            </div>
-          </div>
-        </div>
-
-      </div>
-
-      <ProjectGallery key={activeFilter} items={items} />
+      <ProjectGallery items={WORK_ITEMS} />
 
       <div className="container">
         {/* Footer Link */}
