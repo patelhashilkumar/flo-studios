@@ -51,7 +51,7 @@
   border: none;
   border-radius: 9999px;
   padding: 0.55rem 1.15rem;
-  font-family: var(--font-manrope), 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: var(--font-manrope);
   font-size: clamp(0.72rem, 0.85vw, 0.8rem);
   font-weight: 700;
   letter-spacing: 0.03em;
@@ -110,7 +110,7 @@
 }
 
 .home-spotlight__heading {
-  font-family: var(--font-manrope), 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: var(--font-manrope);
   font-size: clamp(2rem, 3.2vw, 3.25rem);
   font-weight: 800;
   line-height: 1.15;
@@ -120,7 +120,7 @@
 }
 
 .home-spotlight__description {
-  font-family: var(--font-manrope), 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: var(--font-manrope);
   font-size: clamp(1rem, 1.15vw, 1.125rem);
   font-weight: 450;
   line-height: 1.65;
@@ -144,7 +144,7 @@
 }
 
 .home-spotlight__stat-val {
-  font-family: var(--font-manrope), 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: var(--font-manrope);
   font-size: clamp(1.15rem, 1.5vw, 1.35rem);
   font-weight: 800;
   letter-spacing: -0.02em;
@@ -152,7 +152,7 @@
 }
 
 .home-spotlight__stat-lbl {
-  font-family: var(--font-manrope), 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: var(--font-manrope);
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -172,7 +172,7 @@
   justify-content: center;
   background-color: #0d0d11;
   color: #ffffff;
-  font-family: var(--font-manrope), 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: var(--font-manrope);
   font-size: clamp(0.88rem, 1vw, 0.95rem);
   font-weight: 600;
   letter-spacing: 0.01em;

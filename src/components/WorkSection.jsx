@@ -6,6 +6,8 @@ import { MOTION_REELS } from '../data/motionReels'
 import { observeVisibility } from '../utils/observeVisibility'
 import { dwell, layoutCards, stageMetrics } from '../utils/workGalleryLayout'
 import './WorkSection.css'
+import { prefersReducedMotion } from '../utils/prefersReducedMotion'
+import VideoSources from './VideoSources'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -35,8 +37,6 @@ const WORK_ITEMS = [
     image: MOTION_REELS.sv.poster,
     videoWebm: MOTION_REELS.sv.webm,
     videoMp4: MOTION_REELS.sv.mp4,
-    videoWebmMobile: MOTION_REELS.sv.webmMobile,
-    videoMp4Mobile: MOTION_REELS.sv.mp4Mobile,
   },
   {
     title: 'Blitzit 2.0 Interface',
@@ -47,8 +47,6 @@ const WORK_ITEMS = [
     image: MOTION_REELS.blitzit.poster,
     videoWebm: MOTION_REELS.blitzit.webm,
     videoMp4: MOTION_REELS.blitzit.mp4,
-    videoWebmMobile: MOTION_REELS.blitzit.webmMobile,
-    videoMp4Mobile: MOTION_REELS.blitzit.mp4Mobile,
   },
   {
     title: 'ABSTRUCT',
@@ -67,8 +65,6 @@ const WORK_ITEMS = [
     image: MOTION_REELS.apple.poster,
     videoWebm: MOTION_REELS.apple.webm,
     videoMp4: MOTION_REELS.apple.mp4,
-    videoWebmMobile: MOTION_REELS.apple.webmMobile,
-    videoMp4Mobile: MOTION_REELS.apple.mp4Mobile,
   },
   {
     title: 'Peak Club Snowboarding',
@@ -97,10 +93,7 @@ function PreviewVideo({ item }) {
   return (
     <video className={playing ? 'is-playing' : undefined} autoPlay muted loop playsInline
       preload="none" aria-hidden="true" tabIndex={-1} onPlaying={() => setPlaying(true)}>
-      {item.videoWebmMobile && <source src={item.videoWebmMobile} type="video/webm" media="(max-width: 768px)" />}
-      {item.videoMp4Mobile && <source src={item.videoMp4Mobile} type="video/mp4" media="(max-width: 768px)" />}
-      {item.videoWebm && <source src={item.videoWebm} type="video/webm" />}
-      {item.videoMp4 && <source src={item.videoMp4} type="video/mp4" />}
+      <VideoSources webm={item.videoWebm} mp4={item.videoMp4} />
     </video>
   )
 }
@@ -118,7 +111,7 @@ function ProjectGallery({ items }) {
 
   // GSAP eases the gallery towards the page scroll; positions are written directly, without React renders
   useEffect(() => {
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const reducedMotion = prefersReducedMotion()
     const state = { progress: 0 }
     let mounted = true
     let metrics
@@ -200,7 +193,7 @@ function ProjectGallery({ items }) {
   // Start a motion preview only once the visitor settles on that project
   useEffect(() => {
     if (!visible || !hasWorkItemVideo(items[active])) return
-    if (navigator.connection?.saveData || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (navigator.connection?.saveData || prefersReducedMotion()) return
     const timer = setTimeout(() => setPreviewing(active), 450)
     return () => {
       clearTimeout(timer)
@@ -213,7 +206,7 @@ function ProjectGallery({ items }) {
     const step = items.length > 1 ? range / (items.length - 1) : 0
     const top = window.scrollY + track.current.getBoundingClientRect().top + step * index
     if (window.__lenis) window.__lenis.scrollTo(top, { duration: 1.6, easing: gsap.parseEase('power3.inOut') })
-    else window.scrollTo({ top, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })
+    else window.scrollTo({ top, behavior: prefersReducedMotion() ? 'instant' : 'smooth' })
   }
 
   function moveCursor(event) {

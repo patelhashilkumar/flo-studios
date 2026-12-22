@@ -19,9 +19,9 @@ test('1. WorkPage JSX implements Instrument.com abacus filter nav and display mo
   assert.ok(code.includes("id: 'stack', label: 'STACK'"), 'Includes STACK mode')
   assert.ok(code.includes("id: 'grid', label: 'GRID'"), 'Includes GRID mode')
 
-  // Check abacus bead layoutIds
-  assert.ok(code.includes('layoutId="workFilterBead"'), 'Filter abacus uses workFilterBead')
-  assert.ok(code.includes('layoutId="workDisplayBead"'), 'Display abacus uses workDisplayBead')
+  // Check abacus sliding highlights
+  assert.ok(code.includes('group="workFilterBead"'), 'Filter abacus uses workFilterBead')
+  assert.ok(code.includes('group="workDisplayBead"'), 'Display abacus uses workDisplayBead')
 })
 
 test('2. WorkPage JSX renders edge-to-edge wordmark, Instrument Serif intro, and outro manifesto', () => {

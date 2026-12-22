@@ -13,7 +13,7 @@ test('1. Both divisions render the same 3D stack, pausing off screen and for red
   assert.match(stackCss, /transform-style: preserve-3d/)
   assert.match(stack, /STACK_LAYERS\[division\]/)
   assert.match(stack, /observeVisibility/)
-  assert.match(stack, /prefers-reduced-motion/)
+  assert.match(stack, /prefersReducedMotion\(\)/)
   for (const division of ['development', 'creator']) assert.match(layers, new RegExp(`${division}: \\[`))
 })
 

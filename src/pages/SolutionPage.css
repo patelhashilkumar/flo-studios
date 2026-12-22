@@ -2,7 +2,7 @@
   background: var(--color-bg, #ffffff);
   color: var(--color-text, #0e0e12);
   padding: clamp(6rem, 10vw, 8.5rem) 0 clamp(4rem, 7vw, 6rem);
-  font-family: var(--font-manrope), 'Manrope', sans-serif;
+  font-family: var(--font-manrope);
 }
 
 .solution-page__container {

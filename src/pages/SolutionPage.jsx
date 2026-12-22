@@ -1,6 +1,7 @@
+import { SITE_URL } from '../data/site'
 import { useState, useMemo } from 'react'
 import { Link } from 'react-router-dom'
-import { motion } from 'framer-motion'
+import * as m from 'framer-motion/m'
 import SEO from '../components/SEO'
 import { solutionSeo } from '../data/seo'
 import { SOLUTIONS, SOLUTION_LIST, TECH_STACK } from '../data/solutionsData'
@@ -26,10 +27,10 @@ export default function SolutionPage({ slug }) {
     () => [
       {
         '@type': 'Service',
-        '@id': `https://www.flostudio.co${data.path}#service`,
+        '@id': `${SITE_URL}${data.path}#service`,
         name: data.h1,
         serviceType: data.division,
-        provider: { '@id': 'https://www.flostudio.co/#organization' },
+        provider: { '@id': `${SITE_URL}/#organization` },
         areaServed: [
           { '@type': 'City', name: 'London' },
           { '@type': 'Country', name: 'United Kingdom' },
@@ -54,10 +55,10 @@ export default function SolutionPage({ slug }) {
   )
 
   return (
-    <motion.main className="solution-page" variants={pageV} initial="initial" animate="animate" exit="exit">
+    <m.main className="solution-page" variants={pageV} initial="initial" animate="animate" exit="exit">
       <SEO
         {...solutionSeo(data)}
-        canonicalUrl={`https://www.flostudio.co${data.path}`}
+        canonicalUrl={`${SITE_URL}${data.path}`}
         breadcrumbs={[
           { name: 'Home', url: '/' },
           { name: 'Services', url: '/services' },
@@ -184,6 +185,6 @@ export default function SolutionPage({ slug }) {
           </div>
         </nav>
       </div>
-    </motion.main>
+    </m.main>
   )
 }

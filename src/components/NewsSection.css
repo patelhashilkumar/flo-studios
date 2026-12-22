@@ -11,17 +11,12 @@
 }
 
 .news-section__title {
-  font-family: var(--font-manrope), 'Manrope', sans-serif;
+  font-family: var(--font-manrope);
   font-size: clamp(1.4rem, 2.5vw, 2.2rem);
   font-weight: 800;
   letter-spacing: -0.015em;
   text-transform: uppercase;
   margin-bottom: 0.35rem;
-}
-
-.news-section__sub {
-  font-size: var(--fs-body);
-  color: var(--color-text-secondary);
 }
 
 .news-section__cta {
@@ -163,7 +158,7 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-family: var(--font-manrope), 'Manrope', sans-serif;
+  font-family: var(--font-manrope);
   font-size: var(--fs-small, 0.875rem);
   font-weight: 600;
   letter-spacing: 0.04em;

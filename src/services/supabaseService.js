@@ -7,6 +7,7 @@
 
 import { supabase, isSupabaseConfigured } from '../lib/supabase.js'
 import { INITIAL_JOB_POSTINGS } from '../data/jobPostings.js'
+import { mapJobFromDB } from './jobsFeed.js'
 
 let clientOverride = undefined
 
@@ -622,36 +623,6 @@ export async function deleteApplication(id, resumePath) {
 /**
  * Map DB row (snake_case) to client JobPosting model (camelCase)
  */
-function mapJobFromDB(row) {
-  return {
-    id: row.id,
-    slug: row.slug,
-    tabNumber: row.tab_number,
-    tabLabel: row.tab_label,
-    title: row.title,
-    division: row.division,
-    status: row.status,
-    badges: Array.isArray(row.badges) ? row.badges : [],
-    aboutCompany: row.about_company,
-    aboutJob: Array.isArray(row.about_job) ? row.about_job : [row.about_job],
-    responsibilities: Array.isArray(row.responsibilities) ? row.responsibilities : [],
-    compensationLead: row.compensation_lead,
-    compensationItems: Array.isArray(row.compensation_items) ? row.compensation_items : [],
-    compensationTerms: row.compensation_terms,
-    minimumQualifications: Array.isArray(row.minimum_qualifications) ? row.minimum_qualifications : [],
-    preferredQualifications: Array.isArray(row.preferred_qualifications) ? row.preferred_qualifications : [],
-    whatSuccessLooksLike: row.what_success_looks_like,
-    thrivePoints: Array.isArray(row.thrive_points) ? row.thrive_points : [],
-    companyMission: row.company_mission,
-    equalOpportunity: row.equal_opportunity,
-    legalDisclaimer: row.legal_disclaimer,
-    formConfig: row.form_config || {},
-    displayOrder: row.display_order,
-    createdAt: row.created_at,
-    updatedAt: row.updated_at
-  }
-}
-
 /**
  * Map client JobPosting model (camelCase) to DB row (snake_case)
  */

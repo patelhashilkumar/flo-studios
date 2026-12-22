@@ -1,6 +1,8 @@
 import { useState, useEffect, useRef, useMemo, useCallback } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { motion, AnimatePresence } from 'framer-motion'
+import { AnimatePresence } from 'framer-motion'
+import * as m from 'framer-motion/m'
+import VideoSources from './VideoSources'
 import {
   REST_FRAME,
   readCards,
@@ -119,9 +121,7 @@ function TileVideo({ src, videoWebm, videoMp4, playing, poster, className, label
         onPlaying={() => setIsVideoActive(true)}
         onPause={() => setIsVideoActive(false)}
       >
-        {videoWebm && <source src={videoWebm} type="video/webm" />}
-        {videoMp4 && <source src={videoMp4} type="video/mp4" />}
-        {src && !videoWebm && !videoMp4 && <source src={src} type="video/mp4" />}
+        <VideoSources webm={videoWebm} mp4={videoMp4 || (videoWebm ? '' : src)} />
         <track kind="captions" />
       </video>
     </div>
@@ -262,7 +262,7 @@ function LiveLightbox({
   const stop = (e) => e.stopPropagation()
 
   return (
-    <motion.div
+    <m.div
       ref={panelRef}
       role="dialog"
       aria-modal="true"
@@ -337,7 +337,7 @@ function LiveLightbox({
       )}
 
       <AnimatePresence initial={false} custom={heading}>
-        <motion.div
+        <m.div
           key={card.id}
           custom={heading}
           variants={{
@@ -354,7 +354,7 @@ function LiveLightbox({
           {card.kind === 'video' ? (
             <video
               ref={videoRef}
-              src={card.video}
+              poster={card.still || undefined}
               controls
               loop
               playsInline
@@ -364,8 +364,7 @@ function LiveLightbox({
               className="casement-lightbox-media"
               style={{ borderRadius: radius, background: '#000' }}
             >
-              {card.videoWebm && <source src={card.videoWebm} type="video/webm" />}
-              {card.videoMp4 && <source src={card.videoMp4} type="video/mp4" />}
+              <VideoSources webm={card.videoWebm} mp4={card.videoMp4} />
               <track kind="captions" />
             </video>
           ) : (
@@ -401,9 +400,9 @@ function LiveLightbox({
               </Link>
             )}
           </div>
-        </motion.div>
+        </m.div>
       </AnimatePresence>
-    </motion.div>
+    </m.div>
   )
 }
 

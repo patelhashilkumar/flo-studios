@@ -21,7 +21,7 @@ test('1. PurposeSection keeps the approved copy', () => {
 test('2. The headline is one accessible heading that still reads without motion', () => {
   assert.equal((jsx.match(/<h3/g) || []).length, 1)
   assert.match(jsx, /className="sr-only">\{HEADLINE\.join\(' '\)\}/)
-  assert.match(jsx, /prefers-reduced-motion/)
+  assert.match(jsx, /prefersReducedMotion\(\)/)
   assert.doesNotMatch(css, /\.purpose__char[^}]*opacity:\s*0/, 'letters must not depend on JavaScript to appear')
 })
 

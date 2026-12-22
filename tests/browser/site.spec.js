@@ -138,3 +138,44 @@ test('an admin can sign in and publish a job', async ({ page, saved }) => {
   const job = saved.find((request) => request.table === 'job_postings')
   expect([job.rows].flat()[0]).toMatchObject({ title: 'Test Engineer', status: 'active' })
 })
+
+test('someone can apply for a job, and the database library loads only then', async ({ page, saved }) => {
+  const scripts = []
+  page.on('request', (request) => scripts.push(request.url()))
+  await page.route('**/storage/v1/object/resumes/**', (route) => route.fulfill({ json: { Id: '1', Key: 'resumes/cv.pdf', path: 'cv.pdf' } }))
+  await page.goto('/careers')
+  await expect(page.locator('h1')).toBeVisible()
+  await page.waitForLoadState('networkidle')
+  expect(scripts.filter((url) => /supabase-[\w-]+\.js/.test(url)), 'loaded before anyone applies').toEqual([])
+
+  await page.locator('#careers-name').fill('Test Applicant')
+  await page.locator('#careers-email').fill('applicant@example.com')
+  await page.locator('#careers-region').selectOption({ index: 1 })
+  await page.locator('#careers-experience').selectOption({ index: 1 })
+  await page.locator('#careers-resume').setInputFiles({ name: 'cv.pdf', mimeType: 'application/pdf', buffer: Buffer.from('%PDF-1.4 test') })
+  await page.locator('#careers-notes').fill('Five years of relevant experience.')
+  await page.locator('#careers-terms').check()
+  await page.getByRole('button', { name: /Submit Application/ }).click()
+  await expect(page.getByText('Thank you! Your application')).toBeVisible()
+  const application = saved.find((request) => request.table === 'job_applications')
+  expect([application.rows].flat()[0]).toMatchObject({ name: 'Test Applicant', email: 'applicant@example.com' })
+})
+
+test('videos use the smallest format the browser can play', async ({ page }) => {
+  await page.goto('/')
+  await expect.poll(() => page.locator('.hero video').first().evaluate((video) => video.currentSrc)).toContain('/videos/apple-av1.webm')
+  await page.goto('/work')
+  const video = page.locator('.media-video').first()
+  await video.scrollIntoViewIfNeeded()
+  await expect.poll(() => video.evaluate((element) => element.currentSrc)).toContain('-av1.webm')
+  await expect.poll(() => video.evaluate((element) => element.currentTime)).toBeGreaterThan(0)
+})
+
+test('the menu highlight slides between buttons', async ({ page }) => {
+  await page.goto('/work')
+  const tabs = page.getByRole('tablist', { name: 'Filter work by category' }).getByRole('tab')
+  await tabs.nth(2).click()
+  await expect(tabs.nth(2).locator('.bead')).toHaveCount(1)
+  expect(await tabs.nth(2).locator('.bead').evaluate((bead) => bead.getAnimations().length)).toBe(1)
+  await expect(tabs.first().locator('.bead')).toHaveCount(0)
+})

@@ -1,7 +1,8 @@
+import { SITE_URL } from '../data/site'
 import { legalPageTransition } from '../utils/pageTransitions'
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import { motion } from 'framer-motion'
+import * as m from 'framer-motion/m'
 import SEO from '../components/SEO'
 import { PAGE_SEO } from '../data/seo'
 import './LegalPage.css'
@@ -13,7 +14,7 @@ export default function PrivacyPage() {
   }, [])
 
   return (
-    <motion.main
+    <m.main
       className="legal-page"
       variants={legalPageTransition}
       initial="initial"
@@ -22,10 +23,10 @@ export default function PrivacyPage() {
     >
       <SEO
         {...PAGE_SEO['/privacy']}
-        canonicalUrl="https://www.flostudio.co/privacy"
+        canonicalUrl={`${SITE_URL}/privacy`}
         breadcrumbs={[
-          { name: 'Home', item: 'https://www.flostudio.co/', url: 'https://www.flostudio.co/' },
-          { name: 'Privacy Policy', item: 'https://www.flostudio.co/privacy', url: 'https://www.flostudio.co/privacy' },
+          { name: 'Home', url: `${SITE_URL}/` },
+          { name: 'Privacy Policy', url: `${SITE_URL}/privacy` },
         ]}
       />
 
@@ -247,6 +248,6 @@ export default function PrivacyPage() {
           </section>
         </div>
       </div>
-    </motion.main>
+    </m.main>
   )
 }

@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
-import { motion, useMotionValue, animate, AnimatePresence } from 'framer-motion'
+import { useMotionValue, animate, AnimatePresence } from 'framer-motion'
+import * as m from 'framer-motion/m'
 import Envelope from './EnvelopeArt'
 import { range, smooth, soft, pose } from '../utils/envelopeMath'
 import './MotionContactForm.css'
@@ -59,12 +60,11 @@ function MotionSubmitButton({ status, disabled, onReset }) {
   const isSuccess = status === 'success'
 
   return (
-    <motion.button
+    <m.button
       type={isSuccess ? 'button' : 'submit'}
       disabled={disabled || isPending}
       onClick={isSuccess ? onReset : undefined}
       className={`motion-submit-btn ${isSuccess ? 'motion-submit-btn--success' : ''}`}
-      layout
       transition={{ type: 'spring', stiffness: 450, damping: 32 }}
       whileTap={status === 'idle' ? { scale: 0.98 } : {}}
       title={isSuccess ? 'Click to send another message' : 'Send message'}
@@ -73,7 +73,7 @@ function MotionSubmitButton({ status, disabled, onReset }) {
         {isPending ? 'Sending…' : isSuccess ? 'Thank you, message received.' : 'Send message'}
       </span>
       <SubmitIcon isPending={isPending} isSuccess={isSuccess} />
-    </motion.button>
+    </m.button>
   )
 }
 
@@ -406,7 +406,7 @@ export default function MotionContactForm({ activeSubject, initialDivision }) {
           {/* Feedback note when delivery finishes or fails */}
           <AnimatePresence>
             {submitError && (
-              <motion.div
+              <m.div
                 role="alert"
                 className="motion-form__feedback motion-form__feedback--error"
                 style={{ color: '#c53030', marginTop: '0.75rem', fontWeight: 500 }}
@@ -415,17 +415,17 @@ export default function MotionContactForm({ activeSubject, initialDivision }) {
                 exit={{ opacity: 0 }}
               >
                 ⚠️ {submitError}
-              </motion.div>
+              </m.div>
             )}
             {status === 'success' && !submitError && (
-              <motion.div
+              <m.div
                 className="motion-form__feedback"
                 initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0 }}
               >
                 ✓ Thank you! Your note has been delivered into our studio mailbox.
-              </motion.div>
+              </m.div>
             )}
           </AnimatePresence>
         </form>

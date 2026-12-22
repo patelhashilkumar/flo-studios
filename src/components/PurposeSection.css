@@ -19,7 +19,7 @@
   grid-column: 1 / -1;
   margin: 0 0 clamp(2rem, 4vw, 3.5rem);
   color: #6b6b74;
-  font-family: var(--font-manrope), sans-serif;
+  font-family: var(--font-manrope);
   font-size: 12px;
   font-weight: 600;
   letter-spacing: .08em;
@@ -27,7 +27,7 @@
 }
 .purpose__lead {
   margin: 0;
-  font-family: var(--font-manrope), sans-serif;
+  font-family: var(--font-manrope);
   font-size: clamp(1.5rem, 2.25vw, 2.15rem);
   font-weight: 700;
   line-height: 1.18;
@@ -51,7 +51,7 @@
 .purpose__text {
   margin: 0;
   color: #3f3f46;
-  font-family: var(--font-manrope), sans-serif;
+  font-family: var(--font-manrope);
   font-size: clamp(1rem, 1.1vw, 1.0625rem);
   line-height: 1.6;
 }
@@ -64,7 +64,7 @@
   border-radius: 999px;
   background: #000;
   color: #fff;
-  font-family: var(--font-manrope), sans-serif;
+  font-family: var(--font-manrope);
   font-size: .95rem;
   font-weight: 700;
   letter-spacing: -.01em;

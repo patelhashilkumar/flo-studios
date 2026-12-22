@@ -1,11 +1,11 @@
-import { motion } from 'framer-motion'
+import * as m from 'framer-motion/m'
 import { Link } from 'react-router-dom'
 import SEO from '../components/SEO'
 import './NotFoundPage.css'
 
 export default function NotFoundPage() {
   return (
-    <motion.main
+    <m.main
       className="not-found-page"
       initial={{ opacity: 0, y: 15 }}
       animate={{ opacity: 1, y: 0 }}
@@ -36,6 +36,6 @@ export default function NotFoundPage() {
           </Link>
         </div>
       </div>
-    </motion.main>
+    </m.main>
   )
 }

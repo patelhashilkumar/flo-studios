@@ -1,5 +1,6 @@
 import { useRef, useEffect } from 'react'
 import './FooterWave.css'
+import { prefersReducedMotion } from '../utils/prefersReducedMotion'
 
 export default function FooterWave({ dark: isDark }) {
   const canvasRef = useRef(null)
@@ -17,7 +18,7 @@ export default function FooterWave({ dark: isDark }) {
     const canvas = canvasRef.current
     if (!canvas) return
 
-    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const still = prefersReducedMotion()
     const ctx = canvas.getContext('2d')
     if (!ctx) return
     let width = 0, height = 0

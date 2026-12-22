@@ -1,6 +1,7 @@
+import { SITE_URL } from '../data/site'
 import { pageFade } from '../utils/pageTransitions'
 import { useMemo, useState } from 'react'
-import { motion } from 'framer-motion'
+import * as m from 'framer-motion/m'
 import { Link, useSearchParams } from 'react-router-dom'
 import SEO from '../components/SEO'
 import { PAGE_SEO } from '../data/seo'
@@ -39,11 +40,11 @@ export default function ServicesPage() {
     () => [
       {
         '@type': 'Service',
-        '@id': 'https://www.flostudio.co/services#development',
+        '@id': `${SITE_URL}/services#development`,
         name: `${devDivision.name} (${devDivision.badge})`,
         serviceType: 'Full Build Lifecycle & Product Engineering',
         provider: {
-          '@id': 'https://www.flostudio.co/#organization',
+          '@id': `${SITE_URL}/#organization`,
         },
         areaServed: [
           { '@type': 'City', name: 'London' },
@@ -68,11 +69,11 @@ export default function ServicesPage() {
       },
       {
         '@type': 'Service',
-        '@id': 'https://www.flostudio.co/services#creator',
+        '@id': `${SITE_URL}/services#creator`,
         name: `${creatorDivision.name} (Secondary Division)`,
         serviceType: 'Creator Growth Systems & Media Production',
         provider: {
-          '@id': 'https://www.flostudio.co/#organization',
+          '@id': `${SITE_URL}/#organization`,
         },
         description: creatorDivision.whatWeDo.solution,
         offers: {
@@ -103,13 +104,13 @@ export default function ServicesPage() {
   )
 
   return (
-    <motion.main className="services-page" variants={pageFade} initial="initial" animate="animate" exit="exit">
+    <m.main className="services-page" variants={pageFade} initial="initial" animate="animate" exit="exit">
       <SEO
         {...PAGE_SEO['/services']}
-        canonicalUrl="https://www.flostudio.co/services"
+        canonicalUrl={`${SITE_URL}/services`}
         breadcrumbs={[
-          { name: 'Home', item: 'https://www.flostudio.co/', url: 'https://www.flostudio.co/' },
-          { name: 'Services & Divisions', item: 'https://www.flostudio.co/services', url: 'https://www.flostudio.co/services' },
+          { name: 'Home', url: `${SITE_URL}/` },
+          { name: 'Services & Divisions', url: `${SITE_URL}/services` },
         ]}
         schema={servicesSchema}
       />
@@ -172,6 +173,6 @@ export default function ServicesPage() {
           </div>
         </section>
       </div>
-    </motion.main>
+    </m.main>
   )
 }

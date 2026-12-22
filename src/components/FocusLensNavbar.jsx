@@ -1,6 +1,8 @@
 import { useState, useEffect, useCallback } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { motion, AnimatePresence } from 'framer-motion'
+import { AnimatePresence } from 'framer-motion'
+import * as m from 'framer-motion/m'
+import SlidingIndicator from './SlidingIndicator'
 import FloLogo from './FloLogo'
 import './FocusLensNavbar.css'
 
@@ -115,7 +117,7 @@ export default function FocusLensNavbar() {
 
     return (
       <li key={item.id} className="nav-item">
-        <motion.div
+        <m.div
           animate={motionStyle}
           transition={SPRING}
           className="nav-item-inner"
@@ -131,17 +133,13 @@ export default function FocusLensNavbar() {
           >
             {/* Sliding Focus Bead Indicator */}
             {isHovered && (
-              <motion.div
-                layoutId={`bead-${groupKey}`}
-                className="bead"
-                transition={SPRING}
-              />
+              <SlidingIndicator group={`bead-${groupKey}`} className="bead" />
             )}
             <span className="shape">
               <span className="label">{item.label}</span>
             </span>
           </Link>
-        </motion.div>
+        </m.div>
       </li>
     )
   }
@@ -170,7 +168,7 @@ export default function FocusLensNavbar() {
             </div>
 
             {/* ── 2. Center Slot: Flo Studios Brand Logo ── */}
-            <motion.div
+            <m.div
               className="global-nav-center-slot"
               animate={centerMotion}
               transition={SPRING}
@@ -187,7 +185,7 @@ export default function FocusLensNavbar() {
                 <FloLogo height="16px" color={isDarkNav ? "#ffffff" : "#000000"} />
                 <span className="global-nav-center-logo-text">FLO STUDIOS</span>
               </Link>
-            </motion.div>
+            </m.div>
 
             {/* ── 3. Right Secondary Navigation Group (Careers, Latest, Contact) ── */}
             <div className="global-nav-large__secondary abacus">
@@ -220,7 +218,7 @@ export default function FocusLensNavbar() {
         <AnimatePresence>
           {mobileOpen && (
             <>
-              <motion.div
+              <m.div
                 key="nav-backdrop"
                 className="global-nav-mobile-backdrop"
                 initial={{ opacity: 0 }}
@@ -230,7 +228,7 @@ export default function FocusLensNavbar() {
                 onClick={() => setMobileOpen(false)}
                 aria-hidden="true"
               />
-              <motion.div
+              <m.div
                 key="nav-drawer"
                 className="global-nav-mobile-drawer"
                 initial={{ opacity: 0, y: -12 }}
@@ -255,7 +253,7 @@ export default function FocusLensNavbar() {
                     )
                   })}
                 </div>
-              </motion.div>
+              </m.div>
             </>
           )}
         </AnimatePresence>

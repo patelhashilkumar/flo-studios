@@ -28,7 +28,6 @@
 
 /* Footer sits on the same red as the closing section */
 body.abs-page .footer { background: #C31C18; }
-body.abs-page .footer__marquee-item { color: rgba(244, 239, 231, 0.9); }
 
 .abs__label {
   display: flex; align-items: center; gap: 0.75rem;
@@ -224,8 +223,6 @@ body.abs-page .footer__marquee-item { color: rgba(244, 239, 231, 0.9); }
 .abs .abs__digital-copy { min-height: 100dvh; padding: 7rem var(--container-padding, 1.5rem) 5rem; display: grid; align-content: center; justify-items: center; text-align: center; }
 .abs__digital-copy .abs__label { justify-content: center; margin-bottom: clamp(1.5rem, 3vw, 2.5rem); }
 .abs__digital-copy .abs__text { max-width: 24ch; margin-inline: auto; font-size: clamp(1.8rem, 4.2vw, 4.4rem); font-weight: 500; line-height: 1.15; letter-spacing: -0.03em; }
-.abs__split { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: center; padding: var(--abs-gap) 0; }
-.abs__split .abs__frame img { aspect-ratio: 1145 / 1374; }
 
 /* Applications: separate images, each shown whole */
 .abs__apps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; }
@@ -342,7 +339,7 @@ body.abs-page .footer__marquee-item { color: rgba(244, 239, 231, 0.9); }
   .abs__q { white-space: normal; text-wrap: balance; } /* 60px with quote marks needs about 800px of room for one line */
 }
 @media (max-width: 900px) {
-  .abs__role-grid, .abs__split { grid-template-columns: minmax(0, 1fr); }
+  .abs__role-grid { grid-template-columns: minmax(0, 1fr); }
   .abs__apps { grid-template-columns: minmax(0, 1fr); }
   .abs__palette { flex-direction: column; height: 520px; }
   .abs__palette li { clip-path: inset(0 0 100% 0); flex-direction: row; align-items: center; flex-wrap: wrap; padding: 1rem 1.1rem; }

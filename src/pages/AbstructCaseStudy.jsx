@@ -1,10 +1,12 @@
+import { SITE_URL } from '../data/site'
 import { pageFade } from '../utils/pageTransitions'
-import { motion } from 'framer-motion'
+import * as m from 'framer-motion/m'
 import { Link } from 'react-router-dom'
 import { useRef, useEffect, useState } from 'react'
 import SEO from '../components/SEO'
 import { PAGE_SEO } from '../data/seo'
 import './AbstructCaseStudy.css'
+import { prefersReducedMotion } from '../utils/prefersReducedMotion'
 
 
 const IMG = '/work/abstruct/web/'
@@ -58,7 +60,7 @@ function PaletteMotion() {
   }, [])
 
   useEffect(() => {
-    if (!on || hold || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (!on || hold || prefersReducedMotion()) return
     const t = setInterval(() => setActive((a) => (a + 1) % PALETTE.length), 2600)
     return () => clearInterval(t)
   }, [on, hold])
@@ -128,7 +130,7 @@ function BeamScene() {
   const w3Ref = useRef(null)
 
   useEffect(() => {
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const reduce = prefersReducedMotion()
     const fig = figRef.current
     let raf = 0
     let hit = false
@@ -276,19 +278,19 @@ export default function AbstructCaseStudy() {
   }, [])
 
   return (
-    <motion.main className="abs" ref={rootRef} variants={pageFade} initial="initial" animate="animate" exit="exit">
+    <m.main className="abs" ref={rootRef} variants={pageFade} initial="initial" animate="animate" exit="exit">
       <SEO
         {...PAGE_SEO['/work/abstruct']}
-        canonicalUrl="https://www.flostudio.co/work/abstruct"
+        canonicalUrl={`${SITE_URL}/work/abstruct`}
         breadcrumbs={[
-          { name: 'Home', item: 'https://www.flostudio.co/', url: 'https://www.flostudio.co/' },
-          { name: 'Work', item: 'https://www.flostudio.co/work', url: 'https://www.flostudio.co/work' },
-          { name: 'ABSTRUCT Construction', item: 'https://www.flostudio.co/work/abstruct', url: 'https://www.flostudio.co/work/abstruct' },
+          { name: 'Home', url: `${SITE_URL}/` },
+          { name: 'Work', url: `${SITE_URL}/work` },
+          { name: 'ABSTRUCT Construction', url: `${SITE_URL}/work/abstruct` },
         ]}
         schema={[
           {
             '@type': 'CreativeWork',
-            '@id': 'https://www.flostudio.co/work/abstruct#case-study',
+            '@id': `${SITE_URL}/work/abstruct#case-study`,
             headline: 'ABSTRUCT Construction - Brand Identity Case Study',
             name: 'ABSTRUCT Construction',
             description: 'Flo Studios built a monogram-led identity for ABSTRUCT Construction in ivory, charcoal and signal red, applied from site hoardings to hard hats and digital.',
@@ -296,12 +298,12 @@ export default function AbstructCaseStudy() {
             creator: {
               '@type': 'Organization',
               name: 'Flo Studios',
-              url: 'https://www.flostudio.co/',
+              url: `${SITE_URL}/`,
             },
             publisher: {
               '@type': 'Organization',
               name: 'Flo Studios',
-              url: 'https://www.flostudio.co/',
+              url: `${SITE_URL}/`,
             },
           },
         ]}
@@ -486,6 +488,6 @@ export default function AbstructCaseStudy() {
           </div>
         </div>
       </section>
-    </motion.main>
+    </m.main>
   )
 }

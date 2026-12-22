@@ -4,6 +4,7 @@ import { observeVisibility } from '../utils/observeVisibility'
 import { STACK_LAYERS } from '../data/stackLayers'
 import StackArt from './StackArt'
 import './DivisionStack.css'
+import { prefersReducedMotion } from '../utils/prefersReducedMotion'
 
 const TOP = 3
 
@@ -19,7 +20,7 @@ export default function DivisionStack({ division }) {
   // Lift the layers apart the first time the stack is seen
   useEffect(() => {
     const el = root.current
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (prefersReducedMotion()) return
     const ctx = gsap.context(() => {
       gsap.set(el, { '--gap': 2 })
       tilt.current = {

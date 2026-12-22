@@ -1,5 +1,4 @@
 import { useState, useEffect, useMemo } from 'react'
-import { Link } from 'react-router-dom'
 import {
   getSubmissions,
   loadSubmissionsFromCloud,
@@ -24,21 +23,15 @@ import {
   isAuthorizedAdminUser
 } from '../services/supabaseService'
 import SEO from '../components/SEO'
-import { IconRefresh, IconDownload, IconTrash, IconLock, IconBriefcase, IconMail, IconUsers, IconList, IconEdit, IconStar, IconFile, IconGrid, IconTable, IconInbox } from './admin/AdminIcons'
+import { IconDownload, IconInbox, IconLock, IconRefresh, IconTrash } from './admin/AdminIcons'
 import AdminLogin from './admin/AdminLogin'
+import AdminToolbar from './admin/AdminToolbar'
 import JobEditor from './admin/JobEditor'
+import JobsPanel from './admin/JobsPanel'
+import SubmissionCards from './admin/SubmissionCards'
+import SubmissionsTable from './admin/SubmissionsTable'
 import './AdminPage.css'
 
-function getSafeExternalUrl(url) {
-  if (!url || typeof url !== 'string') return null
-  const clean = url.trim()
-  if (/^(javascript|data|vbscript|file):/i.test(clean)) return null
-  if (/^https?:\/\//i.test(clean)) return clean
-  if (/^[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/i.test(clean)) return `https://${clean}`
-  return null
-}
-
-// ── Crisp SVG Line Icons (No Emojis) ──
 export default function AdminPage() {
   const [unlocked, setUnlocked] = useState(false)
   const [adminUser, setAdminUser] = useState(null)
@@ -226,6 +219,15 @@ export default function AdminPage() {
     )
   }
 
+  const feed = {
+    items: filteredSubmissions,
+    resumeLoadingId,
+    onToggleStar: handleToggleStar,
+    onStatusChange: handleStatusChange,
+    onViewResume: handleViewResume,
+    onDelete: handleDelete,
+  }
+
   /* ═══════════════════════════════════════════════════
      VIEW 2: UNLOCKED ADMIN DASHBOARD
      ═══════════════════════════════════════════════════ */
@@ -330,226 +332,21 @@ export default function AdminPage() {
         </section>
 
         {/* Controls Toolbar: Tabs, Search, & Status Filters */}
-        <section className="admin-controls">
-          <div className="admin-tabs" role="tablist">
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeTab === 'all'}
-              className={`admin-tab ${activeTab === 'all' ? 'admin-tab--active' : ''}`}
-              onClick={() => setActiveTab('all')}
-            >
-              All Inquiries <span className="admin-tab__count">{totalCount}</span>
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeTab === 'message'}
-              className={`admin-tab ${activeTab === 'message' ? 'admin-tab--active' : ''}`}
-              onClick={() => setActiveTab('message')}
-            >
-              Client Messages <span className="admin-tab__count">{messageCount}</span>
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeTab === 'job'}
-              className={`admin-tab ${activeTab === 'job' ? 'admin-tab--active' : ''}`}
-              onClick={() => setActiveTab('job')}
-            >
-              Job Applications <span className="admin-tab__count">{jobCount}</span>
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeTab === 'starred'}
-              className={`admin-tab ${activeTab === 'starred' ? 'admin-tab--active' : ''}`}
-              onClick={() => setActiveTab('starred')}
-            >
-              Starred <span className="admin-tab__count">{starredCount}</span>
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeTab === 'cms'}
-              className={`admin-tab admin-tab--cms ${activeTab === 'cms' ? 'admin-tab--active' : ''}`}
-              onClick={() => setActiveTab('cms')}
-            >
-              <IconBriefcase />
-              <span>Manage Jobs</span> <span className="admin-tab__count">{jobs.length}</span>
-            </button>
-          </div>
-
-          {activeTab !== 'cms' && (
-            <div className="admin-filters">
-              <div className="admin-search-wrap">
-                <input
-                  type="text"
-                  placeholder="Search by name, email, service..."
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="admin-search-input"
-                />
-                {searchQuery && (
-                  <button
-                    type="button"
-                    onClick={() => setSearchQuery('')}
-                    className="admin-search-clear"
-                    title="Clear search"
-                    aria-label="Clear search"
-                  >
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <line x1="18" y1="6" x2="6" y2="18" />
-                      <line x1="6" y1="6" x2="18" y2="18" />
-                    </svg>
-                  </button>
-                )}
-              </div>
-
-              <select
-                value={statusFilter}
-                onChange={(e) => setStatusFilter(e.target.value)}
-                className="admin-status-select"
-              >
-                <option value="all">All Workflow Statuses</option>
-                <option value="new">New / Unread</option>
-                {activeTab !== 'job' && (
-                  <>
-                    <option value="reviewed">Reviewed (Inquiries)</option>
-                    <option value="contacted">Contacted (Inquiries)</option>
-                  </>
-                )}
-                {activeTab !== 'message' && (
-                  <>
-                    <option value="reviewing">Reviewing (Candidates)</option>
-                    <option value="interviewing">Interviewing (Candidates)</option>
-                    <option value="offer">Offer (Candidates)</option>
-                    <option value="rejected">Rejected (Candidates)</option>
-                  </>
-                )}
-                <option value="archived">Archived</option>
-              </select>
-
-              <div className="admin-view-toggle" role="group" aria-label="View format">
-                <button
-                  type="button"
-                  onClick={() => setViewMode('cards')}
-                  className={`admin-view-toggle__btn ${viewMode === 'cards' ? 'admin-view-toggle__btn--active' : ''}`}
-                  title="Detailed cards view"
-                  aria-pressed={viewMode === 'cards'}
-                >
-                  <IconGrid />
-                  <span>Cards</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setViewMode('table')}
-                  className={`admin-view-toggle__btn ${viewMode === 'table' ? 'admin-view-toggle__btn--active' : ''}`}
-                  title="Dense table view"
-                  aria-pressed={viewMode === 'table'}
-                >
-                  <IconTable />
-                  <span>Table</span>
-                </button>
-              </div>
-            </div>
-          )}
-        </section>
+        <AdminToolbar
+          counts={{ total: totalCount, messages: messageCount, applications: jobCount, starred: starredCount, jobs: safeJobs.length }}
+          activeTab={activeTab}
+          setActiveTab={setActiveTab}
+          searchQuery={searchQuery}
+          setSearchQuery={setSearchQuery}
+          statusFilter={statusFilter}
+          setStatusFilter={setStatusFilter}
+          viewMode={viewMode}
+          setViewMode={setViewMode}
+        />
 
         {/* ── VIEW A: MANAGE JOBS (CMS) ── */}
         {activeTab === 'cms' ? (
-          <section className="admin-cms-section">
-            <div className="admin-cms-header">
-              <div>
-                <h2 className="admin-cms-title">Career Openings Management (Cloud CMS)</h2>
-                <p className="admin-cms-subtitle">
-                  Add, edit, or delete live positions stored in the <code>job_postings</code> database table.
-                </p>
-              </div>
-              <div className="admin-cms-header-actions">
-                <button
-                  type="button"
-                  onClick={() => setEditor({ job: null })}
-                  className="admin-action-pill admin-action-pill--primary"
-                >
-                  + Add New Job Opening
-                </button>
-              </div>
-            </div>
-
-            <div className="admin-jobs-grid">
-              {safeJobs.map((job) => {
-                const jobCandidateCount = submissions.filter(
-                  (s) => s?.type === 'job' && (s?.jobId === job?.id || s?.role === job?.title)
-                ).length
-                return (
-                  <div key={job.id} className="admin-job-card">
-                    <div className="admin-job-card__top">
-                      <div className="admin-job-card__meta">
-                        <span className="admin-job-card__index">{job.tabNumber || '01'}</span>
-                        <span className="admin-job-card__division">{job.division || 'Development Division'}</span>
-                      </div>
-                      <span
-                        className={`admin-job-card__status admin-job-card__status--${job.status || 'active'}`}
-                      >
-                        {job.status || 'active'}
-                      </span>
-                    </div>
-
-                    <h3 className="admin-job-card__title">{job.title}</h3>
-
-                    <div className="admin-job-card__badges">
-                      {(job.badges || []).slice(0, 3).map((b, idx) => (
-                        <span key={idx} className="admin-job-card__badge-pill">
-                          {b}
-                        </span>
-                      ))}
-                      {(job.badges || []).length > 3 && (
-                        <span className="admin-job-card__badge-more">
-                          +{(job.badges || []).length - 3} more
-                        </span>
-                      )}
-                    </div>
-
-                    <p className="admin-job-card__comp">
-                      <strong>Comp:</strong> {job.compensationLead || 'Commission / Retainer'}
-                    </p>
-
-                    <div className="admin-job-card__kpi">
-                      <span><IconUsers /> {jobCandidateCount} Applicant{jobCandidateCount === 1 ? '' : 's'}</span>
-                      <span><IconList /> {(job.responsibilities || []).length} Responsibilities</span>
-                    </div>
-
-                    <div className="admin-job-card__actions">
-                      <button
-                        type="button"
-                        onClick={() => setEditor({ job: job })}
-                        className="admin-action-pill"
-                      >
-                        <IconEdit />
-                        <span>Edit Job</span>
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => handleDeleteJob(job.id, job.title)}
-                        className="admin-action-pill admin-action-pill--danger"
-                      >
-                        <IconTrash />
-                        <span>Delete</span>
-                      </button>
-                      <Link
-                        to="/careers"
-                        target="_blank"
-                        className="admin-action-pill admin-action-pill--subtle"
-                      >
-                        <span>View Live ↗</span>
-                      </Link>
-                    </div>
-                  </div>
-                )
-              })}
-            </div>
-          </section>
+          <JobsPanel jobs={safeJobs} submissions={submissions} onEdit={(job) => setEditor({ job })} onDelete={handleDeleteJob} />
         ) : (
           /* ── VIEW B: SUBMISSIONS FEED ── */
           <section className="admin-feed">
@@ -577,307 +374,9 @@ export default function AdminPage() {
                 )}
               </div>
             ) : viewMode === 'table' ? (
-              <div className="admin-table-wrap">
-                <table className="admin-table">
-                  <thead>
-                    <tr>
-                      <th style={{ width: 44 }} aria-label="Starred status"></th>
-                      <th style={{ width: 140 }}>Type</th>
-                      <th>Sender</th>
-                      <th>Role / Scope</th>
-                      <th style={{ width: 130 }}>Date</th>
-                      <th style={{ width: 140 }}>Status</th>
-                      <th style={{ width: 110, textAlign: 'right' }}>Actions</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {filteredSubmissions.map((item) => (
-                      <tr key={item.id}>
-                        <td>
-                          <button
-                            type="button"
-                            onClick={() => handleToggleStar(item.id)}
-                            className={`admin-card__star ${item.starred ? 'admin-card__star--active' : ''}`}
-                            title={item.starred ? 'Unstar' : 'Star for follow up'}
-                            aria-label={item.starred ? 'Unstar' : 'Star'}
-                          >
-                            <IconStar filled={item.starred} />
-                          </button>
-                        </td>
-                        <td>
-                          <span
-                            className={`admin-card__type-pill ${
-                              item.type === 'job'
-                                ? 'admin-card__type-pill--job'
-                                : 'admin-card__type-pill--message'
-                            }`}
-                          >
-                            {item.type === 'job' ? <IconBriefcase /> : <IconMail />}
-                            <span>{item.type === 'job' ? 'Application' : 'Inquiry'}</span>
-                          </span>
-                        </td>
-                        <td>
-                          <div className="admin-table__name">{item.name}</div>
-                          <div className="admin-table__meta">
-                            <a href={`mailto:${item.email}`}>{item.email}</a>
-                            {item.phone && <span> • {item.phone}</span>}
-                          </div>
-                        </td>
-                        <td>
-                          <div className="admin-table__name">
-                            {item.type === 'job' ? (item.role || 'Career Opening') : (item.service || 'Client Scope')}
-                          </div>
-                          {item.resumePath ? (
-                            <button
-                              type="button"
-                              onClick={() => handleViewResume(item.resumePath, item.resumeName, item.id)}
-                              className="admin-table__resume-btn"
-                              title="Open candidate resume"
-                              disabled={resumeLoadingId === item.id}
-                            >
-                              <IconLock />
-                              <span>{resumeLoadingId === item.id ? 'Loading...' : (item.resumeName || 'View Resume')}</span>
-                            </button>
-                          ) : item.portfolioUrl ? (
-                            <div className="admin-table__meta">
-                              <a href={getSafeExternalUrl(item.portfolioUrl) || '#'} target="_blank" rel="noopener noreferrer">
-                                Portfolio ↗
-                              </a>
-                            </div>
-                          ) : null}
-                        </td>
-                        <td className="admin-table__meta">
-                          {item.createdAt ? new Date(item.createdAt).toLocaleDateString() : 'Recent'}
-                        </td>
-                        <td>
-                          <select
-                            value={item.status}
-                            onChange={(e) => handleStatusChange(item.id, e.target.value)}
-                            className={`admin-card__status-pill admin-card__status-pill--${item.status}`}
-                          >
-                            {item.type === 'job' ? (
-                              <>
-                                <option value="new">New</option>
-                                <option value="reviewing">Reviewing</option>
-                                <option value="interviewing">Interviewing</option>
-                                <option value="offer">Offer</option>
-                                <option value="rejected">Rejected</option>
-                                <option value="archived">Archived</option>
-                              </>
-                            ) : (
-                              <>
-                                <option value="new">New</option>
-                                <option value="reviewed">Reviewed</option>
-                                <option value="contacted">Contacted</option>
-                                <option value="archived">Archived</option>
-                              </>
-                            )}
-                          </select>
-                        </td>
-                        <td style={{ textAlign: 'right' }}>
-                          <div className="admin-table__actions">
-                            <a
-                              href={`mailto:${encodeURIComponent(item.email)}?subject=${encodeURIComponent(
-                                item.type === 'job'
-                                  ? `Flo Studios Application - ${item.role}`
-                                  : `Flo Studios Inquiry - Project Scope`
-                              )}`}
-                              className="admin-action-pill admin-action-pill--subtle"
-                              title="Reply via email"
-                              aria-label="Reply via email"
-                            >
-                              <IconMail />
-                            </a>
-                            <button
-                              type="button"
-                              onClick={() => handleDelete(item.id, item.name)}
-                              className="admin-action-pill admin-action-pill--danger"
-                              title="Delete submission"
-                              aria-label="Delete submission"
-                            >
-                              <IconTrash />
-                            </button>
-                          </div>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+              <SubmissionsTable {...feed} />
             ) : (
-              <div className="admin-list">
-                {filteredSubmissions.map((item) => (
-                  <div key={item.id} className="admin-card">
-                    {/* Card Header */}
-                    <div className="admin-card__top">
-                      <div className="admin-card__identifiers">
-                        <button
-                          type="button"
-                          onClick={() => handleToggleStar(item.id)}
-                          className={`admin-card__star ${item.starred ? 'admin-card__star--active' : ''}`}
-                          title={item.starred ? 'Unstar' : 'Star for follow up'}
-                          aria-label={item.starred ? 'Unstar' : 'Star for follow up'}
-                        >
-                          <IconStar filled={item.starred} />
-                        </button>
-
-                        <span
-                          className={`admin-card__type-pill ${
-                            item.type === 'job'
-                              ? 'admin-card__type-pill--job'
-                              : 'admin-card__type-pill--message'
-                          }`}
-                        >
-                          {item.type === 'job' ? <IconBriefcase /> : <IconMail />}
-                          <span>{item.type === 'job' ? 'Job Application' : 'Client Inquiry'}</span>
-                        </span>
-
-                        <span className="admin-card__date">
-                          {item.createdAt ? new Date(item.createdAt).toLocaleString() : 'Recent'}
-                        </span>
-                      </div>
-
-                      <div className="admin-card__status-ctrl">
-                        <select
-                          value={item.status}
-                          onChange={(e) => handleStatusChange(item.id, e.target.value)}
-                          className={`admin-card__status-pill admin-card__status-pill--${item.status}`}
-                        >
-                          {item.type === 'job' ? (
-                            <>
-                              <option value="new">New</option>
-                              <option value="reviewing">Reviewing</option>
-                              <option value="interviewing">Interviewing</option>
-                              <option value="offer">Offer</option>
-                              <option value="rejected">Rejected</option>
-                              <option value="archived">Archived</option>
-                            </>
-                          ) : (
-                            <>
-                              <option value="new">New</option>
-                              <option value="reviewed">Reviewed</option>
-                              <option value="contacted">Contacted</option>
-                              <option value="archived">Archived</option>
-                            </>
-                          )}
-                        </select>
-                      </div>
-                    </div>
-
-                    {/* Sender Details */}
-                    <div className="admin-card__body">
-                      <div className="admin-card__profile">
-                        <h4 className="admin-card__name">{item.name}</h4>
-                        <div className="admin-card__contacts">
-                          <a href={`mailto:${item.email}`} className="admin-card__link">
-                            {item.email}
-                          </a>
-                          {item.phone && <span className="admin-card__dot-sep">•</span>}
-                          {item.phone && (
-                            <a href={`tel:${item.phone}`} className="admin-card__link">
-                              {item.phone}
-                            </a>
-                          )}
-                        </div>
-                      </div>
-
-                      {/* Metadata Badges */}
-                      <div className="admin-card__details">
-                        {item.type === 'job' ? (
-                          <>
-                            <span className="admin-card__tag">Role: {item.role || 'SDR'}</span>
-                            {item.region && <span className="admin-card__tag">Region: {item.region}</span>}
-                            {item.experience && (
-                              <span className="admin-card__tag">Exp: {item.experience}</span>
-                            )}
-                          </>
-                        ) : (
-                          <>
-                            {item.service && (
-                              <span className="admin-card__tag">Service: {item.service}</span>
-                            )}
-                            {item.budget && (
-                              <span className="admin-card__tag">Budget: {item.budget}</span>
-                            )}
-                          </>
-                        )}
-                      </div>
-
-                      {/* Portfolio / LinkedIn Link */}
-                      {item.portfolioUrl && (
-                        <div className="admin-card__portfolio">
-                          <span className="admin-card__portfolio-label">Profile / Portfolio:</span>
-                          {getSafeExternalUrl(item.portfolioUrl) ? (
-                            <a
-                              href={getSafeExternalUrl(item.portfolioUrl)}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="admin-card__portfolio-link"
-                            >
-                              {item.portfolioUrl} ↗
-                            </a>
-                          ) : (
-                            <span className="admin-card__portfolio-link" style={{ opacity: 0.65 }}>
-                              {item.portfolioUrl} (Unsafe link protocol blocked)
-                            </span>
-                          )}
-                        </div>
-                      )}
-
-                      {/* Message or Cover Note */}
-                      <p className="admin-card__text">
-                        {item.type === 'job' ? item.coverNote : item.message}
-                      </p>
-                    </div>
-
-                    {/* Actions Footer */}
-                    <div className="admin-card__footer">
-                      {/* Secure Resume Download via Private Supabase Storage */}
-                      {item.resumePath ? (
-                        <button
-                          type="button"
-                          onClick={() => handleViewResume(item.resumePath, item.resumeName, item.id)}
-                          className="admin-resume-download-btn"
-                          title="Open private candidate resume from Supabase Storage"
-                          disabled={resumeLoadingId === item.id}
-                        >
-                          <IconLock />
-                          <span>
-                            {resumeLoadingId === item.id ? 'Generating Secure Link...' : `View Private Resume (${item.resumeName || 'Document'})`}
-                          </span>
-                        </button>
-                      ) : item.resumeName ? (
-                        <span className="admin-resume-warning" title="Document metadata saved">
-                          <IconFile />
-                          <span>{item.resumeName}</span>
-                        </span>
-                      ) : null}
-
-                      <div className="admin-card__footer-actions">
-                        <a
-                          href={`mailto:${encodeURIComponent(item.email)}?subject=${encodeURIComponent(
-                            item.type === 'job'
-                              ? `Flo Studios Application - ${item.role}`
-                              : `Flo Studios Inquiry - Project Scope`
-                          )}`}
-                          className="admin-card__action-btn"
-                        >
-                          <IconMail />
-                          <span>Reply</span>
-                        </a>
-                        <button
-                          type="button"
-                          onClick={() => handleDelete(item.id, item.name)}
-                          className="admin-card__action-btn admin-card__action-btn--delete"
-                        >
-                          <IconTrash />
-                          <span>Delete</span>
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
+              <SubmissionCards {...feed} />
             )}
           </section>
         )}

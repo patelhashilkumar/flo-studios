@@ -115,6 +115,7 @@ test('6. Phones receive smaller hero videos and secondary pages skip the homepag
   const { MOTION_REELS } = await import('../src/data/motionReels.js')
   const size = (url) => fs.statSync(path.join(repoRoot, 'public', url)).size
   for (const reel of Object.values(MOTION_REELS)) {
+    assert.ok(size(reel.av1) < size(reel.webm), `${reel.av1} must be smaller than the older format`)
     assert.ok(size(reel.webmMobile) < size(reel.webm), `${reel.webmMobile} must be smaller than desktop`)
     assert.ok(size(reel.mp4Mobile) < size(reel.mp4), `${reel.mp4Mobile} must be smaller than desktop`)
   }

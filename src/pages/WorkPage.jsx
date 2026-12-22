@@ -1,7 +1,9 @@
+import { SITE_URL } from '../data/site'
 import { observeVideoPlayback } from '../utils/observeVisibility'
 import { useState, useRef, useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import { motion } from 'framer-motion'
+import SlidingIndicator from '../components/SlidingIndicator'
+import VideoSources from '../components/VideoSources'
 import SEO from '../components/SEO'
 import { PAGE_SEO } from '../data/seo'
 import { FEATURED_DUO_PAIRS, CATALOG_ITEMS } from '../data/workCatalog'
@@ -18,13 +20,6 @@ const DISPLAY_MODES = [
   { id: 'stack', label: 'STACK' },
   { id: 'grid', label: 'GRID' },
 ]
-
-const springBead = {
-  type: 'spring',
-  stiffness: 440,
-  damping: 34,
-  mass: 0.5,
-}
 
 function ProjectLink({ href, external, children, className, ariaLabel }) {
   if (external) {
@@ -68,14 +63,15 @@ function CardMedia({ item }) {
       {item.video ? (
         <video
           ref={videoRef}
-          src={item.video}
           poster={item.image}
           muted
           loop
           playsInline
           className="media-video"
           preload="none"
-        />
+        >
+          <VideoSources mp4={item.video} />
+        </video>
       ) : (
         <img
           src={item.image}
@@ -129,10 +125,10 @@ export default function WorkPage() {
     <main className="instrument-work-page">
       <SEO
         {...PAGE_SEO['/work']}
-        canonicalUrl="https://www.flostudio.co/work"
+        canonicalUrl={`${SITE_URL}/work`}
         breadcrumbs={[
-          { name: 'Home', item: 'https://www.flostudio.co/', url: 'https://www.flostudio.co/' },
-          { name: 'Work', item: 'https://www.flostudio.co/work', url: 'https://www.flostudio.co/work' },
+          { name: 'Home', url: `${SITE_URL}/` },
+          { name: 'Work', url: `${SITE_URL}/work` },
         ]}
       />
 
@@ -166,11 +162,7 @@ export default function WorkPage() {
                         onClick={() => setFilter(item.id.toLowerCase())}
                       >
                         {isActive && (
-                          <motion.div
-                            layoutId="workFilterBead"
-                            className="bead"
-                            transition={springBead}
-                          />
+                          <SlidingIndicator group="workFilterBead" className="bead" />
                         )}
                         <span className="shape">
                           <span className="label">{item.label}</span>
@@ -202,11 +194,7 @@ export default function WorkPage() {
                         onClick={() => setView(mode.id.toLowerCase())}
                       >
                         {isActive && (
-                          <motion.div
-                            layoutId="workDisplayBead"
-                            className="bead"
-                            transition={springBead}
-                          />
+                          <SlidingIndicator group="workDisplayBead" className="bead" />
                         )}
                         <span className="shape">
                           <span className="icon">

@@ -44,36 +44,6 @@
   box-sizing: border-box;
 }
 
-.admin-lock-header {
-  margin-bottom: 1.75rem;
-}
-
-.admin-lock-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-family: var(--font-manrope), sans-serif;
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: #16a34a;
-  background: rgba(22, 163, 74, 0.08);
-  border: 1px solid rgba(22, 163, 74, 0.18);
-  padding: 3px 9px;
-  border-radius: var(--admin-radius-pill);
-  margin-bottom: 0.875rem;
-}
-
-.admin-lock-badge::before {
-  content: "";
-  display: inline-block;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: #16a34a;
-}
-
 .admin-lock-title {
   font-family: var(--font-display), var(--font-manrope), sans-serif;
   font-size: 1.5rem;
@@ -84,7 +54,7 @@
 }
 
 .admin-lock-sub {
-  font-family: var(--font-primary), sans-serif;
+  font-family: var(--font-primary);
   font-size: 0.875rem;
   line-height: 1.5;
   color: var(--admin-ink-secondary);
@@ -105,7 +75,7 @@
 }
 
 .admin-lock-label {
-  font-family: var(--font-manrope), sans-serif;
+  font-family: var(--font-manrope);
   font-size: 0.75rem;
   font-weight: 500;
   letter-spacing: 0.01em;
@@ -118,7 +88,7 @@
   border-radius: 8px;
   border: 1px solid var(--admin-border);
   background: #ffffff;
-  font-family: var(--font-primary), sans-serif;
+  font-family: var(--font-primary);
   font-size: 0.875rem;
   color: var(--admin-ink);
   outline: none;
@@ -169,7 +139,7 @@
   border: 1px solid var(--admin-ink);
   background: var(--admin-ink);
   color: #ffffff;
-  font-family: var(--font-manrope), sans-serif;
+  font-family: var(--font-manrope);
   font-size: 0.875rem;
   font-weight: 600;
   cursor: pointer;
@@ -207,7 +177,7 @@
 }
 
 .admin-lock-back {
-  font-family: var(--font-manrope), sans-serif;
+  font-family: var(--font-manrope);
   font-size: 0.8125rem;
   color: var(--admin-ink-muted);
   text-decoration: none;
@@ -266,7 +236,7 @@
 }
 
 .admin-header__status {
-  font-family: var(--font-manrope), sans-serif;
+  font-family: var(--font-manrope);
   font-size: 0.6875rem;
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -304,7 +274,7 @@
   border-radius: var(--admin-radius-sm);
   border: 1px solid var(--admin-border);
   background: var(--admin-surface);
-  font-family: var(--font-manrope), sans-serif;
+  font-family: var(--font-manrope);
   font-size: 0.75rem;
   font-weight: 500;
   color: var(--admin-ink);
@@ -364,7 +334,7 @@
   border: 1px solid var(--admin-border);
   border-radius: var(--admin-radius-sm);
   padding: 10px 16px;
-  font-family: var(--font-manrope), sans-serif;
+  font-family: var(--font-manrope);
   font-size: 0.8125rem;
   color: var(--admin-ink);
   margin-bottom: 1.5rem;
@@ -389,14 +359,14 @@
 }
 
 .admin-kpi-card__label {
-  font-family: var(--font-manrope), sans-serif;
+  font-family: var(--font-manrope);
   font-size: 0.6875rem;
   font-weight: 500;
   color: var(--admin-ink-muted);
 }
 
 .admin-kpi-card__val {
-  font-family: var(--font-manrope), sans-serif;
+  font-family: var(--font-manrope);
   font-size: 1.5rem;
   font-weight: 600;
   letter-spacing: -0.02em;
@@ -441,7 +411,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-family: var(--font-manrope), sans-serif;
+  font-family: var(--font-manrope);
   font-size: 0.8125rem;
   font-weight: 500;
   color: var(--admin-ink-secondary);
@@ -489,21 +459,12 @@
   align-items: center;
 }
 
-.admin-search-icon {
-  position: absolute;
-  left: 10px;
-  width: 14px;
-  height: 14px;
-  color: var(--admin-ink-muted);
-  pointer-events: none;
-}
-
 .admin-search-input {
   padding: 7px 28px 7px 30px;
   border-radius: var(--admin-radius-sm);
   border: 1px solid var(--admin-border);
   background: #ffffff;
-  font-family: var(--font-primary), sans-serif;
+  font-family: var(--font-primary);
   font-size: 0.8125rem;
   color: var(--admin-ink);
   outline: none;
@@ -532,7 +493,7 @@
   border-radius: var(--admin-radius-sm);
   border: 1px solid var(--admin-border);
   background: #ffffff;
-  font-family: var(--font-manrope), sans-serif;
+  font-family: var(--font-manrope);
   font-size: 0.8125rem;
   color: var(--admin-ink);
   outline: none;
@@ -638,7 +599,7 @@
 }
 
 .admin-card__type-pill {
-  font-family: var(--font-manrope), sans-serif;
+  font-family: var(--font-manrope);
   font-size: 0.6875rem;
   font-weight: 600;
   letter-spacing: 0.02em;
@@ -662,14 +623,14 @@
 }
 
 .admin-card__date {
-  font-family: var(--font-manrope), monospace;
+  font-family: var(--font-manrope);
   font-size: 0.75rem;
   color: var(--admin-ink-muted);
   font-feature-settings: "tnum" 1;
 }
 
 .admin-card__status-pill {
-  font-family: var(--font-manrope), sans-serif;
+  font-family: var(--font-manrope);
   font-size: 0.75rem;
   font-weight: 500;
   padding: 4px 10px;
@@ -695,7 +656,7 @@
 }
 
 .admin-card__name {
-  font-family: var(--font-manrope), sans-serif;
+  font-family: var(--font-manrope);
   font-size: 1.0625rem;
   font-weight: 600;
   color: var(--admin-ink);
@@ -801,7 +762,7 @@
   border-radius: var(--admin-radius-sm);
   background: var(--admin-raised);
   border: 1px solid var(--admin-border);
-  font-family: var(--font-manrope), sans-serif;
+  font-family: var(--font-manrope);
   font-size: 0.75rem;
   font-weight: 500;
   color: var(--admin-ink);
@@ -833,7 +794,7 @@
   border-radius: var(--admin-radius-sm);
   border: 1px solid var(--admin-border);
   background: #ffffff;
-  font-family: var(--font-manrope), sans-serif;
+  font-family: var(--font-manrope);
   font-size: 0.75rem;
   font-weight: 500;
   color: var(--admin-ink-secondary);
@@ -875,7 +836,7 @@
 
 .admin-table th {
   padding: 10px 14px;
-  font-family: var(--font-manrope), sans-serif;
+  font-family: var(--font-manrope);
   font-size: 0.6875rem;
   font-weight: 600;
   color: var(--admin-ink-muted);
@@ -1006,7 +967,7 @@
 }
 
 .admin-job-card__index {
-  font-family: var(--font-manrope), monospace;
+  font-family: var(--font-manrope);
   font-size: 0.75rem;
   font-weight: 600;
   color: var(--admin-ink-muted);
@@ -1045,7 +1006,7 @@
 }
 
 .admin-job-card__title {
-  font-family: var(--font-manrope), sans-serif;
+  font-family: var(--font-manrope);
   font-size: 1.125rem;
   font-weight: 600;
   letter-spacing: -0.01em;
@@ -1136,7 +1097,7 @@
 }
 
 .admin-empty__title {
-  font-family: var(--font-manrope), sans-serif;
+  font-family: var(--font-manrope);
   font-size: 1.0625rem;
   font-weight: 600;
   color: var(--admin-ink);
@@ -1157,7 +1118,7 @@
   border-radius: var(--admin-radius-sm);
   border: 1px solid var(--admin-border);
   background: var(--admin-raised);
-  font-family: var(--font-manrope), sans-serif;
+  font-family: var(--font-manrope);
   font-size: 0.75rem;
   font-weight: 500;
   color: var(--admin-ink);
@@ -1206,7 +1167,7 @@
 }
 
 .admin-modal-title {
-  font-family: var(--font-manrope), sans-serif;
+  font-family: var(--font-manrope);
   font-size: 1.125rem;
   font-weight: 600;
   color: var(--admin-ink);
@@ -1250,7 +1211,7 @@
 }
 
 .admin-modal-label {
-  font-family: var(--font-manrope), sans-serif;
+  font-family: var(--font-manrope);
   font-size: 0.75rem;
   font-weight: 500;
   color: var(--admin-ink-secondary);
@@ -1264,7 +1225,7 @@
   border-radius: 8px;
   border: 1px solid var(--admin-border);
   background: #ffffff;
-  font-family: var(--font-primary), sans-serif;
+  font-family: var(--font-primary);
   font-size: 0.8125rem;
   color: var(--admin-ink);
   outline: none;

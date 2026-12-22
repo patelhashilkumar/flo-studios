@@ -1,5 +1,7 @@
 import { useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { AnimatePresence } from 'framer-motion'
+import * as m from 'framer-motion/m'
+import SlidingIndicator from './SlidingIndicator'
 import { Link } from 'react-router-dom'
 import ShowcaseMotionArt from './ShowcaseMotionArt'
 import './HomeServicesSpotlight.css'
@@ -58,11 +60,7 @@ export default function HomeServicesSpotlight() {
               onClick={() => setActiveDivision('development')}
             >
               {activeDivision === 'development' && (
-                <motion.div
-                  layoutId="spotlight-active-indicator"
-                  className="home-spotlight__toggle-indicator"
-                  transition={{ type: 'spring', stiffness: 450, damping: 35 }}
-                />
+                <SlidingIndicator group="spotlight-active-indicator" className="home-spotlight__toggle-indicator" />
               )}
               <span className="home-spotlight__toggle-text">Development Division</span>
             </button>
@@ -75,11 +73,7 @@ export default function HomeServicesSpotlight() {
               onClick={() => setActiveDivision('creator')}
             >
               {activeDivision === 'creator' && (
-                <motion.div
-                  layoutId="spotlight-active-indicator"
-                  className="home-spotlight__toggle-indicator"
-                  transition={{ type: 'spring', stiffness: 450, damping: 35 }}
-                />
+                <SlidingIndicator group="spotlight-active-indicator" className="home-spotlight__toggle-indicator" />
               )}
               <span className="home-spotlight__toggle-text">Creator Division</span>
             </button>
@@ -88,7 +82,7 @@ export default function HomeServicesSpotlight() {
           {/* Dynamic Content Block with Framer Motion transition inside stable stage */}
           <div className="home-spotlight__content-stage">
             <AnimatePresence mode="wait">
-              <motion.div
+              <m.div
                 key={current.id}
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -115,7 +109,7 @@ export default function HomeServicesSpotlight() {
                     <span>{current.ctaText}</span>
                   </Link>
                 </div>
-              </motion.div>
+              </m.div>
             </AnimatePresence>
           </div>
         </div>
@@ -125,7 +119,7 @@ export default function HomeServicesSpotlight() {
           <div className="home-spotlight__showcase-wrap">
             <AnimatePresence mode="wait">
               {activeDivision === 'development' ? (
-                <motion.div
+                <m.div
                   key="showcase-dev"
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -134,9 +128,9 @@ export default function HomeServicesSpotlight() {
                   className="showcase-card-container"
                 >
                   <ShowcaseMotionArt division="development" />
-                </motion.div>
+                </m.div>
               ) : (
-                <motion.div
+                <m.div
                   key="showcase-creator"
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
@@ -145,7 +139,7 @@ export default function HomeServicesSpotlight() {
                   className="showcase-card-container"
                 >
                   <ShowcaseMotionArt division="creator" />
-                </motion.div>
+                </m.div>
               )}
             </AnimatePresence>
           </div>

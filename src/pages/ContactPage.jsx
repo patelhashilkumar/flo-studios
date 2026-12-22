@@ -1,8 +1,8 @@
+import { SITE_URL } from '../data/site'
 import { pageFade } from '../utils/pageTransitions'
-import { motion } from 'framer-motion'
+import * as m from 'framer-motion/m'
 import { useSearchParams } from 'react-router-dom'
-import { lazy, Suspense, useRef, useEffect, useState } from 'react'
-import gsap from 'gsap'
+import { lazy, Suspense, useState } from 'react'
 import CalBookingWidget from '../components/CalBookingWidget'
 import SEO from '../components/SEO'
 import { PAGE_SEO } from '../data/seo'
@@ -25,30 +25,14 @@ export default function ContactPage() {
   const contactMode = userModeOverride ?? initialMode
   const setContactMode = setUserModeOverride
   const [activeSubject, setActiveSubject] = useState('Start a Project')
-  const heroRef = useRef(null)
-
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.fromTo('.contact-page__title-word', { y: 50, opacity: 0 },
-        { y: 0, opacity: 1, stagger: 0.08, duration: 0.8, ease: 'power3.out', delay: 0.15 })
-      gsap.fromTo('.contact-founder-card', { y: 25, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.7, ease: 'power3.out', delay: 0.35 })
-      gsap.fromTo('.contact-page__action', { y: 20, opacity: 0 },
-        { y: 0, opacity: 1, stagger: 0.06, duration: 0.6, ease: 'power3.out', delay: 0.45 })
-      gsap.fromTo('.contact-page__office', { y: 30, opacity: 0 },
-        { y: 0, opacity: 1, stagger: 0.1, duration: 0.6, ease: 'power3.out', delay: 0.6 })
-    }, heroRef)
-    return () => ctx.revert()
-  }, [])
-
   return (
-    <motion.main className="contact-page" variants={pageFade} initial="initial" animate="animate" exit="exit" ref={heroRef}>
+    <m.main className="contact-page" variants={pageFade} initial="initial" animate="animate" exit="exit">
       <SEO
         {...PAGE_SEO['/contact']}
-        canonicalUrl="https://www.flostudio.co/contact"
+        canonicalUrl={`${SITE_URL}/contact`}
         breadcrumbs={[
-          { name: 'Home', item: 'https://www.flostudio.co/', url: 'https://www.flostudio.co/' },
-          { name: 'Contact Flo Studios', item: 'https://www.flostudio.co/contact', url: 'https://www.flostudio.co/contact' },
+          { name: 'Home', url: `${SITE_URL}/` },
+          { name: 'Contact Flo Studios', url: `${SITE_URL}/contact` },
         ]}
       />
 
@@ -244,7 +228,7 @@ export default function ContactPage() {
           </div>
         </div>
       </section>
-    </motion.main>
+    </m.main>
   )
 }
 

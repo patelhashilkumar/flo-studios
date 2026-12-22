@@ -1,4 +1,5 @@
-import { motion } from 'framer-motion'
+import { SITE_URL } from '../data/site'
+import * as m from 'framer-motion/m'
 import SEO from '../components/SEO'
 import { PAGE_SEO } from '../data/seo'
 import Hero from '../components/Hero'
@@ -17,10 +18,10 @@ const pageVariants = {
 
 export default function HomePage() {
   return (
-    <motion.main variants={pageVariants} initial="initial" animate="animate" exit="exit">
+    <m.main variants={pageVariants} initial="initial" animate="animate" exit="exit">
       <SEO
         {...PAGE_SEO['/']}
-        canonicalUrl="https://www.flostudio.co/"
+        canonicalUrl={`${SITE_URL}/`}
       />
       <Hero />
       <WorkSection />
@@ -29,6 +30,6 @@ export default function HomePage() {
       <WorkflowSection />
       <PurposeSection />
       <NewsSection />
-    </motion.main>
+    </m.main>
   )
 }

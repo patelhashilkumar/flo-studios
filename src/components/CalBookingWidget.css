@@ -29,7 +29,7 @@
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  font-family: var(--font-manrope), 'Manrope', sans-serif;
+  font-family: var(--font-manrope);
   font-size: 0.6875rem;
   font-weight: 800;
   letter-spacing: 0.1em;
@@ -38,7 +38,7 @@
 }
 
 .cal-widget-meta-pill {
-  font-family: var(--font-manrope), 'Manrope', sans-serif;
+  font-family: var(--font-manrope);
   font-size: 0.65rem;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -65,7 +65,7 @@
 }
 
 .cal-widget-title {
-  font-family: var(--font-manrope), 'Manrope', sans-serif;
+  font-family: var(--font-manrope);
   font-weight: 700;
   font-size: 1.45rem;
   letter-spacing: -0.02em;

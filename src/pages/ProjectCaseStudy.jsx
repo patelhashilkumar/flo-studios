@@ -1,12 +1,15 @@
+import { SITE_URL } from '../data/site'
 import { pageFade } from '../utils/pageTransitions'
 import { observeVideoPlayback } from '../utils/observeVisibility'
 import { useEffect, useRef, useState } from 'react'
 import { useParams, Link, Navigate } from 'react-router-dom'
-import { motion } from 'framer-motion'
+import * as m from 'framer-motion/m'
+import VideoSources from '../components/VideoSources'
 import SEO from '../components/SEO'
 import { caseStudySeo } from '../data/seo'
 import { CASE_STUDIES } from '../data/caseStudiesData'
 import './ProjectCaseStudy.css'
+import { prefersReducedMotion } from '../utils/prefersReducedMotion'
 
 
 function DynamicPalette({ palette }) {
@@ -32,7 +35,7 @@ function DynamicPalette({ palette }) {
 
   useEffect(() => {
     if (!on || hold || !palette || palette.length === 0) return
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (prefersReducedMotion()) return
     const t = setInterval(() => {
       setActive((prev) => (prev + 1) % palette.length)
     }, 2800)
@@ -158,7 +161,7 @@ export default function ProjectCaseStudy() {
   const isMultiItemShowcase = project.showcase?.items && project.showcase.items.length >= 3
 
   return (
-    <motion.main
+    <m.main
       className="pcs"
       ref={rootRef}
       variants={pageFade}
@@ -173,16 +176,16 @@ export default function ProjectCaseStudy() {
     >
       <SEO
         {...caseStudySeo(project)}
-        canonicalUrl={`https://www.flostudio.co/work/${project.slug}`}
+        canonicalUrl={`${SITE_URL}/work/${project.slug}`}
         breadcrumbs={[
-          { name: 'Home', item: 'https://www.flostudio.co/', url: 'https://www.flostudio.co/' },
-          { name: 'Work', item: 'https://www.flostudio.co/work', url: 'https://www.flostudio.co/work' },
-          { name: project.title, item: `https://www.flostudio.co/work/${project.slug}`, url: `https://www.flostudio.co/work/${project.slug}` },
+          { name: 'Home', url: `${SITE_URL}/` },
+          { name: 'Work', url: `${SITE_URL}/work` },
+          { name: project.title, url: `${SITE_URL}/work/${project.slug}` },
         ]}
         schema={[
           {
             '@type': 'CreativeWork',
-            '@id': `https://www.flostudio.co/work/${project.slug}#case-study`,
+            '@id': `${SITE_URL}/work/${project.slug}#case-study`,
             headline: `${project.title} - ${project.category} Case Study`,
             name: project.title,
             description: project.leadQuote || project.leadText,
@@ -190,12 +193,12 @@ export default function ProjectCaseStudy() {
             creator: {
               '@type': 'Organization',
               name: 'Flo Studios',
-              url: 'https://www.flostudio.co/',
+              url: `${SITE_URL}/`,
             },
             publisher: {
               '@type': 'Organization',
               name: 'Flo Studios',
-              url: 'https://www.flostudio.co/',
+              url: `${SITE_URL}/`,
             },
           },
         ]}
@@ -230,8 +233,7 @@ export default function ProjectCaseStudy() {
                   poster={project.heroMedia.poster}
                   preload="none"
                 >
-                  {project.heroMedia.webm && <source src={project.heroMedia.webm} type="video/webm" />}
-                  <source src={project.heroMedia.mp4} type="video/mp4" />
+                  <VideoSources webm={project.heroMedia.webm} mp4={project.heroMedia.mp4} />
                 </video>
               </div>
             ) : (
@@ -410,6 +412,6 @@ export default function ProjectCaseStudy() {
           </div>
         </div>
       </section>
-    </motion.main>
+    </m.main>
   )
 }

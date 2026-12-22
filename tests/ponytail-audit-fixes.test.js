@@ -543,7 +543,7 @@ test('8. Homepage featured-work video preview condition and reduced-motion safeg
   )
   assert.match(
     smoothScrollCode,
-    /prefers-reduced-motion:\s*reduce/,
+    /prefersReducedMotion\(\)/,
     'SmoothScroll must respect prefers-reduced-motion: reduce'
   )
 })

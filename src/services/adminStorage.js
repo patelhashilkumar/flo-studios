@@ -7,7 +7,8 @@
  */
 
 import { INITIAL_JOB_POSTINGS } from '../data/jobPostings.js'
-import { isSupabaseConfigured } from '../lib/supabase.js'
+import { isSupabaseConfigured } from '../lib/supabaseConfig.js'
+import { JOBS_STORAGE_KEY, emitChange, getJobs, getStorage } from './jobsFeed.js'
 import {
   createInquiry,
   getInquiries,
@@ -30,6 +31,8 @@ import {
 } from './supabaseService.js'
 
 export {
+  JOBS_STORAGE_KEY,
+  getJobs,
   isSupabaseConfigured,
   getResumeSignedUrl,
   INQUIRY_STATUSES,
@@ -38,17 +41,7 @@ export {
 }
 
 export const STORAGE_KEY = 'FLO_STUDIOS_SUBMISSIONS_V1'
-export const JOBS_STORAGE_KEY = 'FLO_STUDIOS_JOBS_V1'
 export const AUTH_KEY = 'FLO_STUDIOS_ADMIN_AUTH_V1'
-
-/**
- * Helper to safely access localStorage in browser/test environments
- */
-function getStorage() {
-  if (typeof localStorage !== 'undefined') return localStorage
-  if (typeof window !== 'undefined' && window.localStorage) return window.localStorage
-  return null
-}
 
 /**
  * Helper to safely access sessionStorage in browser/test environments
@@ -94,15 +87,6 @@ function writeSubmissionsToStorage(storage, items) {
         return false
       }
     }
-  }
-}
-
-/**
- * Broadcast storage changes to all active windows/components
- */
-function emitChange() {
-  if (typeof window !== 'undefined' && typeof window.dispatchEvent === 'function') {
-    window.dispatchEvent(new CustomEvent('flo-storage-update'))
   }
 }
 
@@ -503,40 +487,6 @@ export function logout() {
  */
 
 /**
- * Retrieve all job postings from persistent storage.
- */
-export function getJobs() {
-  const storage = getStorage()
-  if (!storage) return INITIAL_JOB_POSTINGS
-  try {
-    const raw = storage.getItem(JOBS_STORAGE_KEY)
-    if (!raw) {
-      storage.setItem(JOBS_STORAGE_KEY, JSON.stringify(INITIAL_JOB_POSTINGS))
-      return INITIAL_JOB_POSTINGS
-    }
-    const parsed = JSON.parse(raw)
-    if (!Array.isArray(parsed)) {
-      storage.setItem(JOBS_STORAGE_KEY, JSON.stringify(INITIAL_JOB_POSTINGS))
-      return INITIAL_JOB_POSTINGS
-    }
-    // Filter out legacy placeholder roles
-    const cleaned = parsed.filter(
-      (job) => job && job.id !== 'eng' && job.slug !== 'full-stack-product-engineer'
-    )
-    if (cleaned.length !== parsed.length) {
-      const sanitized = cleaned.length > 0 ? cleaned : INITIAL_JOB_POSTINGS
-      storage.setItem(JOBS_STORAGE_KEY, JSON.stringify(sanitized))
-      return sanitized
-    }
-
-    return parsed
-  } catch (err) {
-    console.error('Failed reading jobs from storage:', err)
-    return INITIAL_JOB_POSTINGS
-  }
-}
-
-/**
  * Asynchronously load job postings directly from Supabase Cloud
  */
 export async function loadJobsFromCloud() {
@@ -692,7 +642,6 @@ export async function saveJob(jobData = {}) {
     return false
   }
 }
-
 
 /**
  * Delete a job posting by ID.

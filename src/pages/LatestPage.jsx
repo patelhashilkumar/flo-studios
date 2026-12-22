@@ -1,8 +1,7 @@
+import { SITE_URL } from '../data/site'
 import { pageFade } from '../utils/pageTransitions'
-import { motion } from 'framer-motion'
-import { useRef, useEffect } from 'react'
+import * as m from 'framer-motion/m'
 import { Link } from 'react-router-dom'
-import gsap from 'gsap'
 import SEO from '../components/SEO'
 import { PAGE_SEO } from '../data/seo'
 import BlogCardArt from '../components/BlogCardArt'
@@ -10,39 +9,21 @@ import { BLOG_SUMMARIES as blogs } from '../data/blogSummaries'
 
 
 export default function LatestPage() {
-  const heroRef = useRef(null)
-
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        '.latest-page__hero-word',
-        { y: 50, opacity: 0 },
-        { y: 0, opacity: 1, stagger: 0.05, duration: 0.7, ease: 'power3.out', delay: 0.2 }
-      )
-      gsap.fromTo(
-        '.latest-page__card',
-        { y: 40, opacity: 0 },
-        { y: 0, opacity: 1, stagger: 0.08, duration: 0.6, ease: 'power3.out', delay: 0.4 }
-      )
-    }, heroRef)
-    return () => ctx.revert()
-  }, [])
-
   return (
-    <motion.main
+    <m.main
       className="latest-page"
       variants={pageFade}
       initial="initial"
       animate="animate"
       exit="exit"
-      ref={heroRef}
+     
     >
       <SEO
         {...PAGE_SEO['/latest']}
-        canonicalUrl="https://www.flostudio.co/latest"
+        canonicalUrl={`${SITE_URL}/latest`}
         breadcrumbs={[
-          { name: 'Home', item: 'https://www.flostudio.co/', url: 'https://www.flostudio.co/' },
-          { name: 'Latest', item: 'https://www.flostudio.co/latest', url: 'https://www.flostudio.co/latest' },
+          { name: 'Home', url: `${SITE_URL}/` },
+          { name: 'Latest', url: `${SITE_URL}/latest` },
         ]}
       />
 
@@ -62,7 +43,7 @@ export default function LatestPage() {
             aria-label="Breaking news, insights, and articles."
           >
             {'Breaking news, insights, and articles.'.split(' ').map((w, i) => (
-              <span key={i} className="latest-page__hero-word">
+              <span key={i} className="latest-page__hero-word rise-in" style={{ '--i': i }}>
                 {w}
               </span>
             ))}
@@ -74,10 +55,11 @@ export default function LatestPage() {
         <div className="container">
           <h2 className="sr-only">Articles & Studio Dispatches</h2>
           <div className="latest-page__grid">
-            {blogs.map((item) => (
+            {blogs.map((item, i) => (
               <Link
                 to={`/latest/${item.slug}`}
-                className="latest-page__card"
+                className="latest-page__card rise-in"
+                style={{ '--i': i }}
                 key={item.id || item.slug}
               >
                 <div className="latest-page__card-tile">
@@ -100,6 +82,6 @@ export default function LatestPage() {
           </div>
         </div>
       </section>
-    </motion.main>
+    </m.main>
   )
 }

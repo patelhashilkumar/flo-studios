@@ -1,5 +1,6 @@
 import { useLayoutEffect } from 'react'
 import Lenis from 'lenis'
+import { prefersReducedMotion } from '../utils/prefersReducedMotion'
 
 export default function SmoothScroll({ children }) {
   // Layout effect, so page components can subscribe to window.__lenis in their own effects
@@ -11,7 +12,7 @@ export default function SmoothScroll({ children }) {
     if (
       typeof window !== 'undefined' &&
       typeof window.matchMedia === 'function' &&
-      (window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+      (prefersReducedMotion() ||
        window.matchMedia('(pointer: coarse)').matches)
     ) {
       return undefined

@@ -1,6 +1,6 @@
 import { Suspense } from 'react'
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
-import { AnimatePresence } from 'framer-motion'
+import { AnimatePresence, LazyMotion, domAnimation } from 'framer-motion'
 import { Analytics } from '@vercel/analytics/react'
 import FocusLensNavbar from './components/FocusLensNavbar'
 import Footer from './components/Footer'
@@ -41,6 +41,8 @@ export default function App() {
 
   return (
     <ErrorBoundary>
+      {/* The slim half of framer-motion. "strict" fails loudly if someone imports the full one */}
+      <LazyMotion features={domAnimation} strict>
       <SmoothScroll>
         <ScrollToTop />
         <FocusLensNavbar />
@@ -91,6 +93,7 @@ export default function App() {
         </AnimatePresence>
         {location.pathname !== '/admin' && <Footer />}
       </SmoothScroll>
+      </LazyMotion>
       {import.meta.env.PROD && location.pathname !== '/admin' && <Analytics />}
     </ErrorBoundary>
   )

@@ -1,11 +1,14 @@
+import { SITE_URL } from '../data/site'
 import { pageFade } from '../utils/pageTransitions'
-import { motion, useInView, useReducedMotion } from 'framer-motion'
+import { useInView, useReducedMotion } from 'framer-motion'
+import * as m from 'framer-motion/m'
 import { Link } from 'react-router-dom'
 import { useRef, useEffect, useState } from 'react'
 import SEO from '../components/SEO'
 import { PAGE_SEO } from '../data/seo'
 import FloLogo from '../components/FloLogo'
 import './AboutPage.css'
+import { prefersReducedMotion } from '../utils/prefersReducedMotion'
 
 
 const LEADERS = [
@@ -165,7 +168,7 @@ export default function AboutPage() {
 
   useEffect(() => {
     const root = rootRef.current
-    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const still = prefersReducedMotion()
     const shownAt = new WeakMap()
 
     // Reveal on scroll, and count the stats up once
@@ -275,13 +278,13 @@ export default function AboutPage() {
   }, [])
 
   return (
-    <motion.main className="about" ref={rootRef} variants={pageFade} initial="initial" animate="animate" exit="exit">
+    <m.main className="about" ref={rootRef} variants={pageFade} initial="initial" animate="animate" exit="exit">
       <SEO
         {...PAGE_SEO['/about']}
-        canonicalUrl="https://www.flostudio.co/about"
+        canonicalUrl={`${SITE_URL}/about`}
         breadcrumbs={[
-          { name: 'Home', item: 'https://www.flostudio.co/', url: 'https://www.flostudio.co/' },
-          { name: 'About Flo Studios', item: 'https://www.flostudio.co/about', url: 'https://www.flostudio.co/about' },
+          { name: 'Home', url: `${SITE_URL}/` },
+          { name: 'About Flo Studios', url: `${SITE_URL}/about` },
         ]}
       />
 
@@ -750,6 +753,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-    </motion.main>
+    </m.main>
   )
 }

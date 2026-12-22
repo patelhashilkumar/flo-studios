@@ -1,9 +1,11 @@
 import { observeVisibility } from './utils/observeVisibility';
 import { useRef, useEffect, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { AnimatePresence } from 'framer-motion'
+import * as m from 'framer-motion/m'
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import './WorkflowSection.css';
+import { prefersReducedMotion } from './utils/prefersReducedMotion'
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -127,7 +129,7 @@ export default function WorkflowSection() {
     const section = sectionRef.current;
     if (!section) return;
 
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (prefersReducedMotion()) {
       return;
     }
 
@@ -169,7 +171,7 @@ export default function WorkflowSection() {
             <div className="milestone-card__top">
               <div className="workflow-mobile-card__phase-wrap">
                 <AnimatePresence mode="wait" initial={false}>
-                  <motion.div
+                  <m.div
                     key={activeIndex}
                     className="milestone-card__phase"
                     initial={{ opacity: 0, y: 3 }}
@@ -178,7 +180,7 @@ export default function WorkflowSection() {
                     transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
                   >
                     PHASE {activeStep.num}: {activeStep.tag}
-                  </motion.div>
+                  </m.div>
                 </AnimatePresence>
               </div>
 
@@ -195,7 +197,7 @@ export default function WorkflowSection() {
 
             <div className="workflow-mobile-card__body">
               <AnimatePresence mode="wait" initial={false}>
-                <motion.div
+                <m.div
                   key={activeIndex}
                   className="workflow-mobile-card__content"
                   initial={{ opacity: 0, y: 6 }}
@@ -210,7 +212,7 @@ export default function WorkflowSection() {
                     <span className="milestone-card__deliverable-label">Deliverable</span>
                     <span className="milestone-card__deliverable-text">{activeStep.deliverable}</span>
                   </div>
-                </motion.div>
+                </m.div>
               </AnimatePresence>
             </div>
           </div>

@@ -51,7 +51,7 @@
   border: none;
   padding: 4px 11px;
   border-radius: 9999px;
-  font-family: var(--font-manrope), 'Manrope', -apple-system, sans-serif;
+  font-family: var(--font-manrope);
   font-size: 0.7rem;
   font-weight: 600;
   letter-spacing: -0.01em;
@@ -88,7 +88,7 @@
 }
 
 .lmg-metric-tag {
-  font-family: var(--font-manrope), 'Manrope', sans-serif;
+  font-family: var(--font-manrope);
   font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.05em;
@@ -101,7 +101,7 @@
 }
 
 .lmg-metric-badge {
-  font-family: var(--font-manrope), 'Manrope', sans-serif;
+  font-family: var(--font-manrope);
   font-size: 0.62rem;
   font-weight: 800;
   letter-spacing: 0.08em;
@@ -253,7 +253,7 @@
 
 .lmg-status-text {
   margin: 0;
-  font-family: var(--font-manrope), 'Manrope', sans-serif;
+  font-family: var(--font-manrope);
   font-size: 0.74rem;
   line-height: 1.45;
   color: #374151;

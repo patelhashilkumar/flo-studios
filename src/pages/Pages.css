@@ -2,70 +2,9 @@
    SHARED PAGE STYLES
    ═══════════════════════════════════════ */
 
-/* Breadcrumb */
-.page-breadcrumb {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: var(--fs-xs);
-  color: var(--color-text-tertiary);
-  margin-bottom: 2rem;
-  padding-top: 100px;
-}
-
-.page-breadcrumb a { color: var(--color-text-secondary); }
-.page-breadcrumb a:hover { color: var(--color-text); opacity: 1; }
-
-/* CTA Button */
-.page-cta-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: var(--fs-small);
-  font-weight: 500;
-  color: var(--color-text);
-  padding: 12px 26px;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-full);
-  background: transparent;
-  transition: all 0.35s var(--ease-out);
-  margin-top: 1.5rem;
-}
-
-.page-cta-btn:hover {
-  background: #000000;
-  color: #ffffff;
-  border-color: #000000;
-  opacity: 1;
-}
-
-/* ═══ CAREERS PAGE HERO ANIMATION ═══ */
-.careers-page__hero-word {
-  display: inline-block;
-  margin-right: 0.28em;
-  will-change: transform, opacity;
-}
-.careers-page__hero-word:last-child {
-  margin-right: 0;
-}
-
 /* ═══ SERVICES PAGE ═══ */
 .services-page .services-section {
   padding-top: 52px;
-}
-
-.services-page__cta-section {
-  padding: var(--space-section) 0;
-  border-top: 1px solid var(--color-border);
-}
-
-.services-page__cta-title {
-  font-family: var(--font-display);
-  font-size: var(--fs-h1);
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  margin-bottom: 1.5rem;
-  max-width: 500px;
 }
 
 /* ═══ LATEST PAGE (DARK EDITORIAL INSTRUMENT.COM ARCHITECTURE) ═══ */
@@ -97,7 +36,7 @@
 
 /* Same wordmark as the home hero, colours inverted */
 .latest-page__wordmark {
-  font-family: var(--font-panchang), 'Panchang', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: var(--font-panchang);
   font-weight: 800;
   text-transform: uppercase;
   font-size: clamp(2.2rem, 8.8vw, 11rem);
@@ -191,7 +130,6 @@
   transition: border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s ease;
 }
 
-.latest-page__card-tile-top,
 .latest-page__card-tile-bottom {
   position: relative;
   z-index: 1;
@@ -203,14 +141,8 @@
   background-color: #1a1a1e;
 }
 
-.latest-page__card-tile-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
 .latest-page__card-category {
-  font-family: var(--font-manrope), 'Manrope', -apple-system, sans-serif;
+  font-family: var(--font-manrope);
   font-size: 0.6875rem;
   font-weight: 600;
   text-transform: uppercase;
@@ -266,7 +198,7 @@
 }
 
 .latest-page__card-excerpt {
-  font-family: var(--font-manrope), 'Manrope', -apple-system, sans-serif;
+  font-family: var(--font-manrope);
   font-size: 0.8125rem;
   color: #8e8e93;
   line-height: 1.45;
@@ -297,7 +229,7 @@
 }
 
 .contact-page__title {
-  font-family: var(--font-manrope), 'Manrope', sans-serif;
+  font-family: var(--font-manrope);
   font-size: clamp(2.4rem, 4.8vw, 3.8rem);
   font-weight: 700;
   letter-spacing: -0.035em;
@@ -350,7 +282,7 @@
   border: none;
   background: transparent;
   color: rgba(14, 14, 18, 0.65);
-  font-family: var(--font-manrope), 'Manrope', sans-serif;
+  font-family: var(--font-manrope);
   font-size: 0.875rem;
   font-weight: 700;
   letter-spacing: -0.01em;
@@ -461,7 +393,7 @@
 }
 
 .contact-founder-names {
-  font-family: var(--font-manrope), 'Manrope', sans-serif;
+  font-family: var(--font-manrope);
   font-size: 1.1rem;
   font-weight: 700;
   color: #0e0e12;
@@ -500,7 +432,7 @@
 }
 
 .contact-founder-perk-index {
-  font-family: var(--font-manrope), 'Manrope', sans-serif;
+  font-family: var(--font-manrope);
   font-size: 0.6875rem;
   font-weight: 800;
   letter-spacing: 0.08em;
@@ -546,7 +478,7 @@
 
 .contact-channels-label {
   display: block;
-  font-family: var(--font-manrope), 'Manrope', sans-serif;
+  font-family: var(--font-manrope);
   font-size: 0.6875rem;
   font-weight: 800;
   letter-spacing: 0.1em;
@@ -600,7 +532,7 @@
 }
 
 .contact-page__action-pill {
-  font-family: var(--font-manrope), 'Manrope', sans-serif;
+  font-family: var(--font-manrope);
   font-size: 0.625rem;
   font-weight: 800;
   background: #10b981;
@@ -650,7 +582,7 @@
 
 .contact-offices-tag {
   display: block;
-  font-family: var(--font-manrope), 'Manrope', sans-serif;
+  font-family: var(--font-manrope);
   font-size: 0.6875rem;
   font-weight: 800;
   letter-spacing: 0.12em;
@@ -660,7 +592,7 @@
 }
 
 .contact-offices-title {
-  font-family: var(--font-manrope), 'Manrope', sans-serif;
+  font-family: var(--font-manrope);
   font-size: clamp(1.75rem, 3vw, 2.25rem);
   font-weight: 700;
   letter-spacing: -0.025em;
@@ -685,7 +617,7 @@
 }
 
 .contact-page__office-label {
-  font-family: var(--font-manrope), 'Manrope', sans-serif;
+  font-family: var(--font-manrope);
   font-size: 0.6875rem;
   font-weight: 800;
   letter-spacing: 0.1em;
@@ -696,7 +628,7 @@
 }
 
 .contact-page__office-city {
-  font-family: var(--font-manrope), 'Manrope', sans-serif;
+  font-family: var(--font-manrope);
   font-size: 1.45rem;
   font-weight: 700;
   margin-bottom: 0.75rem;
@@ -728,7 +660,6 @@
 /* ═══ RESPONSIVE ═══ */
 @media (max-width: 1024px) {
   .latest-page__grid { grid-template-columns: repeat(2, 1fr); gap: 2rem 1.25rem; }
-  .services-page__offering-cases { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 768px) {
@@ -742,4 +673,39 @@
   .contact-mode-switcher { display: flex; width: 100%; }
   .contact-mode-tab { flex: 1 1 0; min-width: 0; justify-content: center; padding: 10px 8px; font-size: 0.8125rem; }
   .contact-mode-tab__pill { display: none; }
+}
+
+/* Entrances: an element rises into place once. --i staggers a group */
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(var(--rise, 20px)); }
+}
+
+.rise-in,
+.contact-page__title-word,
+.contact-founder-card,
+.contact-page__action,
+.contact-page__office {
+  animation: rise-in var(--rise-time, 0.6s) cubic-bezier(0.22, 0.61, 0.36, 1) backwards;
+  animation-delay: calc(var(--rise-delay, 0.05s) + var(--i, 0) * var(--rise-gap, 0.08s));
+}
+
+.latest-page__hero-word { --rise: 50px; --rise-time: 0.7s; --rise-delay: 0.2s; --rise-gap: 0.05s; }
+.latest-page__card { --rise: 40px; --rise-delay: 0.4s; }
+.contact-page__title-word { --rise: 50px; --rise-time: 0.8s; --rise-delay: 0.15s; }
+.contact-founder-card { --rise: 25px; --rise-time: 0.7s; --rise-delay: 0.35s; }
+.contact-page__action { --rise-delay: 0.45s; --rise-gap: 0.06s; }
+.contact-page__office { --rise: 30px; --rise-delay: 0.6s; --rise-gap: 0.1s; }
+
+:is(.contact-page__title-word, .contact-page__action, .contact-page__office):nth-child(2) { --i: 1; }
+:is(.contact-page__title-word, .contact-page__action, .contact-page__office):nth-child(3) { --i: 2; }
+.contact-page__action:nth-child(4) { --i: 3; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rise-in,
+  .contact-page__title-word,
+  .contact-founder-card,
+  .contact-page__action,
+  .contact-page__office {
+    animation: none;
+  }
 }

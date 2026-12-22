@@ -1,5 +1,6 @@
 import { Fragment, useId } from 'react'
-import { motion, useTransform } from 'framer-motion'
+import { useTransform } from 'framer-motion'
+import * as m from 'framer-motion/m'
 import { clamp, range, lerp, smooth, soft, mix, pose, postalSideFold, postalTopFold } from '../utils/envelopeMath'
 
 /* ═══════════════════════════════════════════════════
@@ -196,11 +197,11 @@ function MailboxArtwork({ progress, color = '#343E3C', flagColor = '#A82B32', la
 
   const doorArtwork = (
     <Fragment>
-      <motion.path d={door} fill={color} stroke="#14221B" strokeWidth="1.7" strokeLinejoin="round" />
-      <motion.path d={door} fill={url('door')} />
-      <motion.path d={door} fill="#07120C" style={{ opacity: doorShade }} />
-      <motion.path d={doorInset} fill="none" stroke="white" strokeOpacity=".13" strokeWidth=".8" />
-      <motion.path
+      <m.path d={door} fill={color} stroke="#14221B" strokeWidth="1.7" strokeLinejoin="round" />
+      <m.path d={door} fill={url('door')} />
+      <m.path d={door} fill="#07120C" style={{ opacity: doorShade }} />
+      <m.path d={doorInset} fill="none" stroke="white" strokeOpacity=".13" strokeWidth=".8" />
+      <m.path
         d={doorHighlight}
         fill="none"
         stroke="white"
@@ -208,8 +209,8 @@ function MailboxArtwork({ progress, color = '#343E3C', flagColor = '#A82B32', la
         strokeWidth=".8"
         strokeLinecap="round"
       />
-      <motion.path d={latch} fill={url('brass')} stroke="#6B593A" strokeWidth=".8" strokeLinejoin="round" />
-      <motion.path d={latchEdge} fill="none" stroke="#F2E3BD" strokeWidth=".7" strokeLinecap="round" />
+      <m.path d={latch} fill={url('brass')} stroke="#6B593A" strokeWidth=".8" strokeLinejoin="round" />
+      <m.path d={latchEdge} fill="none" stroke="#F2E3BD" strokeWidth=".7" strokeLinecap="round" />
     </Fragment>
   )
 
@@ -352,8 +353,8 @@ function MailboxArtwork({ progress, color = '#343E3C', flagColor = '#A82B32', la
           <path d="M283.5 257.4 L305.5 261.3 M341.5 267.7 L363.5 271.6" stroke="#17261D" strokeWidth="6" strokeLinecap="round" />
           <path d="M283.5 256.8 L305.5 260.7 M341.5 267.1 L363.5 271" stroke="#6D7A6D" strokeWidth="2" strokeLinecap="round" />
           <g>
-            <motion.path d={flag} fill={flagColor} stroke="#612623" strokeWidth=".8" strokeLinejoin="round" />
-            <motion.path
+            <m.path d={flag} fill={flagColor} stroke="#612623" strokeWidth=".8" strokeLinejoin="round" />
+            <m.path
               d={flagHighlight}
               fill="none"
               stroke="white"
@@ -361,7 +362,7 @@ function MailboxArtwork({ progress, color = '#343E3C', flagColor = '#A82B32', la
               strokeWidth="1.1"
               strokeLinecap="round"
             />
-            <motion.path d={flagEdge} fill="none" stroke="black" strokeOpacity=".12" strokeWidth=".7" />
+            <m.path d={flagEdge} fill="none" stroke="black" strokeOpacity=".12" strokeWidth=".7" />
           </g>
           <ellipse cx="470" cy="189" rx="5" ry="5.3" fill="#17281D" />
           <ellipse cx="470" cy="189" rx="3.1" ry="3.3" fill={url('brass')} />
@@ -460,7 +461,7 @@ export default function Envelope({ progress: p, bounds: b, config: c }) {
         zIndex: 50
       }}
     >
-      <motion.div
+      <m.div
         style={{
           position: 'absolute',
           inset: 0,
@@ -470,7 +471,7 @@ export default function Envelope({ progress: p, bounds: b, config: c }) {
         }}
       >
         {/* Mailbox Back Layer */}
-        <motion.div
+        <m.div
           style={{
             position: 'absolute',
             left: 0,
@@ -484,10 +485,10 @@ export default function Envelope({ progress: p, bounds: b, config: c }) {
           }}
         >
           <MailboxArtwork progress={p} color={c.mailbox} flagColor={c.seal} layer="back" />
-        </motion.div>
+        </m.div>
 
         {/* Paper Letter / Envelope */}
-        <motion.div
+        <m.div
           style={{
             position: 'absolute',
             left: 0,
@@ -507,7 +508,7 @@ export default function Envelope({ progress: p, bounds: b, config: c }) {
             willChange: 'transform'
           }}
         >
-          <motion.svg
+          <m.svg
             viewBox="0 0 1000 600"
             preserveAspectRatio="none"
             width="100%"
@@ -533,9 +534,9 @@ export default function Envelope({ progress: p, bounds: b, config: c }) {
                 <stop offset="1" stopColor="#181614" stopOpacity=".015" />
               </linearGradient>
             </defs>
-            <motion.rect width="1000" height="600" rx={radiusX} ry={radiusY} fill={c.paper} />
-            <motion.rect width="1000" height="600" rx={radiusX} ry={radiusY} fill="#181614" fillOpacity=".045" />
-            <motion.path
+            <m.rect width="1000" height="600" rx={radiusX} ry={radiusY} fill={c.paper} />
+            <m.rect width="1000" height="600" rx={radiusX} ry={radiusY} fill="#181614" fillOpacity=".045" />
+            <m.path
               d={leftPath}
               fill={c.paper}
               stroke={border}
@@ -543,8 +544,8 @@ export default function Envelope({ progress: p, bounds: b, config: c }) {
               vectorEffect="non-scaling-stroke"
               strokeLinejoin="round"
             />
-            <motion.path d={leftPath} fill={`url(#${leftGradient})`} />
-            <motion.path
+            <m.path d={leftPath} fill={`url(#${leftGradient})`} />
+            <m.path
               d={rightPath}
               fill={c.paper}
               stroke={border}
@@ -552,7 +553,7 @@ export default function Envelope({ progress: p, bounds: b, config: c }) {
               vectorEffect="non-scaling-stroke"
               strokeLinejoin="round"
             />
-            <motion.path d={rightPath} fill={`url(#${rightGradient})`} />
+            <m.path d={rightPath} fill={`url(#${rightGradient})`} />
             <path
               d="M0 592 L0 586 L480 259 Q500 245 520 259 L1000 586 L1000 592 Q1000 600 992 600 L8 600 Q0 600 0 592Z"
               fill={c.paper}
@@ -575,7 +576,7 @@ export default function Envelope({ progress: p, bounds: b, config: c }) {
               strokeWidth=".65"
               vectorEffect="non-scaling-stroke"
             />
-            <motion.path
+            <m.path
               d={topPath}
               fill={c.paper}
               stroke="rgba(24,22,20,.14)"
@@ -583,13 +584,13 @@ export default function Envelope({ progress: p, bounds: b, config: c }) {
               vectorEffect="non-scaling-stroke"
               strokeLinejoin="round"
             />
-            <motion.path d={topPath} fill={`url(#${topGradient})`} />
-            <motion.path d={topPath} fill="#181614" style={{ fillOpacity: topShade }} />
+            <m.path d={topPath} fill={`url(#${topGradient})`} />
+            <m.path d={topPath} fill="#181614" style={{ fillOpacity: topShade }} />
             <path d="M8 1 H992" stroke="rgba(255,255,255,.65)" strokeWidth=".7" vectorEffect="non-scaling-stroke" />
-          </motion.svg>
+          </m.svg>
 
           {/* Botanical Wax Seal with Settle Bounce */}
-          <motion.div
+          <m.div
             style={{
               position: 'absolute',
               left: '50%',
@@ -605,9 +606,9 @@ export default function Envelope({ progress: p, bounds: b, config: c }) {
             }}
           >
             <VectorWaxSeal color={c.seal} size={c.sealSize} />
-          </motion.div>
+          </m.div>
 
-          <motion.div
+          <m.div
             style={{
               position: 'absolute',
               left: 0,
@@ -619,10 +620,10 @@ export default function Envelope({ progress: p, bounds: b, config: c }) {
               pointerEvents: 'none'
             }}
           />
-        </motion.div>
+        </m.div>
 
         {/* Mailbox Front Layer (Clips letter inside) */}
-        <motion.div
+        <m.div
           style={{
             position: 'absolute',
             left: 0,
@@ -636,8 +637,8 @@ export default function Envelope({ progress: p, bounds: b, config: c }) {
           }}
         >
           <MailboxArtwork progress={p} color={c.mailbox} flagColor={c.seal} layer="front" />
-        </motion.div>
-      </motion.div>
+        </m.div>
+      </m.div>
     </div>
   )
 }

@@ -1,6 +1,7 @@
+import { SITE_URL } from '../data/site'
 import { useMemo, useEffect } from 'react'
 import { useParams, Link, Navigate } from 'react-router-dom'
-import { motion } from 'framer-motion'
+import * as m from 'framer-motion/m'
 import SEO from '../components/SEO'
 import { articleSeo } from '../data/seo'
 import BlogCardArt from '../components/BlogCardArt'
@@ -44,21 +45,21 @@ export default function ArticlePage() {
     author: {
       '@type': 'Organization',
       name: 'Flo Studios',
-      url: 'https://www.flostudio.co',
+      url: SITE_URL,
     },
     publisher: {
       '@type': 'Organization',
       name: 'Flo Studios',
-      url: 'https://www.flostudio.co',
+      url: SITE_URL,
     },
     mainEntityOfPage: {
       '@type': 'WebPage',
-      '@id': `https://www.flostudio.co/latest/${post.slug}`,
+      '@id': `${SITE_URL}/latest/${post.slug}`,
     },
   }
 
   return (
-    <motion.main
+    <m.main
       className="article-page"
       variants={pageV}
       initial="initial"
@@ -67,12 +68,12 @@ export default function ArticlePage() {
     >
       <SEO
         {...articleSeo(post)}
-        canonicalUrl={`https://www.flostudio.co/latest/${post.slug}`}
+        canonicalUrl={`${SITE_URL}/latest/${post.slug}`}
         structuredData={articleSchema}
         breadcrumbs={[
-          { name: 'Home', item: 'https://www.flostudio.co/', url: 'https://www.flostudio.co/' },
-          { name: 'Latest', item: 'https://www.flostudio.co/latest', url: 'https://www.flostudio.co/latest' },
-          { name: post.displayTitle || post.title, item: `https://www.flostudio.co/latest/${post.slug}`, url: `https://www.flostudio.co/latest/${post.slug}` },
+          { name: 'Home', url: `${SITE_URL}/` },
+          { name: 'Latest', url: `${SITE_URL}/latest` },
+          { name: post.displayTitle || post.title, url: `${SITE_URL}/latest/${post.slug}` },
         ]}
       />
 
@@ -210,6 +211,6 @@ export default function ArticlePage() {
           </section>
         )}
       </article>
-    </motion.main>
+    </m.main>
   )
 }

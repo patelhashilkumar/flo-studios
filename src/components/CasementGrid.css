@@ -3,7 +3,7 @@
   position: relative;
   width: 100%;
   box-sizing: border-box;
-  font-family: var(--font-manrope), 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: var(--font-manrope);
   overflow: visible;
 }
 
@@ -359,7 +359,7 @@
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   color: #ffffff;
-  font-family: var(--font-manrope), 'Manrope', sans-serif;
+  font-family: var(--font-manrope);
   touch-action: pan-y;
   display: flex;
   align-items: center;

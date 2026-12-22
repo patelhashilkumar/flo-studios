@@ -1,7 +1,8 @@
+import { SITE_URL } from '../data/site'
 import { legalPageTransition } from '../utils/pageTransitions'
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import { motion } from 'framer-motion'
+import * as m from 'framer-motion/m'
 import SEO from '../components/SEO'
 import { PAGE_SEO } from '../data/seo'
 import './LegalPage.css'
@@ -13,7 +14,7 @@ export default function TermsPage() {
   }, [])
 
   return (
-    <motion.main
+    <m.main
       className="legal-page"
       variants={legalPageTransition}
       initial="initial"
@@ -22,10 +23,10 @@ export default function TermsPage() {
     >
       <SEO
         {...PAGE_SEO['/terms']}
-        canonicalUrl="https://www.flostudio.co/terms"
+        canonicalUrl={`${SITE_URL}/terms`}
         breadcrumbs={[
-          { name: 'Home', item: 'https://www.flostudio.co/', url: 'https://www.flostudio.co/' },
-          { name: 'Terms of Use', item: 'https://www.flostudio.co/terms', url: 'https://www.flostudio.co/terms' },
+          { name: 'Home', url: `${SITE_URL}/` },
+          { name: 'Terms of Use', url: `${SITE_URL}/terms` },
         ]}
       />
 
@@ -145,6 +146,6 @@ export default function TermsPage() {
           </section>
         </div>
       </div>
-    </motion.main>
+    </m.main>
   )
 }

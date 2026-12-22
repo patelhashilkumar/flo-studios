@@ -1,9 +1,9 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 import { PAGE_SEO } from '../data/seo'
+import { SITE_URL } from '../data/site'
 
-export const CANONICAL_DOMAIN = 'https://www.flostudio.co'
-const DEFAULT_IMAGE = `${CANONICAL_DOMAIN}/og-image.jpg`
+const DEFAULT_IMAGE = `${SITE_URL}/og-image.jpg`
 
 /**
  * ══════════════════════════════════════════════════════════════════
@@ -23,7 +23,7 @@ export default function SEO({
   schema = null
 }) {
   const location = useLocation()
-  const pageCanonical = canonicalUrl || `${CANONICAL_DOMAIN}${location.pathname === '/' ? '' : location.pathname}`
+  const pageCanonical = canonicalUrl || `${SITE_URL}${location.pathname === '/' ? '' : location.pathname}`
 
   useEffect(() => {
     // 1. Page Title
@@ -100,7 +100,7 @@ export default function SEO({
               const rawUrl = String(crumb?.item || crumb?.url || '')
               const fullUrl = rawUrl.startsWith('http')
                 ? rawUrl
-                : `${CANONICAL_DOMAIN}${rawUrl ? (rawUrl.startsWith('/') ? '' : '/') + rawUrl : ''}`
+                : `${SITE_URL}${rawUrl ? (rawUrl.startsWith('/') ? '' : '/') + rawUrl : ''}`
               return {
                 '@type': 'ListItem',
                 'position': index + 1,

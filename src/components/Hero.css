@@ -26,7 +26,7 @@
 }
 
 .hero__wordmark {
-  font-family: var(--font-panchang), 'Panchang', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: var(--font-panchang);
   font-weight: 800;
   text-transform: uppercase;
   font-size: clamp(2.2rem, 8.8vw, 11rem);

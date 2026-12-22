@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import './PurposeSection.css'
+import { prefersReducedMotion } from '../utils/prefersReducedMotion'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -12,7 +13,7 @@ export default function PurposeSection() {
   const sectionRef = useRef(null)
 
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (prefersReducedMotion()) return
 
     const ctx = gsap.context(() => {
       gsap.utils.toArray('.purpose__word').forEach((word) => {

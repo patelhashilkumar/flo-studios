@@ -158,18 +158,6 @@
   margin-left: 10px;
 }
 
-.milestone-card__badge {
-  font-family: var(--font-primary);
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #111827;
-  padding: 2px 8px;
-  border-radius: 9999px;
-  background: rgba(0, 0, 0, 0.05);
-}
-
 .milestone-card__title {
   font-family: var(--font-primary);
   font-size: 21px;
@@ -199,13 +187,6 @@
   border-radius: 12px;
   font-family: var(--font-primary);
   font-size: 13px;
-}
-
-.milestone-card__deliverable-dot {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: #6b7280;
 }
 
 .milestone-card__deliverable-label {

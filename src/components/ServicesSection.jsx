@@ -1,6 +1,8 @@
 import { useState, useRef, useEffect } from 'react'
 import { Link } from 'react-router-dom'
-import { motion, AnimatePresence } from 'framer-motion'
+import { AnimatePresence } from 'framer-motion'
+import * as m from 'framer-motion/m'
+import SlidingIndicator from './SlidingIndicator'
 import { DIVISIONS, getDivisionById } from '../data/divisionsData'
 import SlotText3D from './SlotText3D'
 import LifecycleMotionGraphic from './LifecycleMotionGraphic'
@@ -21,7 +23,7 @@ function RollingNumber({ value }) {
         }
         return (
           <span key={cIdx} className="rolling-number__slot">
-            <motion.span
+            <m.span
               className="rolling-number__column"
               initial={false}
               animate={{ y: `-${num * 10}%` }}
@@ -32,7 +34,7 @@ function RollingNumber({ value }) {
                   {digit}
                 </span>
               ))}
-            </motion.span>
+            </m.span>
           </span>
         )
       })}
@@ -226,11 +228,7 @@ export default function ServicesSection({
                     onKeyDown={(e) => handleTabKeyDown(e, idx)}
                   >
                     {isActive && (
-                      <motion.span
-                        layoutId={`division-active-pill-${id}`}
-                        className="services-switcher__indicator"
-                        transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                      />
+                      <SlidingIndicator group={`division-active-pill-${id}`} className="services-switcher__indicator" />
                     )}
                     <span className="services-switcher__label">{pill.label}</span>
                   </button>
@@ -242,7 +240,7 @@ export default function ServicesSection({
           {/* Active Division Intro Statement (From User Mockup) */}
           <div className="services-hero__intro">
             <AnimatePresence mode="wait">
-              <motion.div
+              <m.div
                 key={activeDivision.id}
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -255,7 +253,7 @@ export default function ServicesSection({
                     {para}
                   </p>
                 ))}
-              </motion.div>
+              </m.div>
             </AnimatePresence>
           </div>
         </div>
@@ -263,7 +261,7 @@ export default function ServicesSection({
 
       {/* Active Division Content */}
       <AnimatePresence mode="wait">
-        <motion.div
+        <m.div
           key={activeDivision.id}
           id={`${id}-panel-${activeDivision.id}`}
           role="tabpanel"
@@ -589,12 +587,7 @@ export default function ServicesSection({
                           className={`teamwall-list__item ${isActive ? 'teamwall-list__item--active' : ''}`}
                         >
                           {isActive && (
-                            <motion.span
-                              layoutId={`teamwall-active-line-${id}-${activeDivision.id}`}
-                              className="teamwall-bar"
-                              transition={{ type: 'spring', stiffness: 500, damping: 38 }}
-                              aria-hidden="true"
-                            />
+                            <SlidingIndicator group={`teamwall-active-line-${id}-${activeDivision.id}`} className="teamwall-bar" />
                           )}
                           <button
                             type="button"
@@ -653,7 +646,7 @@ export default function ServicesSection({
                 >
                   <div className="teamwall-frame teamwall-frame--quote">
                     <AnimatePresence initial={false}>
-                      <motion.div
+                      <m.div
                         key={`${activeDivision.id}-${currentStage.id || safeStageIndex}`}
                         initial={{ opacity: 0, y: 6 }}
                         animate={{ opacity: 1, y: 0 }}
@@ -666,7 +659,7 @@ export default function ServicesSection({
                             {`"${(currentStage.description || currentStage.desc || '').toUpperCase()}"`}
                           </p>
                         </div>
-                      </motion.div>
+                      </m.div>
                     </AnimatePresence>
                   </div>
 
@@ -728,7 +721,7 @@ export default function ServicesSection({
               </div>
             </div>
           </div>
-        </motion.div>
+        </m.div>
       </AnimatePresence>
     </section>
   )
