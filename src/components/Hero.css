@@ -228,7 +228,9 @@
 .hero__word-wrap {
   display: inline-block;
   overflow: hidden;
-  margin: 0 0.06em;
+  /* Room for descenders inside the reveal mask; the negative margin keeps line spacing unchanged */
+  padding: 0.06em 0.06em 0.24em;
+  margin: -0.06em 0 -0.24em;
   vertical-align: top;
 }
 
