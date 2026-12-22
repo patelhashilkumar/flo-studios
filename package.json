@@ -9,7 +9,7 @@
     "indexnow": "node scripts/submit-indexnow.mjs",
     "lint": "eslint .",
     "preview": "vite preview",
-    "test": "node --test tests/*.test.js",
+    "test": "node --test --test-timeout=30000 --test-force-exit tests/*.test.js",
     "test:browser": "playwright test"
   },
   "dependencies": {
