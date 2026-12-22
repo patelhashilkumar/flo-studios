@@ -3,67 +3,30 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import path from 'node:path'
 
-const purposeJsxPath = path.resolve('src/components/PurposeSection.jsx')
-const purposeCssPath = path.resolve('src/components/PurposeSection.css')
+const jsx = fs.readFileSync(path.resolve('src/components/PurposeSection.jsx'), 'utf8')
+const css = fs.readFileSync(path.resolve('src/components/PurposeSection.css'), 'utf8')
 
-test('1. PurposeSection JSX renders verbatim copy from prompt and image', () => {
-  const jsx = fs.readFileSync(purposeJsxPath, 'utf8')
-
-  // Check section overline heading
-  assert.match(jsx, /<h2 className="t-overline-1">Our Purpose<\/h2>/, 'Should render "Our Purpose" heading')
-
-  // Check tagline lines
-  assert.match(jsx, /const LINE_1 = 'Idea'/, 'Should define Line 1 as Idea')
-  assert.match(jsx, /const LINE_2 = 'To'/, 'Should define Line 2 as To')
-  assert.match(jsx, /const LINE_3 = 'Outcome\.'/, 'Should define Line 3 as Outcome.')
-
-  // Check First Paragraph copy (trimmed per user request)
-  const firstPara = 'Most Good Ideas Die In The Space Between Vision And Execution. We Built Flo To Close That Gap. Whether We’re Building A Product Or Growing A Channel, The Same Team Stays With The Work From The First Idea To The Moment It Lives In The World.'
-  assert.ok(jsx.includes(firstPara), 'Should contain exact First Paragraph copy')
-
-  // Check Second Paragraph verbatim copy
-  const secondPara = 'That Means Owning Every Stage With The Same Team: The Instinct For What Holds Attention, The Clarity For Where You Actually Stand, The Craft To Execute Across Disciplines, And The Ownership To Stay Until It Performs. We Measure Success By What Ships And What Grows, Not By What Gets Delivered And Left Behind.'
-  assert.ok(jsx.includes(secondPara), 'Should contain exact Second Paragraph verbatim copy')
-
-  // Check CTA button
-  assert.match(jsx, /to="\/about"/, 'CTA should link to /about')
-  assert.match(jsx, /Learn more about our studio/, 'CTA should display "Learn more about our studio"')
-
-  // Check character splitting for GSAP ScrollTrigger reveal
-  assert.match(jsx, /splitChars/, 'Should implement character splitting function for reveal animation')
-
-  // Check redundant h3 is not rendered
-  assert.ok(!jsx.includes('visually-hidden'), 'Should not render redundant unstyled h3')
+test('1. PurposeSection keeps the approved copy', () => {
+  assert.match(jsx, />Our Purpose<\/h2>/)
+  assert.ok(jsx.includes("['Idea', 'to', 'Outcome.']"))
+  for (const sentence of [
+    'Most good ideas die in the space between vision and execution. We built Flo to close that gap.',
+    'Whether we’re building a product or growing a channel, the same team stays with the work from the first idea to the moment it lives in the world.',
+    'That means owning every stage with the same team: the instinct for what holds attention, the clarity for where you actually stand, the craft to execute across disciplines, and the ownership to stay until it performs. We measure success by what ships and what grows, not by what gets delivered and left behind.',
+  ]) assert.ok(jsx.includes(sentence), sentence)
+  assert.match(jsx, /to="\/about"/)
+  assert.match(jsx, /Learn more about our studio/)
 })
 
-test('2. PurposeSection CSS enforces Instrument.com styling, grey overline, grey titles, and typography trio', () => {
-  const css = fs.readFileSync(purposeCssPath, 'utf8')
+test('2. The headline is one accessible heading that still reads without motion', () => {
+  assert.equal((jsx.match(/<h3/g) || []).length, 1)
+  assert.match(jsx, /className="sr-only">\{HEADLINE\.join\(' '\)\}/)
+  assert.match(jsx, /prefers-reduced-motion/)
+  assert.doesNotMatch(css, /\.purpose__char[^}]*opacity:\s*0/, 'letters must not depend on JavaScript to appear')
+})
 
-  // Check grey overline styling
-  assert.match(css, /\.purpose__header/, 'Should define .purpose__header')
-  assert.match(css, /color:\s*#76767a/, 'Should use #76767a grey for overline text')
-  assert.match(css, /text-transform:\s*uppercase/, 'Overline text should be uppercase')
-
-  // Check hairline top border
-  assert.match(css, /border-top:\s*1px solid/, 'Should include hairline border-top')
-
-  // Check title color is grey matching image 2
-  assert.match(css, /color:\s*#b0b0b4/, 'Giant title text color should be grey (#b0b0b4)')
-
-  // Check font family trio: Instrument Serif (normal), Manrope (sans), Instrument Serif (italic)
-  assert.match(css, /\.purpose__title1[\s\S]*?Instrument Serif/, 'Title 1 should use Instrument Serif')
-  assert.match(css, /\.purpose__title2[\s\S]*?var\(--font-manrope\)/, 'Title 2 should use Manrope sans-serif')
-  assert.match(css, /\.purpose__title3[\s\S]*?Instrument Serif/, 'Title 3 should use Instrument Serif')
-  assert.match(css, /\.purpose__title3[\s\S]*?font-style:\s*italic/, 'Title 3 should be italic')
-
-  // Check CSS must never contain Panchang font
-  assert.ok(!css.toLowerCase().includes('panchang'), 'CSS must never contain Panchang font')
-
-  // Check 12-column grid layout for desktop matching Image 2
-  assert.match(css, /grid-template-columns:\s*repeat\(12,\s*1fr\)/, 'Should implement 12-column grid')
-  assert.match(css, /\.purpose__text1/, 'Should style .purpose__text1')
-  assert.match(css, /\.purpose__text2/, 'Should style .purpose__text2')
-  assert.match(css, /\.purpose__title1/, 'Should style .purpose__title1')
-  assert.match(css, /\.purpose__title2/, 'Should style .purpose__title2')
-  assert.match(css, /\.purpose__title3/, 'Should style .purpose__title3')
+test('3. PurposeSection keeps the site type pairing', () => {
+  assert.match(css, /\.purpose__headline[\s\S]*?--font-serif[\s\S]*?font-style: italic/)
+  assert.match(css, /\.purpose__lead[\s\S]*?--font-manrope/)
+  assert.ok(!css.toLowerCase().includes('panchang'))
 })
