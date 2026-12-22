@@ -1,9 +1,8 @@
 -- ==============================================================================
 -- FLO STUDIOS: TIGHTEN ADMIN ACCESS AND LIMIT FORM SPAM
 --
--- 1. Admin access no longer depends on an email address in the login token. Anyone able to register
---    one of those addresses would have become an admin. Only the role stored in app_metadata counts,
---    which users cannot edit themselves.
+-- 1. hashilisbest@gmail.com becomes the only admin. An account needs both that address and the role
+--    stored in app_metadata, which users cannot edit themselves. Every other account loses access.
 -- 2. Public forms get length limits and rate limits, enforced by the database so they cannot be skipped.
 --
 -- Safe to run more than once. Run it while signed in to the Supabase dashboard, then sign out of the
@@ -12,16 +11,16 @@
 
 begin;
 
--- Give the role to the confirmed studio accounts before the email check is removed
+-- Remove admin rights from every other account
+update auth.users
+set raw_app_meta_data = (raw_app_meta_data - 'role') - 'is_admin'
+where lower(coalesce(email, '')) <> 'hashilisbest@gmail.com'
+  and (raw_app_meta_data ->> 'role' in ('admin', 'studio_admin') or raw_app_meta_data ? 'is_admin');
+
 update auth.users
 set raw_app_meta_data = coalesce(raw_app_meta_data, '{}'::jsonb) || '{"role": "studio_admin", "is_admin": true}'::jsonb
-where lower(email) in ('theflostudios0@gmail.com', 'hashilisbest@gmail.com')
+where lower(email) = 'hashilisbest@gmail.com'
   and email_confirmed_at is not null;
-
--- This address is on a domain the studio site does not use
-update auth.users
-set raw_app_meta_data = (coalesce(raw_app_meta_data, '{}'::jsonb) - 'role') - 'is_admin'
-where lower(email) = 'admin@flostudios.com';
 
 create or replace function public.is_studio_admin()
 returns boolean
@@ -33,19 +32,18 @@ as $$
   select
     (select auth.uid()) is not null
     and coalesce(((select auth.jwt()) ->> 'is_anonymous')::boolean, false) = false
-    and (
-      coalesce(((select auth.jwt()) -> 'app_metadata' ->> 'role'), '') in ('admin', 'studio_admin')
-      or coalesce(((select auth.jwt()) -> 'app_metadata' ->> 'is_admin'), '') = 'true'
-    );
+    and lower(coalesce(((select auth.jwt()) ->> 'email'), '')) = 'hashilisbest@gmail.com'
+    and coalesce(((select auth.jwt()) -> 'app_metadata' ->> 'role'), '') = 'studio_admin';
 $$;
 
 -- Stop here, changing nothing, if this would leave the studio without an admin
 do $$
 begin
   if not exists (
-    select 1 from auth.users where raw_app_meta_data ->> 'role' in ('admin', 'studio_admin')
+    select 1 from auth.users
+    where lower(email) = 'hashilisbest@gmail.com' and raw_app_meta_data ->> 'role' = 'studio_admin'
   ) then
-    raise exception 'No confirmed studio admin account was found, so nothing was changed.';
+    raise exception 'No confirmed account for hashilisbest@gmail.com was found, so nothing was changed.';
   end if;
 end;
 $$;

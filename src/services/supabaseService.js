@@ -26,10 +26,8 @@ function isClientReady() {
   return isSupabaseConfigured() && Boolean(supabase)
 }
 
-const STUDIO_ADMIN_EMAILS = [
-  'theflostudios0@gmail.com',
-  'hashilisbest@gmail.com'
-]
+// The one account allowed into /admin. The database enforces the same rule in is_studio_admin()
+const STUDIO_ADMIN_EMAIL = 'hashilisbest@gmail.com'
 export const INQUIRY_STATUSES = ['new', 'reviewed', 'contacted', 'archived']
 export const JOB_APPLICATION_STATUSES = [
   'new',
@@ -70,7 +68,7 @@ const inFlightSubmissionKeys = new Set()
 
 /**
  * Verifies whether an authenticated Supabase user has studio admin authorization.
- * Never trusts user_metadata (which is user-editable). Checks app_metadata or verified studio admin email.
+ * Needs both the studio address and the role in app_metadata, which users cannot edit themselves.
  */
 export function isAuthorizedAdminUser(user) {
   if (!user || typeof user !== 'object' || typeof user.id !== 'string' || !user.id.trim()) {
@@ -79,16 +77,8 @@ export function isAuthorizedAdminUser(user) {
   if (user.is_anonymous === true) {
     return false
   }
-  const appMeta = user.app_metadata && typeof user.app_metadata === 'object' ? user.app_metadata : {}
-  if (
-    appMeta.role === 'admin' ||
-    appMeta.role === 'studio_admin' ||
-    appMeta.is_admin === true
-  ) {
-    return true
-  }
   const email = typeof user.email === 'string' ? user.email.trim().toLowerCase() : ''
-  return Boolean(email && STUDIO_ADMIN_EMAILS.includes(email))
+  return email === STUDIO_ADMIN_EMAIL && user.app_metadata?.role === 'studio_admin'
 }
 
 async function requireAuthorizedAdmin() {

@@ -57,7 +57,7 @@ To see visitor numbers, open the project in Vercel and turn on **Analytics**.
 
 **Existing project:** run only the migrations you have not run yet. After `20261222000000_tighten_admin_and_limit_spam.sql`, sign out of `/admin` and back in.
 
-To make someone an admin, set `{"role": "studio_admin"}` in their `app_metadata`. An email address alone never gives access.
+Only `hashilisbest@gmail.com` can open `/admin`. To change that, update the address in `STUDIO_ADMIN_EMAIL` (`src/services/supabaseService.js`) and in the database function `is_studio_admin()`, then set `{"role": "studio_admin"}` in that account's `app_metadata`. Passwords are managed in Supabase under **Authentication → Users** and never belong in this code, which is public.
 
 ### Email alerts for new enquiries
 

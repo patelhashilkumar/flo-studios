@@ -113,7 +113,7 @@ test('the contact form saves an enquiry', async ({ page, saved }) => {
 })
 
 test('an admin can sign in and publish a job', async ({ page, saved }) => {
-  const user = { id: '11111111-1111-4111-8111-111111111111', aud: 'authenticated', email: 'admin@example.com', app_metadata: { role: 'studio_admin' }, user_metadata: {} }
+  const user = { id: '11111111-1111-4111-8111-111111111111', aud: 'authenticated', email: 'hashilisbest@gmail.com', app_metadata: { role: 'studio_admin' }, user_metadata: {} }
   const encode = (value) => Buffer.from(JSON.stringify(value)).toString('base64url')
   const expires = Math.floor(Date.now() / 1000) + 3600
   const token = `${encode({ alg: 'HS256', typ: 'JWT' })}.${encode({ sub: user.id, exp: expires })}.signature`
@@ -123,7 +123,7 @@ test('an admin can sign in and publish a job', async ({ page, saved }) => {
   await page.route('**/auth/v1/user*', (route) => route.fulfill({ json: user }))
 
   await page.goto('/admin')
-  await page.locator('.admin-lock-input').first().fill('admin@example.com')
+  await page.locator('.admin-lock-input').first().fill('hashilisbest@gmail.com')
   await page.locator('.admin-lock-input--password').fill('not-a-real-password')
   await page.getByRole('button', { name: /Sign In/ }).click()
   await page.getByRole('tab', { name: /Manage Jobs/ }).click()

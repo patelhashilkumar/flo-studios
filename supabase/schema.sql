@@ -16,14 +16,8 @@ as $$
   select
     (select auth.uid()) is not null
     and coalesce(((select auth.jwt()) ->> 'is_anonymous')::boolean, false) = false
-    and (
-      coalesce(((select auth.jwt()) -> 'app_metadata' ->> 'role'), '') in ('admin', 'studio_admin')
-      or coalesce(((select auth.jwt()) -> 'app_metadata' ->> 'is_admin'), '') = 'true'
-      or lower(coalesce(((select auth.jwt()) ->> 'email'), '')) in (
-        'theflostudios0@gmail.com',
-        'hashilisbest@gmail.com'
-      )
-    );
+    and lower(coalesce(((select auth.jwt()) ->> 'email'), '')) = 'hashilisbest@gmail.com'
+    and coalesce(((select auth.jwt()) -> 'app_metadata' ->> 'role'), '') = 'studio_admin';
 $$;
 
 -- ==============================================================================

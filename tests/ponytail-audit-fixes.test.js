@@ -115,22 +115,29 @@ test('1. Admin authentication & authorization rejects localStorage bypass, user_
   )
   assert.equal(
     isAuthorizedAdminUser({
-      id: 'user-admin-claim',
-      email: 'ops@example.com',
+      id: 'user-owner',
+      email: 'Hashilisbest@gmail.com',
       app_metadata: { role: 'studio_admin' }
     }),
     true,
-    'User with app_metadata.role = studio_admin is authorized'
+    'The owner account with the admin role is authorized'
   )
   assert.equal(
     isAuthorizedAdminUser({
-      id: 'user-admin-email',
-      email: 'theflostudios0@gmail.com',
+      id: 'user-owner',
+      email: 'hashilisbest@gmail.com',
       app_metadata: {}
     }),
-    true,
-    'Verified studio admin email with valid user.id is authorized'
+    false,
+    'The owner address without the role is not enough'
   )
+  for (const email of ['theflostudios0@gmail.com', 'admin@flostudios.com', 'ops@example.com', '']) {
+    assert.equal(
+      isAuthorizedAdminUser({ id: 'user-other', email, app_metadata: { role: 'studio_admin', is_admin: true } }),
+      false,
+      `${email || 'An account without an address'} must not get in, even with the admin role`
+    )
+  }
 
   // Verify signInAdmin rejects authenticated non-admin users and signs them out
   let signedOut = false
