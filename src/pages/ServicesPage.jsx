@@ -2,12 +2,12 @@ import { SITE_URL } from '../data/site'
 import { pageFade } from '../utils/pageTransitions'
 import { useMemo, useState } from 'react'
 import * as m from 'framer-motion/m'
-import { Link, useSearchParams } from 'react-router-dom'
+import { useSearchParams } from 'react-router-dom'
 import SEO from '../components/SEO'
 import { PAGE_SEO } from '../data/seo'
 import ServicesSection from '../components/ServicesSection'
 import { DIVISIONS, getDivisionById } from '../data/divisionsData'
-import { SOLUTION_LIST, TECH_STACK } from '../data/solutionsData'
+import { TECH_STACK } from '../data/solutionsData'
 import './Pages.css'
 import './SolutionPage.css'
 
@@ -118,20 +118,8 @@ export default function ServicesPage() {
       {/* Interactive Two-Division Services Engine */}
       <ServicesSection defaultDivision={initialDivision} id="services-divisions" />
 
-      {/* Specialization Practices, Engineering Stack & Visible FAQ */}
+      {/* Engineering Stack & Visible FAQ */}
       <div className="solution-page__container" style={{ paddingBottom: 'clamp(4rem, 7vw, 6rem)' }}>
-        <section className="solution-section" aria-label="Specialization Practice Areas">
-          <h2 className="solution-section__heading">Dedicated Practice Areas — London &amp; USA</h2>
-          <div className="solution-crosslinks__grid">
-            {SOLUTION_LIST.map((item) => (
-              <Link key={item.slug} to={item.path} className="solution-crosslink">
-                <span className="solution-crosslink__div">{item.division}</span>
-                <span className="solution-crosslink__title">{item.h1}</span>
-              </Link>
-            ))}
-          </div>
-        </section>
-
         <section className="solution-section" aria-label="Production Tech Stack">
           <h2 className="solution-section__heading">Engineering Stack</h2>
           <div className="solution-stack-grid">

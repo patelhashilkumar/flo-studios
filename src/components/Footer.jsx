@@ -113,8 +113,6 @@ export default function Footer({ dark: explicitDark }) {
                 <Link to="/digital-product-development" className="lg-footer__link">Product Engineering</Link>
                 <Link to="/ai-development" className="lg-footer__link">AI Engineering</Link>
                 <Link to="/mvp-development" className="lg-footer__link">MVP Development</Link>
-                <Link to="/london" className="lg-footer__link">London Studio</Link>
-                <Link to="/usa" className="lg-footer__link">USA Partner</Link>
                 <Link to="/services?division=creator" className="lg-footer__link">Creator Division</Link>
               </div>
             </div>
@@ -122,15 +120,9 @@ export default function Footer({ dark: explicitDark }) {
             {/* Column 3: Studio */}
             <div className="lg-footer__col lg-footer__col--studio">
               <div className="lg-footer__col-title">Studio</div>
-              <div className="lg-footer__studio-grid">
-                <div className="lg-footer__info-block">
-                  <p className="lg-footer__info-primary">London, UK</p>
-                  <p className="lg-footer__info-secondary">Sugar House Ln, London E15 2QS<br />United Kingdom</p>
-                </div>
-                <div className="lg-footer__info-block">
-                  <p className="lg-footer__info-primary">United States &amp; Global</p>
-                  <p className="lg-footer__info-secondary">Serving US &amp; UK Startups<br />theflostudios0@gmail.com</p>
-                </div>
+              <div className="lg-footer__info-block">
+                <p className="lg-footer__info-primary">London, UK</p>
+                <p className="lg-footer__info-secondary">Sugar House Ln, London E15 2QS<br />United Kingdom</p>
               </div>
             </div>
           </div>
@@ -159,14 +151,6 @@ export default function Footer({ dark: explicitDark }) {
                 className="lg-footer__social-btn"
               >
                 Instagram ↗
-              </a>
-              <a
-                href="https://vimeo.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="lg-footer__social-btn"
-              >
-                Vimeo ↗
               </a>
               <a
                 href="https://x.com"
