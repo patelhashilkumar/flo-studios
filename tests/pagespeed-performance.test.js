@@ -27,15 +27,18 @@ test('1. Video preload optimization prevents massive multi-megabyte payload on i
   )
 })
 
-test('2. WorkflowSection 3D WebGL canvas is deferred via viewport proximity in HomePage', () => {
-  const homeCode = fs.readFileSync(path.join(repoRoot, 'src/pages/HomePage.jsx'), 'utf8')
+test('2. The 3D journey loads on approach, without the React 3D helper libraries', () => {
+  const section = fs.readFileSync(path.join(repoRoot, 'src/WorkflowSection.jsx'), 'utf8')
+  const scene = fs.readFileSync(path.join(repoRoot, 'src/journeyScene.js'), 'utf8')
+  const { dependencies } = JSON.parse(fs.readFileSync(path.join(repoRoot, 'package.json'), 'utf8'))
 
-  // HomePage must use an IntersectionObserver or deferred sentinel before rendering WorkflowSection
-  assert.match(
-    homeCode,
-    /IntersectionObserver/,
-    'HomePage must use IntersectionObserver to defer mounting WorkflowSection until user scrolls'
-  )
+  assert.match(section, /import\('\.\/journeyScene'\)/, 'the scene must be a separate download')
+  assert.match(section, /IntersectionObserver/)
+  assert.ok(!/from 'three'/.test(section), 'the section itself must stay light')
+  assert.ok(!/import \* as/.test(scene), 'named imports let the build drop unused 3D code')
+  assert.match(scene, /compileAsync/)
+  assert.match(scene, /InstancedMesh/)
+  assert.ok(!Object.keys(dependencies).some((name) => name.startsWith('@react-three')))
 })
 
 test('3. Font loading does not block initial render', () => {
