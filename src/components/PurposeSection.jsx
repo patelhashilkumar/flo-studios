@@ -7,6 +7,7 @@ import './PurposeSection.css'
 gsap.registerPlugin(ScrollTrigger)
 
 const HEADLINE = ['Idea', 'to', 'Outcome.']
+const VOICES = ['serif', 'sans', 'italic']
 
 export default function PurposeSection() {
   const sectionRef = useRef(null)
@@ -15,13 +16,15 @@ export default function PurposeSection() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
     const ctx = gsap.context(() => {
-      gsap.from('.purpose__char', {
-        yPercent: 35,
-        opacity: 0,
-        duration: 0.9,
-        stagger: 0.03,
-        ease: 'power3.out',
-        scrollTrigger: { trigger: '.purpose__headline', start: 'top 88%', once: true },
+      gsap.utils.toArray('.purpose__word').forEach((word) => {
+        gsap.from(word.children, {
+          yPercent: 30,
+          opacity: 0,
+          duration: 0.9,
+          stagger: 0.04,
+          ease: 'power3.out',
+          scrollTrigger: { trigger: word, start: 'top 88%', once: true },
+        })
       })
 
       gsap.utils.toArray('.purpose__reveal').forEach((block) => {
@@ -49,8 +52,8 @@ export default function PurposeSection() {
 
         <h3 className="purpose__headline">
           <span className="sr-only">{HEADLINE.join(' ')}</span>
-          {HEADLINE.map((word) => (
-            <span key={word} className="purpose__word" aria-hidden="true">
+          {HEADLINE.map((word, w) => (
+            <span key={word} className={`purpose__word purpose__word--${VOICES[w]}`} aria-hidden="true">
               {[...word].map((char, i) => <span key={i} className="purpose__char">{char}</span>)}
             </span>
           ))}

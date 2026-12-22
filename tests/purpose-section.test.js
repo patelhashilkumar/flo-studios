@@ -28,7 +28,9 @@ test('2. The headline is one accessible heading that still reads without motion'
 test('3. PurposeSection keeps the grey headline and the site type pairing', () => {
   assert.match(css, /\.purpose__headline \{[^}]*color: #b0b0b4/)
   assert.doesNotMatch(jsx, /color:/, 'the headline must stay grey, without a colour animation')
-  assert.match(css, /\.purpose__headline[\s\S]*?--font-serif[\s\S]*?font-style: italic/)
+  assert.match(css, /\.purpose__word--serif[\s\S]*?--font-serif/)
+  assert.match(css, /\.purpose__word--sans \{[^}]*--font-manrope/)
+  assert.match(css, /\.purpose__word--italic \{ font-style: italic/)
   assert.match(css, /\.purpose__lead[\s\S]*?--font-manrope/)
   assert.ok(!css.toLowerCase().includes('panchang'))
 })

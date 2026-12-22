@@ -3,7 +3,7 @@
   color: #000;
   overflow: hidden;
 }
-/* Everything hangs from two lines: the left edge and the fifth column */
+/* Three giant words in three typefaces, with a piece of the story set beside each one */
 .purpose__inner {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -16,57 +16,47 @@
   container-type: inline-size;
 }
 .purpose__overline {
-  grid-column: 1 / span 4;
-  margin: .5em 0 0;
+  grid-column: 1 / -1;
+  margin: 0 0 clamp(2rem, 4vw, 3.5rem);
   color: #6b6b74;
   font-family: var(--font-manrope), sans-serif;
-  font-size: 1.05rem;
+  font-size: 12px;
   font-weight: 600;
-  letter-spacing: -.01em;
+  letter-spacing: .08em;
+  text-transform: uppercase;
 }
 .purpose__lead {
-  grid-column: 5 / -1;
-  max-width: 21em;
   margin: 0;
   font-family: var(--font-manrope), sans-serif;
-  font-size: clamp(1.65rem, 3.2vw, 3rem);
+  font-size: clamp(1.5rem, 2.25vw, 2.15rem);
   font-weight: 700;
-  line-height: 1.14;
-  letter-spacing: -.035em;
+  line-height: 1.18;
+  letter-spacing: -.03em;
   text-wrap: balance;
 }
-
-/* Sized from the container, so the phrase always fills one line edge to edge */
 .purpose__headline {
-  grid-column: 1 / -1;
-  display: flex;
-  justify-content: space-between;
-  margin: clamp(2.5rem, 6vw, 6rem) 0 clamp(2.25rem, 5vw, 5rem);
-  padding: .04em .03em .1em .035em;
+  margin: 0;
   color: #b0b0b4;
-  font-family: var(--font-serif, 'Libre Caslon Condensed', 'Instrument Serif', Georgia, serif);
-  font-size: 16cqw;
-  font-style: italic;
   font-weight: 400;
-  line-height: .95;
-  letter-spacing: -.03em;
   white-space: nowrap;
 }
+.purpose__word { font-size: 19.4cqw; line-height: .9; }
+.purpose__word--serif,
+.purpose__word--italic {
+  font-family: var(--font-serif, 'Libre Caslon Condensed', 'Instrument Serif', Georgia, serif);
+  letter-spacing: -.03em;
+}
+.purpose__word--italic { font-style: italic; }
+.purpose__word--sans { font-family: var(--font-manrope), sans-serif; font-weight: 500; letter-spacing: -.06em; }
 .purpose__char { display: inline-block; }
-
 .purpose__text {
-  grid-row: 3;
   margin: 0;
   color: #3f3f46;
   font-family: var(--font-manrope), sans-serif;
-  font-size: clamp(1rem, 1.15vw, 1.125rem);
-  line-height: 1.65;
+  font-size: clamp(1rem, 1.1vw, 1.0625rem);
+  line-height: 1.6;
 }
-.purpose__text--first { grid-column: 5 / span 3; }
-.purpose__text--second { grid-column: 8 / -1; }
 .purpose__cta {
-  grid-column: 1 / span 4;
-  grid-row: 3;
   justify-self: start;
   display: inline-flex;
   align-items: center;
@@ -85,18 +75,30 @@
 .purpose__cta:hover svg { transform: translateX(4px); }
 .purpose__cta:focus-visible { outline: 2px solid #000; outline-offset: 3px; }
 
+@media (min-width: 961px) {
+  .purpose__headline { display: contents; }
+  .purpose__lead { grid-column: 1 / span 5; grid-row: 2; padding-top: .5rem; }
+  .purpose__word--serif { grid-column: 6 / -1; grid-row: 2; justify-self: end; }
+  .purpose__word--sans { grid-column: 1 / span 6; grid-row: 3; margin-left: -.04em; }
+  .purpose__text--first { grid-column: 8 / -1; grid-row: 3; align-self: center; }
+  .purpose__word--italic { grid-column: 5 / -1; grid-row: 4 / span 2; justify-self: end; }
+  .purpose__text--second { grid-column: 1 / span 4; grid-row: 4; padding-top: 1.25rem; }
+  .purpose__cta { grid-column: 1 / span 4; grid-row: 5; margin-top: 1.75rem; }
+}
+
 @media (max-width: 960px) {
-  .purpose__overline,
-  .purpose__lead { grid-column: 1 / -1; }
-  .purpose__lead { margin-top: 1rem; }
-  .purpose__text { grid-row: auto; }
+  .purpose__lead { grid-column: 1 / -1; max-width: 20em; font-size: clamp(1.65rem, 3.6vw, 2.15rem); }
+  /* One line, sized from the container so it always fills the width */
+  .purpose__headline { grid-column: 1 / -1; display: flex; justify-content: space-between; margin: 2.5rem 0 2.25rem; padding-right: .5rem; }
+  .purpose__word { font-size: 15.6cqw; line-height: 1; }
   .purpose__text--first { grid-column: 1 / span 5; }
   .purpose__text--second { grid-column: 6 / -1; }
-  .purpose__cta { grid-column: 1 / -1; grid-row: auto; margin-top: 2.25rem; }
+  .purpose__cta { grid-column: 1 / -1; margin-top: 2.25rem; }
 }
 @media (max-width: 600px) {
   /* Two lines on phones, so the words stay large */
-  .purpose__headline { flex-wrap: wrap; justify-content: flex-start; column-gap: .2em; font-size: 28cqw; line-height: .92; }
+  .purpose__headline { flex-wrap: wrap; justify-content: flex-start; column-gap: 1.1rem; }
+  .purpose__word { font-size: 28cqw; line-height: .92; }
   .purpose__text--first,
   .purpose__text--second { grid-column: 1 / -1; }
   .purpose__text--second { margin-top: 1.25rem; }
