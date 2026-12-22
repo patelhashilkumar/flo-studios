@@ -3,7 +3,7 @@
   color: #000;
   overflow: hidden;
 }
-/* Three giant words in three typefaces, with a piece of the story set beside each one */
+/* Three giant words, with a piece of the story set beside each one */
 .purpose__inner {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -40,14 +40,13 @@
   font-weight: 400;
   white-space: nowrap;
 }
-.purpose__word { font-size: 19.4cqw; line-height: .9; }
-.purpose__word--serif,
-.purpose__word--italic {
+.purpose__word {
   font-family: var(--font-serif, 'Libre Caslon Condensed', 'Instrument Serif', Georgia, serif);
+  font-size: 19.4cqw;
+  font-style: italic;
+  line-height: .9;
   letter-spacing: -.03em;
 }
-.purpose__word--italic { font-style: italic; }
-.purpose__word--sans { font-family: var(--font-manrope), sans-serif; font-weight: 500; letter-spacing: -.06em; }
 .purpose__char { display: inline-block; }
 .purpose__text {
   margin: 0;
@@ -78,10 +77,10 @@
 @media (min-width: 961px) {
   .purpose__headline { display: contents; }
   .purpose__lead { grid-column: 1 / span 5; grid-row: 2; padding-top: .5rem; }
-  .purpose__word--serif { grid-column: 6 / -1; grid-row: 2; justify-self: end; }
-  .purpose__word--sans { grid-column: 1 / span 6; grid-row: 3; margin-left: -.04em; }
+  .purpose__word--1 { grid-column: 6 / -1; grid-row: 2; justify-self: end; }
+  .purpose__word--2 { grid-column: 1 / span 6; grid-row: 3; }
   .purpose__text--first { grid-column: 8 / -1; grid-row: 3; align-self: center; }
-  .purpose__word--italic { grid-column: 5 / -1; grid-row: 4 / span 2; justify-self: end; }
+  .purpose__word--3 { grid-column: 5 / -1; grid-row: 4 / span 2; justify-self: end; }
   .purpose__text--second { grid-column: 1 / span 4; grid-row: 4; padding-top: 1.25rem; }
   .purpose__cta { grid-column: 1 / span 4; grid-row: 5; margin-top: 1.75rem; }
 }

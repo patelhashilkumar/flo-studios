@@ -7,7 +7,6 @@ import './PurposeSection.css'
 gsap.registerPlugin(ScrollTrigger)
 
 const HEADLINE = ['Idea', 'to', 'Outcome.']
-const VOICES = ['serif', 'sans', 'italic']
 
 export default function PurposeSection() {
   const sectionRef = useRef(null)
@@ -52,9 +51,9 @@ export default function PurposeSection() {
 
         <h3 className="purpose__headline">
           <span className="sr-only">{HEADLINE.join(' ')}</span>
-          {HEADLINE.map((word, w) => (
-            <span key={word} className={`purpose__word purpose__word--${VOICES[w]}`} aria-hidden="true">
-              {[...word].map((char, i) => <span key={i} className="purpose__char">{char}</span>)}
+          {HEADLINE.map((word, i) => (
+            <span key={word} className={`purpose__word purpose__word--${i + 1}`} aria-hidden="true">
+              {[...word].map((char, c) => <span key={c} className="purpose__char">{char}</span>)}
             </span>
           ))}
         </h3>
