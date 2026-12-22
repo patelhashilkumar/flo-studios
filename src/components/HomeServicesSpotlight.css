@@ -221,9 +221,11 @@
 
 .home-spotlight__showcase-wrap {
   width: 100%;
-  max-width: 620px;
+  max-width: 720px;
   position: relative;
 }
+
+.home-spotlight__showcase-placeholder { aspect-ratio: 640 / 560; }
 
 .showcase-card-container {
   width: 100%;
