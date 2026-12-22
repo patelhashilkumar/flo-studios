@@ -14,27 +14,27 @@
 <i>Case studies, services, articles, careers and enquiry forms, with a static HTML page for every route.</i></p>
 
 <p align="center">
-  <a href="https://www.flostudio.co"><b>🌐 flostudio.co</b></a> |
-  <a href="#-quickstart"><b>💻 Quickstart</b></a> |
-  <a href="#️-where-things-are"><b>🗺️ Where things are</b></a> |
-  <a href="#️-supabase-setup"><b>🗄️ Supabase setup</b></a>
+  <a href="https://www.flostudio.co"><b>flostudio.co</b></a> |
+  <a href="#quickstart"><b>Quickstart</b></a> |
+  <a href="#where-things-are"><b>Where things are</b></a> |
+  <a href="#supabase-setup"><b>Supabase setup</b></a>
 </p>
 
----
+<p align="center"><img src="docs/assets/divider.svg" alt="" width="100%"></p>
 
-## 🛠️ How it fits together
+## Preview
 
-```mermaid
-flowchart LR
-    A["Pages<br/>React Router"] --> B["Build<br/>Vite + prerender"]
-    B --> C["Vercel"]
-    A --> D[("Supabase<br/>enquiries and applications")]
-    D --> E["Edge function<br/>email alerts"]
-```
+<p align="center"><img src="docs/assets/screenshot.png" alt="The live work page" width="90%"></p>
 
----
+<p align="center"><img src="docs/assets/divider.svg" alt="" width="100%"></p>
 
-## 💻 Quickstart
+## How it fits together
+
+<p align="center"><img src="docs/assets/flow.svg" alt="Animated diagram of how Flo Studios works" width="100%"></p>
+
+<p align="center"><img src="docs/assets/divider.svg" alt="" width="100%"></p>
+
+## Quickstart
 
 You need Node.js 22 or newer.
 
@@ -59,9 +59,9 @@ Open **http://localhost:5173**. Without the Supabase values the site still runs,
 
 GitHub runs the checks on every push (`.github/workflows/checks.yml`).
 
----
+<p align="center"><img src="docs/assets/divider.svg" alt="" width="100%"></p>
 
-## 🗺️ Where things are
+## Where things are
 
 | Path | Contents |
 |---|---|
@@ -82,16 +82,16 @@ GitHub runs the checks on every push (`.github/workflows/checks.yml`).
 
 </details>
 
----
+<p align="center"><img src="docs/assets/divider.svg" alt="" width="100%"></p>
 
-## 🚀 Going live
+## Going live
 
 Vercel deploys `main`. Other branches get a private preview link. Set `VITE_SUPABASE_URL` and
 `VITE_SUPABASE_ANON_KEY` in the Vercel project settings. For visitor numbers, turn on **Analytics** in Vercel.
 
----
+<p align="center"><img src="docs/assets/divider.svg" alt="" width="100%"></p>
 
-## 🗄️ Supabase setup
+## Supabase setup
 
 **New project:** run `supabase/schema.sql` in the SQL editor, then every file in `supabase/migrations` in date order.
 
