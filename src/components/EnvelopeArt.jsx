@@ -386,7 +386,7 @@ export default function Envelope({ progress: p, bounds: b, config: c }) {
 
   const paperTransform = useTransform(p, (v) => {
     if (v <= 0.46) {
-      const q = pose(v, b.width)
+      const q = pose(v)
       return `translate3d(0,${q.y}px,0) rotate(${q.rotate}deg) scale(${q.scale}) perspective(1200px) rotateX(${q.rx}deg)`
     }
     const t = smooth(range(v, 0.49, 0.6)),

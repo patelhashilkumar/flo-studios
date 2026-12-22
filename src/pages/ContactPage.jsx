@@ -26,7 +26,7 @@ export default function ContactPage() {
   const setContactMode = setUserModeOverride
   const [activeSubject, setActiveSubject] = useState('Start a Project')
   return (
-    <m.main className="contact-page" variants={pageFade} initial="initial" animate="animate" exit="exit">
+    <m.main className="contact-page" variants={pageFade} initial="initial" animate="animate">
       <SEO
         {...PAGE_SEO['/contact']}
         canonicalUrl={`${SITE_URL}/contact`}

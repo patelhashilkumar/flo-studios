@@ -1,31 +1,23 @@
-import { useState, useEffect, useMemo } from 'react'
+import { useState, useEffect, useMemo, useRef } from 'react'
+import { isSupabaseConfigured } from '../lib/supabaseConfig'
 import {
-  getSubmissions,
-  loadSubmissionsFromCloud,
-  updateSubmissionStatus,
-  toggleStar,
-  deleteSubmission,
-  exportToCSV,
-  exportToJSON,
-  seedSampleData,
-  logout,
-  getJobs,
-  loadJobsFromCloud,
-  saveJob,
   deleteJob,
-  isSupabaseConfigured,
-  getResumeSignedUrl
-} from '../services/adminStorage'
-import {
-  signOutAdmin,
+  deleteSubmission,
   getAdminSession,
+  getJobs,
+  getResumeSignedUrl,
+  getSubmissions,
+  isAuthorizedAdminUser,
   onAuthChange,
-  isAuthorizedAdminUser
+  saveJob,
+  signOutAdmin,
+  updateSubmission
 } from '../services/supabaseService'
 import SEO from '../components/SEO'
-import { IconDownload, IconInbox, IconLock, IconRefresh, IconTrash } from './admin/AdminIcons'
+import { IconDownload, IconInbox, IconLock, IconRefresh } from './admin/AdminIcons'
 import AdminLogin from './admin/AdminLogin'
 import AdminToolbar from './admin/AdminToolbar'
+import { downloadSubmissions } from './admin/exportSubmissions'
 import JobEditor from './admin/JobEditor'
 import JobsPanel from './admin/JobsPanel'
 import SubmissionCards from './admin/SubmissionCards'
@@ -46,12 +38,30 @@ export default function AdminPage() {
 
   // Job CMS Modal State
   const [editor, setEditor] = useState(null) // { job } while editing, { job: null } while adding
-  const [cmsNotice, setCmsNotice] = useState('')
+  const [notice, setNotice] = useState(null) // { text, failed }
+  const noticeTimer = useRef(null)
+
+  // Failures stay on screen until the next action; confirmations fade after a few seconds
+  const notify = (text, failed = false) => {
+    clearTimeout(noticeTimer.current)
+    setNotice({ text, failed })
+    if (!failed) noticeTimer.current = setTimeout(() => setNotice(null), 4000)
+  }
+
+  // Runs one database action. The page only changes after the database has confirmed it
+  const attempt = async (what, action) => {
+    try {
+      await action()
+      return true
+    } catch (err) {
+      console.error(`Could not ${what}:`, err)
+      notify(`Could not ${what}. ${err?.message || 'Check your connection and try again.'}`, true)
+      return false
+    }
+  }
 
   // Initialize auth check & data (strictly requires an authorized Supabase Auth session)
   useEffect(() => {
-    logout() // Purge any legacy localStorage auth tokens
-
     let active = true
     let receivedAuthEvent = false
     const applySession = (user) => {
@@ -87,94 +97,71 @@ export default function AdminPage() {
   useEffect(() => {
     if (!adminId) return
     let active = true
-    Promise.all([loadSubmissionsFromCloud(), loadJobsFromCloud()]).then(([entries, postings]) => {
+    Promise.all([getSubmissions(), getJobs()]).then(([entries, postings]) => {
       if (!active) return
-      setSubmissions(Array.isArray(entries) ? entries : [])
-      setJobs(Array.isArray(postings) ? postings : [])
+      setSubmissions(entries)
+      setJobs(postings)
+    }).catch((err) => {
+      console.error('Could not load the admin data:', err)
+      if (active) setNotice({ text: `Could not load your data. ${err?.message || ''}`, failed: true })
     })
     return () => { active = false }
   }, [adminId])
 
-  // Listen to live storage mutations only while unlocked
-  useEffect(() => {
-    if (!unlocked) return
-    const handleStorageUpdate = () => {
-      setSubmissions(getSubmissions())
-      setJobs(getJobs())
-    }
-    window.addEventListener('flo-storage-update', handleStorageUpdate)
-    return () => window.removeEventListener('flo-storage-update', handleStorageUpdate)
-  }, [unlocked])
+  const handleRefresh = () => attempt('refresh', async () => {
+    const [entries, postings] = await Promise.all([getSubmissions(), getJobs()])
+    setSubmissions(entries)
+    setJobs(postings)
+    notify(`Up to date: ${entries.length} submission${entries.length === 1 ? '' : 's'}, ${postings.length} job opening${postings.length === 1 ? '' : 's'}`)
+  })
 
-  const handleLock = async () => {
-    await signOutAdmin()
-    logout()
+  const handleLock = () => attempt('sign out', async () => {
+    const { error } = await signOutAdmin()
+    if (error) throw error
     setUnlocked(false)
     setAdminUser(null)
     setSubmissions([])
+    setJobs([])
+  })
+
+  const changeSubmission = (item, changes) => attempt('save that change', async () => {
+    await updateSubmission(item, changes)
+    setSubmissions((current) => current.map((entry) => (entry.id === item.id ? { ...entry, ...changes } : entry)))
+  })
+
+  const handleDelete = (item) => {
+    if (!window.confirm(`Are you sure you want to delete the submission from ${item.name}?`)) return
+    attempt('delete that submission', async () => {
+      await deleteSubmission(item)
+      setSubmissions((current) => current.filter((entry) => entry.id !== item.id))
+      notify(`Deleted the submission from ${item.name}`)
+    })
   }
 
-
-  const handleStatusChange = (id, newStatus) => {
-    updateSubmissionStatus(id, newStatus)
-    setSubmissions(getSubmissions())
+  const handleViewResume = async (item) => {
+    setResumeLoadingId(item.id)
+    await attempt('open that resume', async () => {
+      window.open(await getResumeSignedUrl(item.resumePath), '_blank', 'noopener,noreferrer')
+    })
+    setResumeLoadingId(null)
   }
 
-  const handleToggleStar = (id) => {
-    toggleStar(id)
-    setSubmissions(getSubmissions())
-  }
+  // ── Job openings ──
+  const handleSaveJob = (changes) => attempt('save that job', async () => {
+    const nextOrder = Math.max(0, ...jobs.map((job) => job.displayOrder || 0)) + 1
+    await saveJob(changes, editor.job, nextOrder)
+    notify(editor.job ? 'Job updated' : 'New job created and published')
+    setEditor(null)
+    setJobs(await getJobs())
+  })
 
-  const handleDelete = (id, name) => {
-    if (window.confirm(`Are you sure you want to delete the submission from ${name}?`)) {
-      deleteSubmission(id)
-      setSubmissions(getSubmissions())
-    }
-  }
-
-  const handleResetData = () => {
-    if (window.confirm('Are you sure you want to clear all submissions from storage?')) {
-      seedSampleData()
-      setSubmissions(getSubmissions())
-    }
-  }
-
-  const handleViewResume = async (resumePath, resumeName, id) => {
-    if (!resumePath) return
-    setResumeLoadingId(id)
-    try {
-      const signedUrl = await getResumeSignedUrl(resumePath, 3600)
-      if (signedUrl) {
-        window.open(signedUrl, '_blank', 'noopener,noreferrer')
-      } else {
-        alert('Could not generate private signed download link. Verify you are logged into Supabase.')
-      }
-    } catch (err) {
-      console.error('Failed opening signed resume link:', err)
-      alert('Error accessing private resume document.')
-    } finally {
-      setResumeLoadingId(null)
-    }
-  }
-
-  // ── Job CMS Handlers ──
-  const handleSaveJob = async (job) => {
-    const success = await saveJob(job)
-    if (success) {
-      setJobs(getJobs())
-      setCmsNotice(editor.job ? 'Job updated in Supabase cloud' : 'New job created and published')
-      setTimeout(() => setCmsNotice(''), 4000)
-      setEditor(null)
-    }
-  }
-
-  const handleDeleteJob = async (id, title) => {
-    if (window.confirm(`Are you sure you want to delete the job listing "${title}"? This will remove it from the database and Careers page.`)) {
-      await deleteJob(id)
-      setJobs(getJobs())
-      setCmsNotice(`Deleted job "${title}"`)
-      setTimeout(() => setCmsNotice(''), 4000)
-    }
+  const handleDeleteJob = (job) => {
+    if (!window.confirm(`Are you sure you want to delete the job listing "${job.title}"? This will remove it from the database and Careers page.`)) return
+    attempt('delete that job', async () => {
+      await deleteJob(job.id)
+      setJobs((current) => current.filter((entry) => entry.id !== job.id))
+      notify(`Deleted job "${job.title}"`)
+    })
   }
 
   // Filtered dataset for Inquiries
@@ -201,9 +188,8 @@ export default function AdminPage() {
     }
     return counts
   }, [submissions])
-  const safeJobs = Array.isArray(jobs) ? jobs : []
   const totalCount = submissions.length
-  const activeJobsCount = safeJobs.filter((j) => j?.status === 'active').length
+  const activeJobsCount = jobs.filter((j) => j.status === 'active').length
 
   /* ═══════════════════════════════════════════════════
      VIEW 1: AUTHENTICATION LOCK SCREEN
@@ -222,8 +208,8 @@ export default function AdminPage() {
   const feed = {
     items: filteredSubmissions,
     resumeLoadingId,
-    onToggleStar: handleToggleStar,
-    onStatusChange: handleStatusChange,
+    onToggleStar: (item) => changeSubmission(item, { starred: !item.starred }),
+    onStatusChange: (item, status) => changeSubmission(item, { status }),
     onViewResume: handleViewResume,
     onDelete: handleDelete,
   }
@@ -241,48 +227,26 @@ export default function AdminPage() {
             <div className="admin-header__logo">
               <span className="admin-header__title">FLO STUDIOS INTAKE</span>
             </div>
-            <span
-              className={`admin-header__status ${
-                isSupabaseConfigured() ? 'admin-header__status--cloud' : 'admin-header__status--local'
-              }`}
-            >
-              {isSupabaseConfigured() ? 'SUPABASE CLOUD SYNC' : 'LOCAL PREVIEW MODE'}
-            </span>
+            <span className="admin-header__status admin-header__status--cloud">SUPABASE CLOUD SYNC</span>
           </div>
 
           <div className="admin-header__actions">
             <button
               type="button"
-              onClick={async () => {
-                const [s, j] = await Promise.all([loadSubmissionsFromCloud(), loadJobsFromCloud()])
-                setSubmissions(s)
-                setJobs(j)
-                setCmsNotice(`Cloud sync complete: ${s.length} submission${s.length === 1 ? '' : 's'}, ${j.length} job opening${j.length === 1 ? '' : 's'}`)
-                setTimeout(() => setCmsNotice(''), 4000)
-              }}
+              onClick={handleRefresh}
               className="admin-action-pill"
               title="Refresh latest data from Supabase Cloud"
             >
               <IconRefresh />
               <span>Refresh Cloud</span>
             </button>
-            <button type="button" onClick={exportToCSV} className="admin-action-pill" title="Export as CSV">
+            <button type="button" onClick={() => downloadSubmissions(submissions, 'csv')} className="admin-action-pill" title="Export as CSV">
               <IconDownload />
               <span>Export CSV</span>
             </button>
-            <button type="button" onClick={exportToJSON} className="admin-action-pill" title="Export as JSON">
+            <button type="button" onClick={() => downloadSubmissions(submissions, 'json')} className="admin-action-pill" title="Export as JSON">
               <IconDownload />
               <span>Export JSON</span>
-            </button>
-            <button
-              type="button"
-              onClick={handleResetData}
-              disabled={totalCount === 0}
-              className="admin-action-pill admin-action-pill--danger"
-              title="Clear all stored submissions"
-            >
-              <IconTrash />
-              <span>Clear Data</span>
             </button>
             <button
               type="button"
@@ -297,9 +261,9 @@ export default function AdminPage() {
         </header>
 
         {/* Global Notice Toast */}
-        {cmsNotice && (
-          <div className="admin-notice-toast">
-            <span>{cmsNotice}</span>
+        {notice && (
+          <div className={`admin-notice-toast ${notice.failed ? 'admin-notice-toast--failed' : ''}`} role={notice.failed ? 'alert' : 'status'}>
+            <span>{notice.text}</span>
           </div>
         )}
 
@@ -333,7 +297,7 @@ export default function AdminPage() {
 
         {/* Controls Toolbar: Tabs, Search, & Status Filters */}
         <AdminToolbar
-          counts={{ total: totalCount, messages: messageCount, applications: jobCount, starred: starredCount, jobs: safeJobs.length }}
+          counts={{ total: totalCount, messages: messageCount, applications: jobCount, starred: starredCount, jobs: jobs.length }}
           activeTab={activeTab}
           setActiveTab={setActiveTab}
           searchQuery={searchQuery}
@@ -346,7 +310,7 @@ export default function AdminPage() {
 
         {/* ── VIEW A: MANAGE JOBS (CMS) ── */}
         {activeTab === 'cms' ? (
-          <JobsPanel jobs={safeJobs} submissions={submissions} onEdit={(job) => setEditor({ job })} onDelete={handleDeleteJob} />
+          <JobsPanel jobs={jobs} submissions={submissions} onEdit={(job) => setEditor({ job })} onDelete={handleDeleteJob} />
         ) : (
           /* ── VIEW B: SUBMISSIONS FEED ── */
           <section className="admin-feed">

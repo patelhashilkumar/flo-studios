@@ -16,7 +16,7 @@ const DEFAULT_EXPERIENCE_OPTIONS = [
 ]
 
 // Only needed once someone applies, so it loads when they first touch the form
-const loadSubmitCode = () => import('../../services/adminStorage')
+const loadSubmitCode = () => import('../../services/supabaseService')
 
 // `roleId` is the role the visitor picked. Changing it clears the answers that belong to one role.
 export default function ApplicationForm({ job, roleId }) {
@@ -30,7 +30,6 @@ export default function ApplicationForm({ job, roleId }) {
   const [rawFile, setRawFile] = useState(null)
   const [resumeName, setResumeName] = useState('')
   const [resumeSize, setResumeSize] = useState('')
-  const [resumeType, setResumeType] = useState('')
   const [isReadingFile, setIsReadingFile] = useState(false)
   const [termsConfirmed, setTermsConfirmed] = useState(false)
   const [status, setStatus] = useState('idle') // 'idle' | 'submitting' | 'success'
@@ -49,7 +48,6 @@ export default function ApplicationForm({ job, roleId }) {
     setExperience('')
     setResumeName('')
     setResumeSize('')
-    setResumeType('')
     setRawFile(null)
     setTermsConfirmed(false)
   }
@@ -113,7 +111,6 @@ export default function ApplicationForm({ job, roleId }) {
     setRawFile(file)
     setResumeName(file.name)
     setResumeSize(formatFileSize(file.size))
-    setResumeType(file.type || 'application/pdf')
     setIsReadingFile(false)
   }
 
@@ -132,7 +129,6 @@ export default function ApplicationForm({ job, roleId }) {
     setRawFile(null)
     setResumeName('')
     setResumeSize('')
-    setResumeType('')
     setIsReadingFile(false)
     if (fileInputRef.current) {
       fileInputRef.current.value = ''
@@ -233,31 +229,18 @@ export default function ApplicationForm({ job, roleId }) {
     setStatus('submitting')
 
     try {
-      const { saveSubmission } = await loadSubmitCode()
-      const saved = await saveSubmission({
-        type: 'job',
+      const { createJobApplication } = await loadSubmitCode()
+      await createJobApplication({
         jobId: job.id,
         role: job.title,
-        division: job.division || 'Development Division',
-        name: name.trim(),
-        email: email.trim(),
-        phone: phone.trim(),
+        name,
+        email,
+        phone,
         region,
         experience,
-        portfolioUrl: cleanLinkedinUrl,
-        resumeName,
-        resumeSize,
-        resumeType,
-        rawFile,
-        coverNote: notes.trim(),
-        termsConfirmed: true
-      })
-
-      if (!saved) {
-        setErrorMessage('Unable to save application. Please check your connection and try again.')
-        setStatus('idle')
-        return
-      }
+        linkedinUrl: cleanLinkedinUrl,
+        notes
+      }, rawFile)
 
       setStatus('success')
       setName('')
@@ -270,7 +253,6 @@ export default function ApplicationForm({ job, roleId }) {
       setRawFile(null)
       setResumeName('')
       setResumeSize('')
-      setResumeType('')
       setTermsConfirmed(false)
       if (fileInputRef.current) {
         fileInputRef.current.value = ''

@@ -1035,12 +1035,6 @@
   text-align: center;
 }
 
-.rolling-number__char {
-  display: inline-block;
-  height: 1.1em;
-  line-height: 1.1em;
-}
-
 /* ── Division Differentiator Quote & Contact CTA (Inverted Image 2 style) ── */
 .division-quote-cta {
   width: 100%;

@@ -19,7 +19,6 @@ export default function TermsPage() {
       variants={legalPageTransition}
       initial="initial"
       animate="animate"
-      exit="exit"
     >
       <SEO
         {...PAGE_SEO['/terms']}

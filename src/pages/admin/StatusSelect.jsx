@@ -5,7 +5,7 @@ export default function StatusSelect({ item, onChange }) {
   return (
     <select
       value={item.status}
-      onChange={(e) => onChange(item.id, e.target.value)}
+      onChange={(e) => onChange(item, e.target.value)}
       className={`admin-card__status-pill admin-card__status-pill--${item.status}`}
     >
       {statuses.map((status) => (

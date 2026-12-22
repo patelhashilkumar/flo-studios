@@ -12,7 +12,7 @@ export default function SubmissionCards({ items, resumeLoadingId, onToggleStar, 
             <div className="admin-card__identifiers">
               <button
                 type="button"
-                onClick={() => onToggleStar(item.id)}
+                onClick={() => onToggleStar(item)}
                 className={`admin-card__star ${item.starred ? 'admin-card__star--active' : ''}`}
                 title={item.starred ? 'Unstar' : 'Star for follow up'}
                 aria-label={item.starred ? 'Unstar' : 'Star for follow up'}
@@ -113,7 +113,7 @@ export default function SubmissionCards({ items, resumeLoadingId, onToggleStar, 
             {item.resumePath ? (
               <button
                 type="button"
-                onClick={() => onViewResume(item.resumePath, item.resumeName, item.id)}
+                onClick={() => onViewResume(item)}
                 className="admin-resume-download-btn"
                 title="Open private candidate resume from Supabase Storage"
                 disabled={resumeLoadingId === item.id}
@@ -140,7 +140,7 @@ export default function SubmissionCards({ items, resumeLoadingId, onToggleStar, 
               </a>
               <button
                 type="button"
-                onClick={() => onDelete(item.id, item.name)}
+                onClick={() => onDelete(item)}
                 className="admin-card__action-btn admin-card__action-btn--delete"
               >
                 <IconTrash />

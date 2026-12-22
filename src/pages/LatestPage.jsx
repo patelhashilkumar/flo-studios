@@ -15,7 +15,6 @@ export default function LatestPage() {
       variants={pageFade}
       initial="initial"
       animate="animate"
-      exit="exit"
      
     >
       <SEO

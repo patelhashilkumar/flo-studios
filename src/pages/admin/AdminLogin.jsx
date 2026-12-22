@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { isSupabaseConfigured } from '../../services/adminStorage'
+import { isSupabaseConfigured } from '../../lib/supabaseConfig'
 import { signInAdmin, isAuthorizedAdminUser } from '../../services/supabaseService'
 import SEO from '../../components/SEO'
 
@@ -17,9 +17,8 @@ export default function AdminLogin({ onSignedIn }) {
     setIsSubmittingAuth(true)
 
     const cleanEmail = (adminEmail || '').trim().toLowerCase()
-    const cleanPassword = (adminPassword || '').trim()
 
-    if (!cleanEmail || !cleanPassword) {
+    if (!cleanEmail || !adminPassword) {
       setAuthError('Please enter both Admin Email and password.')
       setIsSubmittingAuth(false)
       return
@@ -32,7 +31,7 @@ export default function AdminLogin({ onSignedIn }) {
     }
 
     try {
-      const { data, error } = await signInAdmin(cleanEmail, cleanPassword)
+      const { data, error } = await signInAdmin(cleanEmail, adminPassword)
       const user = data?.session?.user || null
       if (!error && data?.session && isAuthorizedAdminUser(user)) {
         onSignedIn(user)

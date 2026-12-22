@@ -14,13 +14,6 @@ function RollingNumber({ value }) {
     <span className="rolling-number" aria-hidden="true">
       {chars.map((char, cIdx) => {
         const num = parseInt(char, 10)
-        if (isNaN(num)) {
-          return (
-            <span key={cIdx} className="rolling-number__char">
-              {char}
-            </span>
-          )
-        }
         return (
           <span key={cIdx} className="rolling-number__slot">
             <m.span

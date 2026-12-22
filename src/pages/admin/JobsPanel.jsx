@@ -23,7 +23,7 @@ export default function JobsPanel({ jobs, submissions, onEdit, onDelete }) {
       </div>
 
       <div className="admin-jobs-grid">
-        {jobs.map((job) => {
+        {jobs.map((job, index) => {
           const jobCandidateCount = submissions.filter(
             (s) => s?.type === 'job' && (s?.jobId === job?.id || s?.role === job?.title)
           ).length
@@ -31,7 +31,7 @@ export default function JobsPanel({ jobs, submissions, onEdit, onDelete }) {
             <div key={job.id} className="admin-job-card">
               <div className="admin-job-card__top">
                 <div className="admin-job-card__meta">
-                  <span className="admin-job-card__index">{job.tabNumber || '01'}</span>
+                  <span className="admin-job-card__index">{String(index + 1).padStart(2, '0')}</span>
                   <span className="admin-job-card__division">{job.division || 'Development Division'}</span>
                 </div>
                 <span
@@ -76,7 +76,7 @@ export default function JobsPanel({ jobs, submissions, onEdit, onDelete }) {
                 </button>
                 <button
                   type="button"
-                  onClick={() => onDelete(job.id, job.title)}
+                  onClick={() => onDelete(job)}
                   className="admin-action-pill admin-action-pill--danger"
                 >
                   <IconTrash />

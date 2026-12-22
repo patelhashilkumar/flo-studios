@@ -39,30 +39,6 @@ export const JOB_APPLICATION_STATUSES = [
   'archived'
 ]
 
-export function isValidStatusForType(type, status) {
-  if (typeof status !== 'string' || !status.trim()) return false
-  const allowed = type === 'job' || type === 'career' ? JOB_APPLICATION_STATUSES : INQUIRY_STATUSES
-  return allowed.includes(status.trim())
-}
-
-const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
-
-export function ensureUuid(candidate) {
-  if (typeof candidate === 'string' && UUID_REGEX.test(candidate.trim())) {
-    return candidate.trim()
-  }
-  if (typeof globalThis !== 'undefined' && globalThis.crypto?.randomUUID) {
-    return globalThis.crypto.randomUUID()
-  }
-  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (c) => {
-    const r = (Math.random() * 16) | 0
-    const v = c === 'x' ? r : (r & 0x3) | 0x8
-    return v.toString(16)
-  })
-}
-
-const inFlightSubmissionKeys = new Set()
-
 /* ─────────────────────────────────────────────────────────────
    1. AUTHENTICATION & AUTHORIZATION (ADMIN)
    ───────────────────────────────────────────────────────────── */
@@ -82,12 +58,22 @@ export function isAuthorizedAdminUser(user) {
   return email === STUDIO_ADMIN_EMAIL && user.app_metadata?.role === 'studio_admin'
 }
 
-async function requireAuthorizedAdmin() {
-  const { session, user } = await getAdminSession()
-  if (!session || !user || !isAuthorizedAdminUser(user)) {
-    throw new Error('Unauthorized: Valid studio administrator session required.')
-  }
-  return { session, user }
+// Every admin function below throws when it fails, so the admin page can never report a false success
+async function adminClient() {
+  const { session } = await getAdminSession()
+  if (!session) throw new Error('Your admin session has ended. Please sign in again.')
+  return getClient()
+}
+
+function publicClient() {
+  const client = getClient()
+  if (!isClientReady() || !client) throw new Error('This form is not connected to the database yet. Please email us instead.')
+  return client
+}
+
+function check({ data, error }) {
+  if (error) throw error
+  return data
 }
 
 /**
@@ -99,14 +85,13 @@ export async function signInAdmin(email, password) {
     return { data: null, error: new Error('Supabase is not configured') }
   }
   const cleanEmail = typeof email === 'string' ? email.trim() : ''
-  const cleanPassword = typeof password === 'string' ? password.trim() : ''
-  if (!cleanEmail || !cleanPassword) {
+  if (!cleanEmail || !password) {
     return { data: null, error: new Error('Email and password are required') }
   }
 
   const result = await client.auth.signInWithPassword({
     email: cleanEmail,
-    password: cleanPassword
+    password
   })
 
   if (result?.error) {
@@ -174,53 +159,26 @@ export function onAuthChange(callback) {
 }
 
 /* ─────────────────────────────────────────────────────────────
-   2. CONTACT INQUIRIES
+   2. PUBLIC FORMS
    ───────────────────────────────────────────────────────────── */
 
-/**
- * Public submission of contact form / inquiry (single-insert idempotent strategy)
- */
-export async function createInquiry(payload = {}) {
-  const client = getClient()
-  if (!isClientReady() || !client) {
-    throw new Error('Supabase is not configured')
-  }
+const text = (value) => (value || '').trim()
 
-  const id = ensureUuid(payload.id)
-  const dedupeKey = `inquiry:${id}:${(payload.email || '').trim().toLowerCase()}:${(payload.message || '').trim()}`
-  if (inFlightSubmissionKeys.has(dedupeKey)) {
-    throw new Error('Duplicate submission in progress')
-  }
-
-  inFlightSubmissionKeys.add(dedupeKey)
-  try {
-    const insertPayload = {
-      id,
-      name: (payload.name || 'Anonymous').trim(),
-      email: (payload.email || '').trim(),
-      phone: (payload.phone || '').trim(),
-      service: payload.service || payload.projectType || '',
-      budget: payload.budget || '',
-      message: (payload.message || '').trim(),
-      status: 'new',
-      starred: false
-    }
-
-    // Single insert without .select() so restricted SELECT RLS never triggers a duplicate retry
-    const { error } = await client.from('contact_inquiries').insert([insertPayload])
-    if (error) {
-      throw error
-    }
-
-    return { ok: true, id }
-  } finally {
-    inFlightSubmissionKeys.delete(dedupeKey)
-  }
+// Inserts never ask for the row back: visitors may add entries but not read them
+export async function createInquiry({ name, email, phone, service, budget, message }) {
+  check(await publicClient().from('contact_inquiries').insert([{
+    name: text(name),
+    email: text(email),
+    phone: text(phone),
+    service: service || '',
+    budget: budget || '',
+    message: text(message),
+    status: 'new',
+    starred: false,
+  }]))
 }
 
-/**
- * Newsletter sign-ups are stored with the other enquiries, so they show up in the admin page
- */
+/** Newsletter sign-ups are stored with the other enquiries, so they show up in the admin page */
 export function subscribeToNewsletter(email) {
   return createInquiry({
     name: 'Newsletter subscriber',
@@ -230,508 +188,151 @@ export function subscribeToNewsletter(email) {
   })
 }
 
-/**
- * Admin: Retrieve all contact inquiries
- */
-export async function getInquiries() {
-  const client = getClient()
-  if (!isClientReady() || !client) return []
-
-  try {
-    await requireAuthorizedAdmin()
-  } catch {
-    return []
-  }
-
-  const { data, error } = await client
-    .from('contact_inquiries')
-    .select('*')
-    .order('created_at', { ascending: false })
-
-  if (error) {
-    console.error('Error fetching inquiries from Supabase:', error)
-    return []
-  }
-
-  // Normalize to client model
-  return (data || []).map((row) => ({
-    id: row.id,
-    type: 'message',
-    createdAt: row.created_at,
-    name: row.name,
-    email: row.email,
-    phone: row.phone,
-    service: row.service,
-    budget: row.budget,
-    message: row.message,
-    status: row.status,
-    starred: Boolean(row.starred)
-  }))
-}
-
-/**
- * Admin: Update inquiry status
- */
-export async function updateInquiryStatus(id, newStatus) {
-  const client = getClient()
-  if (!isClientReady() || !client) return false
-  if (!isValidStatusForType('message', newStatus)) {
-    console.error(`Invalid inquiry status "${newStatus}". Allowed: ${INQUIRY_STATUSES.join(', ')}`)
-    return false
-  }
-
-  try {
-    await requireAuthorizedAdmin()
-  } catch {
-    return false
-  }
-
-  const { error } = await client
-    .from('contact_inquiries')
-    .update({ status: newStatus })
-    .eq('id', id)
-
-  if (error) {
-    console.error('Error updating inquiry status:', error)
-    return false
-  }
-  return true
-}
-
-/**
- * Admin: Toggle starred flag on inquiry
- */
-export async function toggleInquiryStar(id, currentStarred) {
-  const client = getClient()
-  if (!isClientReady() || !client) return false
-
-  try {
-    await requireAuthorizedAdmin()
-  } catch {
-    return false
-  }
-
-  const { error } = await client
-    .from('contact_inquiries')
-    .update({ starred: !currentStarred })
-    .eq('id', id)
-
-  if (error) {
-    console.error('Error toggling inquiry star:', error)
-    return false
-  }
-  return true
-}
-
-/**
- * Admin: Delete an inquiry
- */
-export async function deleteInquiry(id) {
-  const client = getClient()
-  if (!isClientReady() || !client) return false
-
-  try {
-    await requireAuthorizedAdmin()
-  } catch {
-    return false
-  }
-
-  const { error } = await client
-    .from('contact_inquiries')
-    .delete()
-    .eq('id', id)
-
-  if (error) {
-    console.error('Error deleting inquiry:', error)
-    return false
-  }
-  return true
+export async function createJobApplication({ jobId, role, name, email, phone, region, experience, linkedinUrl, notes }, resume) {
+  const client = publicClient()
+  const safeName = resume.name.replace(/[^a-zA-Z0-9._-]/g, '_')
+  const path = `resumes_${jobId}/${Date.now()}_${safeName}`
+  // The file goes first, so an application is never saved without its resume
+  check(await client.storage.from('resumes').upload(path, resume, { cacheControl: '3600', upsert: false }))
+  check(await client.from('job_applications').insert([{
+    job_id: jobId,
+    role_title: role,
+    name: text(name),
+    email: text(email),
+    phone: text(phone),
+    region: region || '',
+    experience: experience || '',
+    linkedin_url: text(linkedinUrl),
+    notes: text(notes),
+    resume_path: path,
+    resume_name: resume.name,
+    resume_size: `${(resume.size / 1024 / 1024).toFixed(2)} MB`,
+    status: 'new',
+    starred: false,
+  }]))
 }
 
 /* ─────────────────────────────────────────────────────────────
-   3. RESUME STORAGE (PRIVATE BUCKET)
+   3. ADMIN: ENQUIRIES AND APPLICATIONS
    ───────────────────────────────────────────────────────────── */
 
-/**
- * Upload resume file to private Supabase Storage bucket
- */
-export async function uploadResumeFile(file, appId) {
-  const client = getClient()
-  if (!isClientReady() || !client || !file) return null
+const TABLES = { message: 'contact_inquiries', job: 'job_applications' }
 
-  const sanitizeName = (file.name || 'resume.pdf').replace(/[^a-zA-Z0-9._-]/g, '_')
-  const filePath = `resumes_${appId || Date.now()}/${Date.now()}_${sanitizeName}`
-
-  const { error: uploadError } = await client.storage
-    .from('resumes')
-    .upload(filePath, file, {
-      cacheControl: '3600',
-      upsert: false
-    })
-
-  if (uploadError) {
-    console.error('Supabase resume upload error:', uploadError)
-    throw uploadError
-  }
-
-  return {
-    path: filePath,
-    name: file.name,
-    size: typeof file.size === 'number' ? `${(file.size / 1024 / 1024).toFixed(2)} MB` : ''
-  }
+// Security rules hide rows instead of raising an error, so an empty answer means nothing was changed
+function requireRow(result) {
+  if (!check(result)?.length) throw new Error('The database did not change anything. Refresh the page and try again.')
 }
 
-/**
- * Admin: Create a secure temporary signed URL for a candidate's resume
- */
-export async function getResumeSignedUrl(resumePath, expiresInSeconds = 3600) {
-  const client = getClient()
-  if (!isClientReady() || !client || !resumePath) return null
+/** Everything people sent through the site, newest first */
+export async function getSubmissions() {
+  const client = await adminClient()
+  const read = async (table) => check(await client.from(table).select('*').order('created_at', { ascending: false }))
+  const [inquiries, applications] = await Promise.all([read(TABLES.message), read(TABLES.job)])
+  return [
+    ...inquiries.map((row) => ({
+      id: row.id,
+      type: 'message',
+      createdAt: row.created_at,
+      name: row.name,
+      email: row.email,
+      phone: row.phone,
+      service: row.service,
+      budget: row.budget,
+      message: row.message,
+      status: row.status,
+      starred: row.starred,
+    })),
+    ...applications.map((row) => ({
+      id: row.id,
+      type: 'job',
+      createdAt: row.created_at,
+      jobId: row.job_id,
+      role: row.role_title,
+      name: row.name,
+      email: row.email,
+      phone: row.phone,
+      region: row.region,
+      experience: row.experience,
+      portfolioUrl: row.linkedin_url,
+      coverNote: row.notes,
+      resumePath: row.resume_path,
+      resumeName: row.resume_name,
+      status: row.status,
+      starred: row.starred,
+    })),
+  ].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
+}
 
-  try {
-    await requireAuthorizedAdmin()
-  } catch {
-    return null
-  }
+/** `changes` is `{ status }` or `{ starred }` */
+export async function updateSubmission({ type, id }, changes) {
+  const client = await adminClient()
+  requireRow(await client.from(TABLES[type]).update(changes).eq('id', id).select('id'))
+}
 
-  const { data, error } = await client.storage
-    .from('resumes')
-    .createSignedUrl(resumePath, expiresInSeconds)
+export async function deleteSubmission({ type, id, resumePath }) {
+  const client = await adminClient()
+  if (resumePath) check(await client.storage.from('resumes').remove([resumePath]))
+  requireRow(await client.from(TABLES[type]).delete().eq('id', id).select('id'))
+}
 
-  if (error) {
-    console.error('Error creating signed resume URL:', error)
-    return null
-  }
-  return data?.signedUrl || null
+/** A private link to a resume that stops working after an hour */
+export async function getResumeSignedUrl(resumePath) {
+  const client = await adminClient()
+  return check(await client.storage.from('resumes').createSignedUrl(resumePath, 3600)).signedUrl
 }
 
 /* ─────────────────────────────────────────────────────────────
-   4. JOB APPLICATIONS
+   4. ADMIN: JOB OPENINGS
    ───────────────────────────────────────────────────────────── */
 
-function isUploadableFile(file) {
-  if (!file || typeof file !== 'object') return false
-  if (typeof File !== 'undefined' && file instanceof File) return true
-  if (typeof Blob !== 'undefined' && file instanceof Blob) return true
-  return typeof file.name === 'string' && typeof file.size === 'number'
+/** All job openings, including drafts and closed ones */
+export async function getJobs() {
+  const client = await adminClient()
+  const rows = check(await client.from('job_postings').select('*').order('display_order').order('created_at'))
+  return rows.map(mapJobFromDB)
 }
 
-/**
- * Public submission of job application with file upload (single-insert idempotent strategy)
- */
-export async function createJobApplication(payload = {}, file = null) {
-  const client = getClient()
-  if (!isClientReady() || !client) {
-    throw new Error('Supabase is not configured')
+/** Adds a job, or updates `existing`. Fields the editor does not show keep their current value. */
+export async function saveJob(changes, existing, nextOrder) {
+  const standard = INITIAL_JOB_POSTINGS[0]
+  const job = {
+    aboutCompany: standard.aboutCompany,
+    companyMission: standard.companyMission,
+    equalOpportunity: standard.equalOpportunity,
+    legalDisclaimer: standard.legalDisclaimer,
+    displayOrder: nextOrder,
+    ...existing,
+    ...changes,
   }
-
-  const id = ensureUuid(payload.id)
-  const dedupeKey = `job:${id}:${(payload.email || '').trim().toLowerCase()}:${payload.jobId || 'sdr'}`
-  if (inFlightSubmissionKeys.has(dedupeKey)) {
-    throw new Error('Duplicate application submission in progress')
-  }
-
-  inFlightSubmissionKeys.add(dedupeKey)
-  try {
-    let resumeMeta = {
-      path: payload.resumePath || '',
-      name: payload.resumeName || '',
-      size: payload.resumeSize || ''
-    }
-
-    // Upload file to private storage if binary file provided; propagate upload errors
-    if (isUploadableFile(file)) {
-      const uploaded = await uploadResumeFile(file, payload.jobId || 'app')
-      if (uploaded) {
-        resumeMeta = uploaded
-      }
-    }
-
-    const insertPayload = {
-      id,
-      job_id: payload.jobId || 'sdr',
-      role_title: payload.role || payload.roleTitle || 'Sales Development Representative',
-      name: (payload.name || '').trim(),
-      email: (payload.email || '').trim(),
-      phone: (payload.phone || '').trim(),
-      region: payload.region || '',
-      experience: payload.experience || '',
-      linkedin_url: payload.linkedinUrl || payload.portfolioUrl || '',
-      notes: payload.notes || payload.coverNote || '',
-      resume_path: resumeMeta.path,
-      resume_name: resumeMeta.name,
-      resume_size: resumeMeta.size,
-      status: 'new',
-      starred: false
-    }
-
-    // Single insert without .select() so restricted SELECT RLS never triggers a duplicate retry
-    const { error } = await client.from('job_applications').insert([insertPayload])
-    if (error) {
-      throw error
-    }
-
-    return { ok: true, id, resume_path: resumeMeta.path }
-  } finally {
-    inFlightSubmissionKeys.delete(dedupeKey)
-  }
-}
-
-/**
- * Admin: Retrieve all job applications
- */
-export async function getJobApplications() {
-  const client = getClient()
-  if (!isClientReady() || !client) return []
-
-  try {
-    await requireAuthorizedAdmin()
-  } catch {
-    return []
-  }
-
-  const { data, error } = await client
-    .from('job_applications')
-    .select('*')
-    .order('created_at', { ascending: false })
-
-  if (error) {
-    console.error('Error fetching job applications:', error)
-    return []
-  }
-
-  // Normalize to client model
-  return (data || []).map((row) => ({
-    id: row.id,
-    type: 'job',
-    createdAt: row.created_at,
-    jobId: row.job_id,
-    role: row.role_title,
-    service: row.role_title,
-    name: row.name,
-    email: row.email,
-    phone: row.phone,
-    region: row.region,
-    experience: row.experience,
-    portfolioUrl: row.linkedin_url,
-    linkedinUrl: row.linkedin_url,
-    coverNote: row.notes,
-    message: row.notes,
-    resumePath: row.resume_path,
-    resumeName: row.resume_name,
-    resumeSize: row.resume_size,
-    status: row.status,
-    starred: Boolean(row.starred)
-  }))
-}
-
-/**
- * Admin: Update application status
- */
-export async function updateApplicationStatus(id, newStatus) {
-  const client = getClient()
-  if (!isClientReady() || !client) return false
-  if (!isValidStatusForType('job', newStatus)) {
-    console.error(
-      `Invalid job application status "${newStatus}". Allowed: ${JOB_APPLICATION_STATUSES.join(', ')}`
-    )
-    return false
-  }
-
-  try {
-    await requireAuthorizedAdmin()
-  } catch {
-    return false
-  }
-
-  const { error } = await client
-    .from('job_applications')
-    .update({ status: newStatus })
-    .eq('id', id)
-
-  if (error) {
-    console.error('Error updating application status:', error)
-    return false
-  }
-  return true
-}
-
-/**
- * Admin: Toggle application starred
- */
-export async function toggleApplicationStar(id, currentStarred) {
-  const client = getClient()
-  if (!isClientReady() || !client) return false
-
-  try {
-    await requireAuthorizedAdmin()
-  } catch {
-    return false
-  }
-
-  const { error } = await client
-    .from('job_applications')
-    .update({ starred: !currentStarred })
-    .eq('id', id)
-
-  if (error) {
-    console.error('Error toggling application star:', error)
-    return false
-  }
-  return true
-}
-
-/**
- * Admin: Delete an application (and its resume file from storage)
- */
-export async function deleteApplication(id, resumePath) {
-  const client = getClient()
-  if (!isClientReady() || !client) return false
-
-  try {
-    await requireAuthorizedAdmin()
-  } catch {
-    return false
-  }
-
-  // Delete resume from storage if it exists
-  if (resumePath) {
-    try {
-      await client.storage.from('resumes').remove([resumePath])
-    } catch (err) {
-      console.warn('Failed deleting resume file from storage:', err)
-    }
-  }
-
-  const { error } = await client
-    .from('job_applications')
-    .delete()
-    .eq('id', id)
-
-  if (error) {
-    console.error('Error deleting job application:', error)
-    return false
-  }
-  return true
-}
-
-
-/* ─────────────────────────────────────────────────────────────
-   5. JOB POSTINGS (CMS)
-   ───────────────────────────────────────────────────────────── */
-
-/**
- * Map DB row (snake_case) to client JobPosting model (camelCase)
- */
-/**
- * Map client JobPosting model (camelCase) to DB row (snake_case)
- */
-function mapJobToDB(job, order = 1) {
-  return {
+  const client = await adminClient()
+  requireRow(await client.from('job_postings').upsert([{
     id: job.id,
-    slug:
-      job.slug ||
-      (job.title || 'role')
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, '-')
-        .replace(/(^-|-$)+/g, ''),
-    tab_number: job.tabNumber || '01',
-    tab_label: job.tabLabel || job.title,
+    slug: job.slug || job.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
+    tab_label: job.tabLabel,
     title: job.title,
-    division: job.division || 'Development Division',
-    status: job.status || 'active',
-    badges: Array.isArray(job.badges) ? job.badges : [],
-    about_company: job.aboutCompany || '',
-    about_job: Array.isArray(job.aboutJob) ? job.aboutJob : [job.aboutJob || ''],
-    responsibilities: Array.isArray(job.responsibilities) ? job.responsibilities : [],
-    compensation_lead: job.compensationLead || '',
-    compensation_items: Array.isArray(job.compensationItems) ? job.compensationItems : [],
+    division: job.division,
+    status: job.status,
+    badges: job.badges,
+    about_company: job.aboutCompany,
+    about_job: job.aboutJob,
+    responsibilities: job.responsibilities,
+    compensation_lead: job.compensationLead,
+    compensation_items: job.compensationItems || [],
     compensation_terms: job.compensationTerms || '',
-    minimum_qualifications: Array.isArray(job.minimumQualifications) ? job.minimumQualifications : [],
-    preferred_qualifications: Array.isArray(job.preferredQualifications) ? job.preferredQualifications : [],
+    minimum_qualifications: job.minimumQualifications,
+    preferred_qualifications: job.preferredQualifications,
     what_success_looks_like: job.whatSuccessLooksLike || '',
-    thrive_points: Array.isArray(job.thrivePoints) ? job.thrivePoints : [],
-    company_mission: job.companyMission || '',
-    equal_opportunity: job.equalOpportunity || '',
-    legal_disclaimer: job.legalDisclaimer || '',
+    thrive_points: job.thrivePoints || [],
+    company_mission: job.companyMission,
+    equal_opportunity: job.equalOpportunity,
+    legal_disclaimer: job.legalDisclaimer,
     form_config: job.formConfig || {},
-    display_order: order,
-    updated_at: new Date().toISOString()
-  }
+    display_order: job.displayOrder,
+    updated_at: new Date().toISOString(),
+  }], { onConflict: 'id' }).select('id'))
 }
 
-/**
- * Fetch all job postings from Supabase
- */
-export async function fetchJobPostings() {
-  const client = getClient()
-  if (!isClientReady() || !client) {
-    return INITIAL_JOB_POSTINGS
-  }
-
-  const { data, error } = await client
-    .from('job_postings')
-    .select('*')
-    .order('display_order', { ascending: true })
-
-  if (error || !Array.isArray(data) || data.length === 0) {
-    console.warn('Falling back to local job postings data:', error?.message)
-    return INITIAL_JOB_POSTINGS
-  }
-
-  return (data || []).map(mapJobFromDB)
+export async function deleteJob(id) {
+  const client = await adminClient()
+  requireRow(await client.from('job_postings').delete().eq('id', id).select('id'))
 }
-
-/**
- * Admin: Create or update a job posting in Supabase
- */
-export async function upsertJobPosting(jobData) {
-  const client = getClient()
-  if (!isClientReady() || !client) return false
-
-  try {
-    await requireAuthorizedAdmin()
-  } catch {
-    return false
-  }
-
-  const id = jobData.id || `job_${Date.now()}`
-  const dbPayload = mapJobToDB({ ...jobData, id })
-
-  const { error } = await client
-    .from('job_postings')
-    .upsert([dbPayload], { onConflict: 'id' })
-
-  if (error) {
-    console.error('Error upserting job posting:', error)
-    return false
-  }
-  return true
-}
-
-/**
- * Admin: Delete a job posting from Supabase
- */
-export async function deleteJobPosting(id) {
-  const client = getClient()
-  if (!isClientReady() || !client) return false
-
-  try {
-    await requireAuthorizedAdmin()
-  } catch {
-    return false
-  }
-
-  const { error } = await client
-    .from('job_postings')
-    .delete()
-    .eq('id', id)
-
-  if (error) {
-    console.error('Error deleting job posting:', error)
-    return false
-  }
-  return true
-}
-
-

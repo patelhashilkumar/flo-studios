@@ -42,9 +42,6 @@ export default function Hero() {
   const [isMuted, setIsMuted] = useState(true)
   const [isVideoPlaying, setIsVideoPlaying] = useState(false)
   const [isInView, setIsInView] = useState(true)
-  const [preloadStrategy] = useState(() => {
-    return 'metadata'
-  })
   const heroRef = useRef(null)
   const logoRef = useRef(null)
   const videoCardRef = useRef(null)
@@ -124,13 +121,9 @@ export default function Hero() {
 
   const toggleMute = (e) => {
     e.stopPropagation()
-    if (cardVideoRef.current) {
-      const nextMuted = !cardVideoRef.current.muted
-      cardVideoRef.current.muted = nextMuted
-      setIsMuted(nextMuted)
-    } else {
-      setIsMuted((prev) => !prev)
-    }
+    const nextMuted = !cardVideoRef.current.muted
+    cardVideoRef.current.muted = nextMuted
+    setIsMuted(nextMuted)
   }
 
   return (
@@ -165,7 +158,7 @@ export default function Hero() {
             loop
             muted={isMuted}
             playsInline
-            preload={preloadStrategy}
+            preload="metadata"
             aria-label="Flo Studios Showcase Reel"
             onPlaying={() => setIsVideoPlaying(true)}
             onPause={() => setIsVideoPlaying(false)}

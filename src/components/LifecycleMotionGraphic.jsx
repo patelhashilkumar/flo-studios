@@ -28,11 +28,7 @@ function formatStageTitle(title) {
     'Specialized Analysis': ['Specialized', 'Analysis']
   }
 
-  if (breaks[title]) return breaks[title]
-  if (title.length <= 16) return [title]
-  const words = title.split(' ')
-  const mid = Math.ceil(words.length / 2)
-  return [words.slice(0, mid).join(' '), words.slice(mid).join(' ')]
+  return breaks[title] || [title]
 }
 
 function getFormattedStages(stagesProp, divisionId) {

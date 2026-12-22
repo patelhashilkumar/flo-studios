@@ -19,7 +19,6 @@ export default function PrivacyPage() {
       variants={legalPageTransition}
       initial="initial"
       animate="animate"
-      exit="exit"
     >
       <SEO
         {...PAGE_SEO['/privacy']}

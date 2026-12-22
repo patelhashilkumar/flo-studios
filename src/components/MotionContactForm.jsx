@@ -159,15 +159,15 @@ export default function MotionContactForm({ activeSubject, initialDivision }) {
       formEl.style.opacity = String(cardOpacity)
 
       if (!returning && p < 1.01) {
-        const q = pose(Math.min(p, 0.46), bounds.width)
-        formEl.style.transform = `translate3d(${q.x}px,${q.y}px,0) rotate(${q.rotate}deg) scale(${q.scale}) perspective(1200px) rotateX(${q.rx}deg)`
+        const q = pose(Math.min(p, 0.46))
+        formEl.style.transform = `translate3d(0,${q.y}px,0) rotate(${q.rotate}deg) scale(${q.scale}) perspective(1200px) rotateX(${q.rx}deg)`
       } else {
         formEl.style.transform = 'none'
       }
     })
 
     return () => unsubscribe()
-  }, [bounds.width, progress])
+  }, [progress])
 
   const runDeliverySequence = async () => {
     if (isRunningRef.current) return
@@ -253,21 +253,14 @@ export default function MotionContactForm({ activeSubject, initialDivision }) {
 
     setStatus('pending')
     try {
-      const { saveSubmission } = await import('../services/adminStorage')
-      const saved = await saveSubmission({
-        type: 'message',
+      const { createInquiry } = await import('../services/supabaseService')
+      await createInquiry({
         name: trimmedName,
         email: trimmedEmail,
-        phone: phone.trim() || '',
+        phone,
         service: selectedService,
         message: trimmedMessage
       })
-
-      if (!saved) {
-        setStatus('idle')
-        setSubmitError('Unable to deliver your message right now. Please try again.')
-        return
-      }
 
       await runDeliverySequence()
     } catch (err) {
@@ -318,8 +311,9 @@ export default function MotionContactForm({ activeSubject, initialDivision }) {
           {/* Name & Email Row */}
           <div className="motion-form__row">
             <div className="motion-form__group">
-              <label className="motion-form__label">Your Name *</label>
+              <label htmlFor="contact-name" className="motion-form__label">Your Name *</label>
               <input
+                id="contact-name"
                 type="text"
                 className="motion-form__input"
                 placeholder="Your Full Name"
@@ -333,8 +327,9 @@ export default function MotionContactForm({ activeSubject, initialDivision }) {
               />
             </div>
             <div className="motion-form__group">
-              <label className="motion-form__label">Email Address *</label>
+              <label htmlFor="contact-email" className="motion-form__label">Email Address *</label>
               <input
+                id="contact-email"
                 type="email"
                 className="motion-form__input"
                 placeholder="name@company.com"
@@ -351,8 +346,9 @@ export default function MotionContactForm({ activeSubject, initialDivision }) {
 
           {/* Phone & Service Row */}
           <div className="motion-form__group">
-            <label className="motion-form__label">Phone Number (Optional)</label>
+            <label htmlFor="contact-phone" className="motion-form__label">Phone Number (Optional)</label>
             <input
+                id="contact-phone"
               type="tel"
               className="motion-form__input"
               placeholder="+1 (555) 000-0000"
@@ -363,12 +359,13 @@ export default function MotionContactForm({ activeSubject, initialDivision }) {
 
           {/* Discipline / Service Selection Chips */}
           <div className="motion-form__group">
-            <label className="motion-form__label">Discipline / Project Focus</label>
-            <div className="motion-form__chips">
+            <span id="contact-focus" className="motion-form__label">Discipline / Project Focus</span>
+            <div className="motion-form__chips" role="group" aria-labelledby="contact-focus">
               {SERVICES.map((s) => (
                 <button
                   key={s}
                   type="button"
+                  aria-pressed={selectedService === s}
                   className={`motion-form__chip ${selectedService === s ? 'motion-form__chip--active' : ''}`}
                   onClick={() => setSelectedService(s)}
                 >
@@ -380,8 +377,9 @@ export default function MotionContactForm({ activeSubject, initialDivision }) {
 
           {/* Message Input */}
           <div className="motion-form__group">
-            <label className="motion-form__label">Your Message *</label>
+            <label htmlFor="contact-message" className="motion-form__label">Your Message *</label>
             <textarea
+                id="contact-message"
               className="motion-form__textarea"
               placeholder="A big idea, a small question, or just a little hello…"
               value={message}

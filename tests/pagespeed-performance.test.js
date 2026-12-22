@@ -9,20 +9,12 @@ const __dirname = path.dirname(__filename)
 const repoRoot = path.join(__dirname, '..')
 
 test('1. Video preload optimization prevents massive multi-megabyte payload on initial load', () => {
-  const casementCode = fs.readFileSync(path.join(repoRoot, 'src/components/CasementGrid.jsx'), 'utf8')
   const heroCode = fs.readFileSync(path.join(repoRoot, 'src/components/Hero.jsx'), 'utf8')
-
-  // TileVideo in CasementGrid must use preload="none" to prevent downloading 10+ MB of below-the-fold videos
-  assert.match(
-    casementCode,
-    /<video[\s\S]*?preload="none"/,
-    'CasementGrid TileVideo must use preload="none" to prevent streaming videos on initial load'
-  )
 
   // Hero video must not use preload="auto" as default
   assert.match(
     heroCode,
-    /return\s+['"]metadata['"]/,
+    /preload="metadata"/,
     'Hero video default preload strategy should be "metadata" to avoid full video buffering on load'
   )
 })

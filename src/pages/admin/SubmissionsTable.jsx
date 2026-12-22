@@ -23,7 +23,7 @@ export default function SubmissionsTable({ items, resumeLoadingId, onToggleStar,
               <td>
                 <button
                   type="button"
-                  onClick={() => onToggleStar(item.id)}
+                  onClick={() => onToggleStar(item)}
                   className={`admin-card__star ${item.starred ? 'admin-card__star--active' : ''}`}
                   title={item.starred ? 'Unstar' : 'Star for follow up'}
                   aria-label={item.starred ? 'Unstar' : 'Star'}
@@ -57,7 +57,7 @@ export default function SubmissionsTable({ items, resumeLoadingId, onToggleStar,
                 {item.resumePath ? (
                   <button
                     type="button"
-                    onClick={() => onViewResume(item.resumePath, item.resumeName, item.id)}
+                    onClick={() => onViewResume(item)}
                     className="admin-table__resume-btn"
                     title="Open candidate resume"
                     disabled={resumeLoadingId === item.id}
@@ -91,7 +91,7 @@ export default function SubmissionsTable({ items, resumeLoadingId, onToggleStar,
                   </a>
                   <button
                     type="button"
-                    onClick={() => onDelete(item.id, item.name)}
+                    onClick={() => onDelete(item)}
                     className="admin-action-pill admin-action-pill--danger"
                     title="Delete submission"
                     aria-label="Delete submission"

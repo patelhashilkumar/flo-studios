@@ -16,25 +16,13 @@ export function mix(n, stops, values, easing = smooth) {
   return values[values.length - 1]
 }
 
-export function pose(p, width) {
-  const unit = width / 600
-  if (p <= 0.46) {
-    return {
-      x: 0,
-      y: mix(p, [0, 0.18, 0.35, 0.4, 0.426, 0.46], [0, -12, -3, 0, 1.2, 0], soft),
-      rotate: mix(p, [0, 0.18, 0.36, 0.46], [0, -2, -1, -2], soft),
-      scale: mix(p, [0, 0.09, 0.32, 0.4, 0.426, 0.46], [1, 0.99, 0.62, 0.62, 0.617, 0.62], soft),
-      rx: mix(p, [0, 0.18, 0.38, 0.46], [0, 14, 0, 0], soft),
-      ry: 0
-    }
-  }
+// The card lifting and shrinking before it turns into an envelope, so `p` runs from 0 to 0.46
+export function pose(p) {
   return {
-    x: mix(p, [0.46, 0.49, 0.61, 0.8], [0, 0, -110, 158]) * unit,
-    y: mix(p, [0.46, 0.49, 0.61, 0.8], [0, 0, 43, -15]) * unit,
-    rotate: mix(p, [0.46, 0.61, 0.8], [-2, 7, 7]),
-    scale: mix(p, [0.46, 0.49, 0.61], [0.62, 0.62, 0.34]),
-    rx: mix(p, [0.46, 0.61, 0.8], [3, 55, 55]),
-    ry: mix(p, [0.46, 0.61, 0.8], [0, 52, 52])
+    y: mix(p, [0, 0.18, 0.35, 0.4, 0.426, 0.46], [0, -12, -3, 0, 1.2, 0], soft),
+    rotate: mix(p, [0, 0.18, 0.36, 0.46], [0, -2, -1, -2], soft),
+    scale: mix(p, [0, 0.09, 0.32, 0.4, 0.426, 0.46], [1, 0.99, 0.62, 0.62, 0.617, 0.62], soft),
+    rx: mix(p, [0, 0.18, 0.38, 0.46], [0, 14, 0, 0], soft),
   }
 }
 

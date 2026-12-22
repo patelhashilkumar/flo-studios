@@ -35,3 +35,9 @@ test('3. Every app route is pre-rendered or rewritten, and unknown URLs fall thr
 
   for (const url of ['/nope', '/work/nope', '/latest/nope']) assert.ok(!served(url), `${url} must return 404`)
 })
+
+test('the security policy only allows sites the pages really use', () => {
+  const policy = fs.readFileSync(path.resolve('vercel.json'), 'utf8')
+  assert.doesNotMatch(policy, /fontshare|googleapis|gstatic/)
+  assert.match(policy, /frame-src 'self' https:\/\/cal\.com/)
+})

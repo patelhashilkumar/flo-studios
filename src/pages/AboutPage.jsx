@@ -16,14 +16,12 @@ const LEADERS = [
     name: 'Aman Pal',
     role: 'Co-Founder',
     linkedin: 'https://www.linkedin.com/in/aman-pal-841bb2417/',
-    initials: 'AP',
     image: '/images/founders/aman.webp'
   },
   {
     name: 'Mohit Ninama',
     role: 'Co-Founder',
     linkedin: 'https://www.linkedin.com/in/mohit-ninama-b64939402/',
-    initials: 'MN',
     image: '/images/founders/mohit.webp'
   }
 ]
@@ -189,34 +187,21 @@ export default function AboutPage() {
     }), { threshold: 0.2 })
     root.querySelectorAll('.about__reveal').forEach((el) => io.observe(el))
 
-    // Scroll theme switcher: the last section whose top has crossed 80% of the viewport sets the theme.
-    const sections = [...root.querySelectorAll('section[data-theme]')]
-    let inkTo = 0, ink = 0, raf = 0
+    let raf = 0
     const canvases = [...root.querySelectorAll('canvas[data-g]')]
     const visibleCanvases = new Set()
     const sizes = new WeakMap()
     const mouse = new WeakMap()
 
     const paint = (now) => {
-      ink += (inkTo - ink) * (still ? 1 : 0.1)
-      const v = Math.round(ink), rgb = `${v},${v},${v}`
       visibleCanvases.forEach((c) => {
         const r = sizes.get(c)
         if (!r || !c.width) return
         const x = c.getContext('2d'), t0 = shownAt.get(c)
         const p = still ? 1 : t0 ? Math.min((now - t0) / 1600, 1) : 0
         x.clearRect(0, 0, r.width, r.height)
-        PAINTERS[c.dataset.g](x, r.width, r.height, still ? 0 : now / 1000, rgb, 1 - (1 - p) ** 3, mouse.get(c))
+        PAINTERS[c.dataset.g](x, r.width, r.height, still ? 0 : now / 1000, '0,0,0', 1 - (1 - p) ** 3, mouse.get(c))
       })
-    }
-
-    const onScroll = () => {
-      const trigger = window.innerHeight * 0.8
-      let theme = 'light'
-      sections.forEach((s) => { if (s.getBoundingClientRect().top <= trigger) theme = s.dataset.theme })
-      root.dataset.theme = theme
-      inkTo = theme === 'dark' ? 255 : 0
-      if (still) paint(0)
     }
 
     const fit = (c) => {
@@ -233,10 +218,6 @@ export default function AboutPage() {
       mouse.set(c, { x: -999, y: -999 })
       ro.observe(c)
     })
-
-    window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('resize', onScroll)
-    onScroll()
 
     const onMove = (e) => visibleCanvases.forEach((c) => {
       const r = c.getBoundingClientRect()
@@ -271,14 +252,12 @@ export default function AboutPage() {
       io.disconnect(); ro.disconnect(); visibility.disconnect()
       document.removeEventListener('visibilitychange', syncCanvasLoop)
       if (raf) cancelAnimationFrame(raf)
-      window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('resize', onScroll)
       window.removeEventListener('pointermove', onMove)
     }
   }, [])
 
   return (
-    <m.main className="about" ref={rootRef} variants={pageFade} initial="initial" animate="animate" exit="exit">
+    <m.main className="about" ref={rootRef} variants={pageFade} initial="initial" animate="animate">
       <SEO
         {...PAGE_SEO['/about']}
         canonicalUrl={`${SITE_URL}/about`}
@@ -289,7 +268,7 @@ export default function AboutPage() {
       />
 
       {/* Hero */}
-      <section className="about__hero" data-theme="light">
+      <section className="about__hero">
         <canvas className="about__tiles" data-g="tiles" aria-hidden="true" />
         <div className="container about__hero-inner">
           <h1 className="about__title" aria-label="About Flo Studios: Built at the intersection of taste, motion, and technology.">
@@ -308,7 +287,7 @@ export default function AboutPage() {
       </section>
 
       {/* Studio photos */}
-      <section className="about__strip" data-theme="light">
+      <section className="about__strip">
         <div className="about__strip-track">
           {[...IMAGES, ...IMAGES].map((img, i) => (
             <div className="about__strip-card" key={i} aria-hidden={i >= IMAGES.length}>
@@ -319,7 +298,7 @@ export default function AboutPage() {
       </section>
 
       {/* The Studio: Stats & Pillars */}
-      <section className="about__who" data-theme="light">
+      <section className="about__who">
         <div className="container">
           <div className="about__head about__reveal">
             <h2 className="about__h2">The Studio</h2>
@@ -376,7 +355,7 @@ export default function AboutPage() {
       </section>
 
       {/* Co-Founders */}
-      <section className="about__leadership" data-theme="light">
+      <section className="about__leadership">
         <div className="container">
           <div className="about__head about__reveal">
             <h2 className="about__h2">Co-Founders</h2>
@@ -393,14 +372,7 @@ export default function AboutPage() {
                 style={{ '--i': i }}
                 aria-label={`${leader.name} | ${leader.role} at Flo Studios (LinkedIn)`}
               >
-                {leader.image ? (
-                  <img src={leader.image} alt={`${leader.name} | ${leader.role} at Flo Studios`} loading="lazy" />
-                ) : (
-                  <div className="about__leader-placeholder" aria-hidden="true">
-                    <span className="about__leader-monogram">{leader.initials}</span>
-                    <FloLogo height="24px" color="rgba(255, 255, 255, 0.16)" />
-                  </div>
-                )}
+                <img src={leader.image} alt={`${leader.name} | ${leader.role} at Flo Studios`} loading="lazy" />
                 <svg className="about__leader-frame" viewBox="0 0 100 125" preserveAspectRatio="none" aria-hidden="true">
                   <rect pathLength="1" x="0.5" y="0.5" width="99" height="124" rx="5" vectorEffect="non-scaling-stroke" />
                 </svg>
@@ -424,7 +396,7 @@ export default function AboutPage() {
       </section>
 
       {/* ── Section 1: Who We Are (Image 1) ── */}
-      <section className="about-split about__who-v2" data-theme="light">
+      <section className="about-split about__who-v2">
         <div className="container about-split__container">
           <div className="about-split__content about__reveal">
             <h2 className="about-split__title">Who we are</h2>
@@ -479,7 +451,7 @@ export default function AboutPage() {
       </section>
 
       {/* ── Section 2: How We Work (Image 2) ── */}
-      <section className="about-split about-split--reverse about__how-v2" data-theme="light">
+      <section className="about-split about-split--reverse about__how-v2">
         <div className="container about-split__container">
           <div className="about-split__visual about__reveal">
             <div
@@ -595,7 +567,7 @@ export default function AboutPage() {
       </section>
 
       {/* ── Section 3: Flo Winter 2027 Startup Directory (Image 4) ── */}
-      <section className="about-split about__build-week" data-theme="light">
+      <section className="about-split about__build-week">
         <div className="container about-split__container">
           <div className="about-split__content about__reveal">
             <h2 className="about-split__title">Flo Winter 2027 Startup Directory</h2>
@@ -658,7 +630,7 @@ export default function AboutPage() {
       </section>
 
       {/* ── Section 4: Team Addition Callout Banner (Image 3) ── */}
-      <section className="about-banner-section" data-theme="light">
+      <section className="about-banner-section">
         <div className="container about-banner-section__container about__reveal">
           <div className="about-banner-card">
             {/* Background matrix of soft rounded squares / tiles */}

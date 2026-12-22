@@ -1,6 +1,6 @@
 import { Suspense } from 'react'
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
-import { AnimatePresence, LazyMotion, domAnimation } from 'framer-motion'
+import { LazyMotion, domAnimation } from 'framer-motion'
 import { Analytics } from '@vercel/analytics/react'
 import FocusLensNavbar from './components/FocusLensNavbar'
 import Footer from './components/Footer'
@@ -46,51 +46,49 @@ export default function App() {
       <SmoothScroll>
         <ScrollToTop />
         <FocusLensNavbar />
-        <AnimatePresence mode="wait">
-          <Suspense fallback={<RouteFallback />}>
-            <Routes location={location} key={location.pathname}>
-              <Route path="/" element={<HomePage />} />
-              <Route path="/work" element={<WorkPage />} />
-              <Route path="/about" element={<AboutPage />} />
-              <Route path="/work/abstruct" element={<AbstructCaseStudy />} />
-              <Route path="/work/:slug" element={<ProjectCaseStudy />} />
-              <Route path="/services" element={<ServicesPage />} />
-              <Route path="/digital-product-development" element={<SolutionPage slug="digital-product-development" />} />
-              <Route path="/ai-development" element={<SolutionPage slug="ai-development" />} />
-              <Route path="/mvp-development" element={<SolutionPage slug="mvp-development" />} />
-              <Route path="/london" element={<SolutionPage slug="london" />} />
-              <Route path="/usa" element={<SolutionPage slug="usa" />} />
-              <Route path="/creator-systems" element={<SolutionPage slug="creator-systems" />} />
-              <Route path="/latest" element={<LatestPage />} />
-              <Route path="/latest/:slug" element={<ArticlePage />} />
-              <Route path="/careers" element={<CareersPage />} />
-              <Route path="/contact" element={<ContactPage />} />
-              <Route path="/admin" element={<AdminPage />} />
-              <Route path="/privacy" element={<PrivacyPage />} />
-              <Route path="/privacy-policy" element={<Navigate to="/privacy" replace />} />
-              <Route path="/terms" element={<TermsPage />} />
-              <Route path="/terms-of-use" element={<Navigate to="/terms" replace />} />
+        <Suspense fallback={<RouteFallback />}>
+          <Routes location={location} key={location.pathname}>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/work" element={<WorkPage />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/work/abstruct" element={<AbstructCaseStudy />} />
+            <Route path="/work/:slug" element={<ProjectCaseStudy />} />
+            <Route path="/services" element={<ServicesPage />} />
+            <Route path="/digital-product-development" element={<SolutionPage slug="digital-product-development" />} />
+            <Route path="/ai-development" element={<SolutionPage slug="ai-development" />} />
+            <Route path="/mvp-development" element={<SolutionPage slug="mvp-development" />} />
+            <Route path="/london" element={<SolutionPage slug="london" />} />
+            <Route path="/usa" element={<SolutionPage slug="usa" />} />
+            <Route path="/creator-systems" element={<SolutionPage slug="creator-systems" />} />
+            <Route path="/latest" element={<LatestPage />} />
+            <Route path="/latest/:slug" element={<ArticlePage />} />
+            <Route path="/careers" element={<CareersPage />} />
+            <Route path="/contact" element={<ContactPage />} />
+            <Route path="/admin" element={<AdminPage />} />
+            <Route path="/privacy" element={<PrivacyPage />} />
+            <Route path="/privacy-policy" element={<Navigate to="/privacy" replace />} />
+            <Route path="/terms" element={<TermsPage />} />
+            <Route path="/terms-of-use" element={<Navigate to="/terms" replace />} />
 
-              {/* Common Alias Redirects */}
-              <Route path="/career" element={<Navigate to="/careers" replace />} />
-              <Route path="/jobs" element={<Navigate to="/careers" replace />} />
-              <Route path="/job" element={<Navigate to="/careers" replace />} />
-              <Route path="/apply" element={<Navigate to="/careers" replace />} />
-              <Route path="/projects" element={<Navigate to="/work" replace />} />
-              <Route path="/case-studies" element={<Navigate to="/work" replace />} />
-              <Route path="/service" element={<Navigate to="/services" replace />} />
-              <Route path="/news" element={<Navigate to="/latest" replace />} />
-              <Route path="/blog" element={<Navigate to="/latest" replace />} />
-              <Route path="/articles" element={<Navigate to="/latest" replace />} />
-              <Route path="/contact-us" element={<Navigate to="/contact" replace />} />
-              <Route path="/lander" element={<Navigate to="/" replace />} />
-              <Route path="/landing" element={<Navigate to="/" replace />} />
+            {/* Common Alias Redirects */}
+            <Route path="/career" element={<Navigate to="/careers" replace />} />
+            <Route path="/jobs" element={<Navigate to="/careers" replace />} />
+            <Route path="/job" element={<Navigate to="/careers" replace />} />
+            <Route path="/apply" element={<Navigate to="/careers" replace />} />
+            <Route path="/projects" element={<Navigate to="/work" replace />} />
+            <Route path="/case-studies" element={<Navigate to="/work" replace />} />
+            <Route path="/service" element={<Navigate to="/services" replace />} />
+            <Route path="/news" element={<Navigate to="/latest" replace />} />
+            <Route path="/blog" element={<Navigate to="/latest" replace />} />
+            <Route path="/articles" element={<Navigate to="/latest" replace />} />
+            <Route path="/contact-us" element={<Navigate to="/contact" replace />} />
+            <Route path="/lander" element={<Navigate to="/" replace />} />
+            <Route path="/landing" element={<Navigate to="/" replace />} />
 
-              {/* 404 Catch-All Route */}
-              <Route path="*" element={<NotFoundPage />} />
-            </Routes>
-          </Suspense>
-        </AnimatePresence>
+            {/* 404 Catch-All Route */}
+            <Route path="*" element={<NotFoundPage />} />
+          </Routes>
+        </Suspense>
         {location.pathname !== '/admin' && <Footer />}
       </SmoothScroll>
       </LazyMotion>

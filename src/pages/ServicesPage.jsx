@@ -104,7 +104,7 @@ export default function ServicesPage() {
   )
 
   return (
-    <m.main className="services-page" variants={pageFade} initial="initial" animate="animate" exit="exit">
+    <m.main className="services-page" variants={pageFade} initial="initial" animate="animate">
       <SEO
         {...PAGE_SEO['/services']}
         canonicalUrl={`${SITE_URL}/services`}

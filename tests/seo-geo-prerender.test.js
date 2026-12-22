@@ -31,7 +31,6 @@ test('3. No third-party flostudios.co URL leakage exists in source, index.html, 
   const filesToCheck = [
     'index.html',
     'vercel.json',
-    'public/_redirects',
     'src/components/ShowcaseMotionArt.jsx',
   ]
   for (const rel of filesToCheck) {

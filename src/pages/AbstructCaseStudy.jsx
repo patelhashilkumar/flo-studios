@@ -278,7 +278,7 @@ export default function AbstructCaseStudy() {
   }, [])
 
   return (
-    <m.main className="abs" ref={rootRef} variants={pageFade} initial="initial" animate="animate" exit="exit">
+    <m.main className="abs" ref={rootRef} variants={pageFade} initial="initial" animate="animate">
       <SEO
         {...PAGE_SEO['/work/abstruct']}
         canonicalUrl={`${SITE_URL}/work/abstruct`}

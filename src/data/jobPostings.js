@@ -9,7 +9,6 @@ export const INITIAL_JOB_POSTINGS = [
   {
     id: 'sdr',
     slug: 'sales-development-representative',
-    tabNumber: '01',
     tabLabel: 'Sales Development Representative',
     title: 'Sales Development Representative',
     division: 'Development Division',

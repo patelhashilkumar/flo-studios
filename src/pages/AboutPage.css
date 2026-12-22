@@ -1,6 +1,6 @@
 /* ═══ ABOUT PAGE ═══ */
 
-/* Scroll theme switcher: two animatable colours, everything else derives from them */
+/* Two base colours, everything else derives from them */
 @property --about-ink { syntax: '<color>'; inherits: true; initial-value: #000; }
 @property --about-bg { syntax: '<color>'; inherits: true; initial-value: #fff; }
 
@@ -8,7 +8,6 @@
   --about-ink: #000;
   --about-bg: #fff;
   --about-ink-2: color-mix(in srgb, var(--about-ink) 65%, transparent);
-  --about-ink-3: color-mix(in srgb, var(--about-ink) 40%, transparent);
   --about-line: color-mix(in srgb, var(--about-ink) 12%, transparent);
   --about-band: #ffffff;
   --about-radius: 20px;
@@ -17,7 +16,6 @@
   transition: --about-ink 0.5s, --about-bg 0.5s;
   overflow: hidden;
 }
-.about[data-theme='dark'] { --about-ink: #fff; --about-bg: #000; }
 
 .about section { position: relative; padding: var(--space-section) 0; }
 .about h1, .about h2, .about h3 { color: inherit; }
@@ -32,7 +30,6 @@
   margin-bottom: 1.25rem;
 }
 .about__lead { font-size: var(--fs-body-lg); color: var(--about-ink-2); line-height: 1.7; }
-.about__lead + .about__lead { margin-top: 1rem; }
 
 .about__pill {
   display: inline-flex;
@@ -50,11 +47,6 @@
   color: #ffffff;
   border-color: #000000;
   opacity: 1;
-}
-[data-theme="dark"] .about__pill:hover {
-  background: #ffffff;
-  color: #000000;
-  border-color: #ffffff;
 }
 
 .about__reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out); }
@@ -166,25 +158,6 @@
   display: block;
   cursor: pointer;
   transition-delay: calc(var(--i) * 0.12s);
-}
-.about__leader-placeholder {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 1.25rem;
-  background: radial-gradient(circle at 50% 35%, #24242e 0%, #0e0e12 100%);
-  color: #ffffff;
-}
-.about__leader-monogram {
-  font-family: var(--font-display);
-  font-size: clamp(3.5rem, 7vw, 5rem);
-  font-weight: 700;
-  letter-spacing: -0.04em;
-  color: rgba(255, 255, 255, 0.9);
-  line-height: 1;
 }
 .about__leader img {
   width: 100%;

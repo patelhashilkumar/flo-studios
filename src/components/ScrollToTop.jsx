@@ -1,59 +1,29 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 
+const jumpTo = (target, offset = 0) => {
+  if (window.__lenis) window.__lenis.scrollTo(target, { immediate: true, offset })
+  else window.scrollTo({ top: target ? window.scrollY + target.getBoundingClientRect().top + offset : 0, behavior: 'instant' })
+}
+
 export default function ScrollToTop() {
   const { pathname, search, hash } = useLocation()
 
   useEffect(() => {
-    const resetScroll = () => {
-      if (hash) {
-        const id = hash.replace(/^#/, '')
-        let el = document.getElementById(id)
-        if (!el) {
-          try {
-            el = document.querySelector(hash)
-          } catch {
-            el = null
-          }
-        }
-        if (el) {
-          if (window.__lenis) {
-            window.__lenis.scrollTo(el, { immediate: true, offset: -60 })
-          } else {
-            const rect = el.getBoundingClientRect()
-            window.scrollTo({
-              top: window.scrollY + rect.top - 60,
-              left: 0,
-              behavior: 'instant',
-            })
-          }
-          return
-        }
-      }
-
-      if (window.__lenis) {
-        window.__lenis.scrollTo(0, { immediate: true })
-      }
-      if (typeof window !== 'undefined' && typeof window.scrollTo === 'function') {
-        window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
-      }
-      if (document.documentElement) document.documentElement.scrollTop = 0
-      if (document.body) document.body.scrollTop = 0
+    if (!hash) {
+      jumpTo(0)
+      return
     }
-
-    // Immediate
-    resetScroll()
-
-    // Next animation frame and after AnimatePresence mode="wait" transition
-    const r1 = requestAnimationFrame(resetScroll)
-    const t1 = setTimeout(resetScroll, 50)
-    const t2 = setTimeout(resetScroll, 320)
-
-    return () => {
-      cancelAnimationFrame(r1)
-      clearTimeout(t1)
-      clearTimeout(t2)
+    // The linked section may belong to a page that is still downloading, so look for it for up to 3 seconds
+    let tries = 60
+    let timer
+    const find = () => {
+      const target = document.getElementById(decodeURIComponent(hash.slice(1)))
+      if (target) jumpTo(target, -60)
+      else if (tries-- > 0) timer = setTimeout(find, 50)
     }
+    find()
+    return () => clearTimeout(timer)
   }, [pathname, search, hash])
 
   return null

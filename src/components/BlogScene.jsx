@@ -354,11 +354,7 @@ const SCENES = {
   'the-dual-engine-thesis': Dual,
 }
 
-function Fallback() {
-  return <Dr d="M14 90C50 10 90 110 130 50S170 30 186 40" />
-}
-
 export default function BlogScene({ slug, uid }) {
-  const Scene = SCENES[slug] || Fallback
+  const Scene = SCENES[slug]
   return <Scene uid={uid} />
 }

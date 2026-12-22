@@ -21,27 +21,6 @@ const DISPLAY_MODES = [
   { id: 'grid', label: 'GRID' },
 ]
 
-function ProjectLink({ href, external, children, className, ariaLabel }) {
-  if (external) {
-    return (
-      <a
-        href={href}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={className}
-        aria-label={ariaLabel}
-      >
-        {children}
-      </a>
-    )
-  }
-  return (
-    <Link to={href || '/work'} className={className} aria-label={ariaLabel}>
-      {children}
-    </Link>
-  )
-}
-
 function CardMedia({ item }) {
   const videoRef = useRef(null)
 
@@ -91,9 +70,9 @@ function CardMedia({ item }) {
 function FeaturedCard({ item, size }) {
   return (
     <article className={`work-card-featured work-card--${size}`}>
-      <ProjectLink href={item.href} external={item.external} className="work-card-featured__media-link" ariaLabel={`View ${item.client}`}>
+      <Link to={item.href} className="work-card-featured__media-link" aria-label={`View ${item.client}`}>
         <CardMedia item={item} />
-      </ProjectLink>
+      </Link>
       <div className="work-card-featured__meta">
         <p className="client-name">{item.client}</p>
         <h2 className="project-title">{item.title}</h2>
@@ -270,11 +249,10 @@ export default function WorkPage() {
             <div className="catalog-grid catalog-grid--full">
               {filteredCatalog.map((item) => (
                 <article key={item.href} className="catalog-card">
-                  <ProjectLink
-                    href={item.href}
-                    external={item.external}
+                  <Link
+                    to={item.href}
                     className="catalog-card__link"
-                    ariaLabel={item.catalogTitle}
+                    aria-label={item.catalogTitle}
                   >
                     <div
                       className="catalog-card__media"
@@ -287,7 +265,7 @@ export default function WorkPage() {
                         style={item.bgColor ? { backgroundColor: item.bgColor } : undefined}
                       />
                     </div>
-                  </ProjectLink>
+                  </Link>
                   <h3 className="catalog-card__client">{item.catalogTitle}</h3>
                   <p className="catalog-card__tag">{item.tag}</p>
                 </article>

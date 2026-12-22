@@ -1,36 +1,22 @@
 import { SITE_URL } from '../data/site'
-import { useMemo, useEffect } from 'react'
+import { useMemo } from 'react'
 import { useParams, Link, Navigate } from 'react-router-dom'
 import * as m from 'framer-motion/m'
 import SEO from '../components/SEO'
 import { articleSeo } from '../data/seo'
 import BlogCardArt from '../components/BlogCardArt'
-import { getBlogBySlug, getRelatedBlogs, getAllBlogs } from '../data/blogsData'
+import { getBlogBySlug, getRelatedBlogs } from '../data/blogsData'
 import './ArticlePage.css'
 
 const pageV = {
   initial: { opacity: 0, y: 15 },
   animate: { opacity: 1, y: 0, transition: { duration: 0.45, ease: [0.16, 1, 0.3, 1] } },
-  exit: { opacity: 0, transition: { duration: 0.25 } },
 }
 
 export default function ArticlePage() {
   const { slug } = useParams()
   const post = useMemo(() => getBlogBySlug(slug), [slug])
-  const related = useMemo(() => {
-    const list = getRelatedBlogs(slug, 3)
-    if (list.length > 0) return list
-    const all = getAllBlogs()
-    return all.filter((b) => b.slug !== slug && b.id !== post?.id).slice(0, 3)
-  }, [slug, post])
-
-  // Ensure scroll is restored to top on mount and slug change
-  useEffect(() => {
-    if (window.__lenis) {
-      window.__lenis.scrollTo(0, { immediate: true })
-    }
-    window.scrollTo(0, 0)
-  }, [slug])
+  const related = useMemo(() => getRelatedBlogs(slug, 3), [slug])
 
   if (!post) {
     return <Navigate to="/latest" replace />
@@ -64,7 +50,6 @@ export default function ArticlePage() {
       variants={pageV}
       initial="initial"
       animate="animate"
-      exit="exit"
     >
       <SEO
         {...articleSeo(post)}

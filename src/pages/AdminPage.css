@@ -13,7 +13,6 @@
   --admin-ink-muted: #767680;
   --admin-border: rgba(17, 17, 20, 0.08);
   --admin-border-subtle: rgba(17, 17, 20, 0.05);
-  --admin-border-focus: rgba(17, 17, 20, 0.25);
   --admin-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --admin-radius: 12px;
   --admin-radius-sm: 8px;
@@ -253,12 +252,6 @@
   border: 1px solid var(--admin-border);
 }
 
-.admin-header__status--local {
-  color: #d97706;
-  background: rgba(217, 119, 6, 0.08);
-  border: 1px solid rgba(217, 119, 6, 0.18);
-}
-
 .admin-header__actions {
   display: flex;
   align-items: center;
@@ -338,6 +331,11 @@
   font-size: 0.8125rem;
   color: var(--admin-ink);
   margin-bottom: 1.5rem;
+}
+
+.admin-notice-toast--failed {
+  border-color: #c53030;
+  color: #c53030;
 }
 
 /* ── KPI Metric Summary Strip ── */

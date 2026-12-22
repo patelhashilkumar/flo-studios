@@ -122,25 +122,8 @@ export default function ProjectCaseStudy() {
 
     root.querySelectorAll('.pcs__reveal').forEach((el) => io.observe(el))
 
-    // Theme scroll tracker
-    const sections = [...root.querySelectorAll('section[data-theme]')]
-    const onScroll = () => {
-      const trigger = window.innerHeight * 0.75
-      let theme = 'dark'
-      sections.forEach((s) => {
-        if (s.getBoundingClientRect().top <= trigger) {
-          theme = s.dataset.theme
-        }
-      })
-      root.dataset.theme = theme
-    }
-
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-
     return () => {
       io.disconnect()
-      window.removeEventListener('scroll', onScroll)
       document.body.classList.remove('pcs-page')
     }
   }, [project, slug])
@@ -167,7 +150,6 @@ export default function ProjectCaseStudy() {
       variants={pageFade}
       initial="initial"
       animate="animate"
-      exit="exit"
       style={{
         '--pcs-bg': project.bgColor || '#09090B',
         '--pcs-ink': project.inkColor || '#FAFAFA',
@@ -205,7 +187,7 @@ export default function ProjectCaseStudy() {
       />
 
       {/* 1. Intro Screen with Curtain Lift */}
-      <section className="pcs__intro" data-theme="dark" aria-label={project.title}>
+      <section className="pcs__intro" aria-label={project.title}>
         <span className="pcs__curtain" aria-hidden="true" />
         <div className="pcs__intro-content">
           <span className="pcs__tagline-overline">Flo Studios Case Study</span>
@@ -219,7 +201,7 @@ export default function ProjectCaseStudy() {
       </section>
 
       {/* 2. Full-bleed Hero Visual / Video */}
-      <section className="pcs__hero" data-theme="dark">
+      <section className="pcs__hero">
         <div className="container">
           <figure className="pcs__frame pcs__bleed pcs__hero-media pcs__reveal">
             {project.heroMedia.type === 'video' ? (
@@ -282,7 +264,7 @@ export default function ProjectCaseStudy() {
       </section>
 
       {/* 3. The Challenge Narrative */}
-      <section className="pcs__chapters" data-theme="dark">
+      <section className="pcs__chapters">
         <div className="container">
           <div className="pcs__center pcs__reveal">
             <p className="pcs__label">The Challenge</p>
@@ -293,7 +275,7 @@ export default function ProjectCaseStudy() {
       </section>
 
       {/* 4. Visual Showcase Mosaic */}
-      <section className="pcs__mosaic-sec" data-theme="dark">
+      <section className="pcs__mosaic-sec">
         <div className="container">
           {isMultiItemShowcase ? (
             <div className="pcs__mosaic pcs__bleed pcs__reveal">
@@ -325,7 +307,7 @@ export default function ProjectCaseStudy() {
       </section>
 
       {/* 5. The System & Color Palette */}
-      <section className="pcs__system" data-theme="dark">
+      <section className="pcs__system">
         <div className="container">
           <div className="pcs__center pcs__reveal">
             <p className="pcs__label">The System &amp; Architecture</p>
@@ -358,7 +340,7 @@ export default function ProjectCaseStudy() {
 
       {/* 6. Principles / Strategic Voice */}
       {project.principles && project.principles.length > 0 && (
-        <section className="pcs__voice" data-theme="dark">
+        <section className="pcs__voice">
           <div className="container">
             <p className="pcs__label pcs__reveal">Core Tenets</p>
             <ul className="pcs__lines">
@@ -373,7 +355,7 @@ export default function ProjectCaseStudy() {
       )}
 
       {/* 7. Studio Quote Callout */}
-      <section className="pcs__quote" data-theme="dark">
+      <section className="pcs__quote">
         <div className="container">
           <blockquote className="pcs__q">&ldquo;{project.quote}&rdquo;</blockquote>
           <div className="pcs__quote-cta">
@@ -385,7 +367,7 @@ export default function ProjectCaseStudy() {
       </section>
 
       {/* 8. Our Role / Deliverables Checklist */}
-      <section className="pcs__role" data-theme="dark">
+      <section className="pcs__role">
         <div className="container pcs__role-grid">
           <h2 className="pcs__role-title pcs__reveal">Our role</h2>
           <div className="pcs__role-list pcs__reveal">

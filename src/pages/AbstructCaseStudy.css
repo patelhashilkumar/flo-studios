@@ -9,7 +9,6 @@
   --abs-ink: #F4EFE7;
   --abs-bg: #C31C18;
   --abs-red: #C31C18;
-  --abs-concrete: #8C8B87;
   --abs-r: clamp(16px, 2.2vw, 32px);
   --abs-ink-2: color-mix(in srgb, var(--abs-ink) 80%, transparent);
   --abs-line: color-mix(in srgb, var(--abs-ink) 15%, transparent);

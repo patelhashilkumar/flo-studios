@@ -7,80 +7,52 @@ import { fileURLToPath } from 'node:url'
 
 import {
   __setSupabaseClientForTests,
-  isAuthorizedAdminUser,
-  signInAdmin,
+  createInquiry,
+  createJobApplication,
+  deleteJob,
+  deleteSubmission,
   getAdminSession,
-  getInquiries,
-  getJobApplications,
-  getResumeSignedUrl,
-  INQUIRY_STATUSES,
-  JOB_APPLICATION_STATUSES,
-  isValidStatusForType
-} from '../src/services/supabaseService.js'
-
-import {
-  STORAGE_KEY,
-  AUTH_KEY,
-  getSubmissions,
-  saveSubmission,
-  updateSubmissionStatus,
-  checkPasscode,
-  isAuthenticated,
   getJobs,
-  saveJob
-} from '../src/services/adminStorage.js'
-
-import { INITIAL_JOB_POSTINGS } from '../src/data/jobPostings.js'
+  getResumeSignedUrl,
+  getSubmissions,
+  INQUIRY_STATUSES,
+  isAuthorizedAdminUser,
+  JOB_APPLICATION_STATUSES,
+  saveJob,
+  signInAdmin,
+  updateSubmission
+} from '../src/services/supabaseService.js'
+import { toCsv } from '../src/pages/admin/exportSubmissions.js'
 import { getSupabaseCredentials } from '../src/lib/supabase.js'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const repoRoot = path.resolve(__dirname, '..')
 
-function createMockStorage(quotaLimitBytes = Infinity) {
-  const store = new Map()
-  return {
-    store,
-    getItem(key) {
-      return store.has(key) ? store.get(key) : null
-    },
-    setItem(key, value) {
-      const str = String(value)
-      if (str.length > quotaLimitBytes) {
-        const err = new Error('QuotaExceededError: The quota has been exceeded.')
-        err.name = 'QuotaExceededError'
-        throw err
-      }
-      store.set(key, str)
-    },
-    removeItem(key) {
-      store.delete(key)
-    },
-    clear() {
-      store.clear()
-    }
+const OWNER = { id: 'user-owner', email: 'hashilisbest@gmail.com', app_metadata: { role: 'studio_admin' } }
+
+/** A signed-in admin whose database answers every request with `answer`, and records what was asked */
+function fakeDatabase(answer, { user = OWNER } = {}) {
+  const calls = []
+  const request = (table) => {
+    const call = { table }
+    calls.push(call)
+    const chain = new Proxy({}, {
+      get(_, step) {
+        if (step === 'then') return (done, fail) => Promise.resolve(answer(call)).then(done, fail)
+        return (...args) => { call[step] = args; return chain }
+      },
+    })
+    return chain
   }
+  __setSupabaseClientForTests({
+    auth: { getSession: async () => ({ data: { session: { user } }, error: null }) },
+    from: request,
+    storage: { from: (bucket) => request(`storage:${bucket}`) },
+  })
+  return calls
 }
 
-function installGlobalStorage(quotaLimitBytes = Infinity) {
-  const local = createMockStorage(quotaLimitBytes)
-  const session = createMockStorage(quotaLimitBytes)
-  globalThis.localStorage = local
-  globalThis.sessionStorage = session
-  return { local, session }
-}
-
-test('1. Admin authentication & authorization rejects localStorage bypass, user_metadata spoofing, and unauthorized users', async () => {
-  const { local, session } = installGlobalStorage()
-
-  // Simulate attacker planting AUTH_KEY in localStorage & sessionStorage
-  local.setItem(AUTH_KEY, 'true')
-  session.setItem(AUTH_KEY, 'true')
-
-  assert.equal(isAuthenticated(), false, 'localStorage AUTH_KEY must never grant admin auth')
-  assert.equal(local.getItem(AUTH_KEY), null, 'isAuthenticated must purge legacy AUTH_KEY')
-  assert.equal(checkPasscode('flo2026'), false, 'Client-side passcode fallback must be disabled')
-  assert.equal(checkPasscode('admin'), false, 'Client-side admin pin must be disabled')
-
+test('1. Admin authentication & authorization rejects user_metadata spoofing and unauthorized users', async () => {
   // Authorization checks on user objects
   assert.equal(isAuthorizedAdminUser(null), false)
   assert.equal(isAuthorizedAdminUser({ email: 'theflostudios0@gmail.com' }), false, 'Missing user.id must be rejected')
@@ -141,9 +113,11 @@ test('1. Admin authentication & authorization rejects localStorage bypass, user_
 
   // Verify signInAdmin rejects authenticated non-admin users and signs them out
   let signedOut = false
+  let sentPassword
   __setSupabaseClientForTests({
     auth: {
-      async signInWithPassword() {
+      async signInWithPassword({ password }) {
+        sentPassword = password
         return {
           data: {
             session: {
@@ -186,15 +160,18 @@ test('1. Admin authentication & authorization rejects localStorage bypass, user_
     }
   })
 
+  await signInAdmin('randomuser@example.com', ' spaced ')
+  assert.equal(sentPassword, ' spaced ', 'a password is sent exactly as typed')
+
   const loginRes = await signInAdmin('randomuser@example.com', 'validPass123')
   assert.ok(loginRes.error, 'signInAdmin must return an error for non-admin authenticated user')
   assert.equal(signedOut, true, 'signInAdmin must sign out unauthorized authenticated user')
 
   const sessionRes = await getAdminSession()
   assert.equal(sessionRes.session, null, 'getAdminSession must return null session for unauthorized user')
-  assert.deepEqual(await getInquiries(), [], 'getInquiries must return empty array for unauthorized user')
-  assert.deepEqual(await getJobApplications(), [], 'getJobApplications must return empty array for unauthorized user')
-  assert.equal(await getResumeSignedUrl('resumes_sdr/123_cv.pdf'), null, 'getResumeSignedUrl must reject unauthorized user')
+  for (const action of [getSubmissions, getJobs, () => getResumeSignedUrl('cv.pdf'), () => deleteJob('sdr'), () => updateSubmission({ type: 'message', id: '1' }, { starred: true })]) {
+    await assert.rejects(action, /sign in again/)
+  }
 
   __setSupabaseClientForTests(undefined)
 })
@@ -257,251 +234,74 @@ test('3. SQL migration and schema enforce studio admin authorization and forbid 
   }
 })
 
-test('4. Public form submission propagates failed network requests and prevents duplicate inserts', async () => {
-  installGlobalStorage()
-  process.env.VITE_SUPABASE_URL = 'https://example.supabase.co'
-  process.env.VITE_SUPABASE_ANON_KEY = 'test-anon-key'
+test('4. Public forms report a failed save, and never upload twice or save half an application', async (t) => {
+  t.after(() => __setSupabaseClientForTests(undefined))
+  const resume = { name: 'my cv.pdf', size: 204800 }
+  const application = { jobId: 'sdr', role: 'Sales', name: ' Alex ', email: 'alex@example.com', notes: 'Hello' }
 
-  let inquiryInsertCalls = 0
-  __setSupabaseClientForTests({
-    from(table) {
-      assert.equal(table, 'contact_inquiries')
-      return {
-        async insert(rows) {
-          inquiryInsertCalls += 1
-          assert.equal(rows.length, 1)
-          assert.ok(rows[0].id, 'Single insert must include client-generated UUID')
-          return { error: new Error('PostgREST network timeout') }
-        }
-      }
-    }
-  })
+  let calls = fakeDatabase(() => ({ error: new Error('network timeout') }))
+  await assert.rejects(createInquiry({ name: 'Jane', email: 'jane@startup.io', message: 'Hi' }), /network timeout/)
+  assert.equal(calls.length, 1)
 
-  try {
-    await assert.rejects(
-      () =>
-        saveSubmission({
-          type: 'message',
-          name: 'Founder Jane',
-          email: 'jane@startup.io',
-          message: 'Need full-lifecycle product build'
-        }),
-      /PostgREST network timeout/,
-      'saveSubmission must reject when cloud insert fails so contact form shows retry feedback'
-    )
+  calls = fakeDatabase(() => ({ error: new Error('upload failed') }))
+  await assert.rejects(createJobApplication(application, resume), /upload failed/)
+  assert.deepEqual(calls.map((call) => call.table), ['storage:resumes'], 'no application without its resume')
 
-    assert.equal(
-      inquiryInsertCalls,
-      1,
-      'createInquiry must perform exactly 1 insert attempt (never retry insert on error)'
-    )
-    assert.equal(
-      getSubmissions().length,
-      0,
-      'Failed cloud submission must not leave a false-positive saved record in localStorage'
-    )
-  } finally {
-    __setSupabaseClientForTests(undefined)
-    delete process.env.VITE_SUPABASE_URL
-    delete process.env.VITE_SUPABASE_ANON_KEY
-  }
+  calls = fakeDatabase(() => ({ data: null, error: null }))
+  await createJobApplication(application, resume)
+  const [row] = calls[1].insert[0]
+  assert.equal(row.name, 'Alex')
+  assert.match(row.resume_path, /^resumes_sdr\/\d+_my_cv\.pdf$/)
+  assert.equal(calls[1].select, undefined, 'visitors may not read rows back')
 })
 
-test('5. Resume upload strips Base64 from localStorage, propagates upload failures, and handles localStorage quota limits', async () => {
-  const { local } = installGlobalStorage(1800) // Small 1.8 KB quota limit
-  process.env.VITE_SUPABASE_URL = 'https://example.supabase.co'
-  process.env.VITE_SUPABASE_ANON_KEY = 'test-anon-key'
-
-  let shouldFailUpload = true
-  let appInsertCount = 0
-
-  __setSupabaseClientForTests({
-    storage: {
-      from(bucket) {
-        assert.equal(bucket, 'resumes')
-        return {
-          async upload(filePath) {
-            if (shouldFailUpload) {
-              return { error: new Error('Storage bucket upload failed') }
-            }
-            return { data: { path: filePath }, error: null }
-          }
-        }
-      }
-    },
-    from(table) {
-      assert.equal(table, 'job_applications')
-      return {
-        async insert(rows) {
-          appInsertCount += 1
-          assert.ok(rows[0].resume_path.startsWith('resumes_sdr/'))
-          return { error: null }
-        }
-      }
-    }
-  })
-
-  const fake6MBBase64 = 'data:application/pdf;base64,' + 'A'.repeat(50000)
-  const fakeFile = { name: 'candidate_cv.pdf', size: 204800, type: 'application/pdf' }
-
-  try {
-    // 5a. Upload failure must reject and never insert partial application row
-    await assert.rejects(
-      () =>
-        saveSubmission({
-          type: 'job',
-          jobId: 'sdr',
-          role: 'Sales Development Representative',
-          name: 'Alex Candidate',
-          email: 'alex@example.com',
-          region: 'North America',
-          experience: '2-3 years (Required)',
-          resumeName: 'candidate_cv.pdf',
-          resumeSize: '200.0 KB',
-          resumeData: fake6MBBase64,
-          rawFile: fakeFile,
-          coverNote: 'Full-cycle closer'
-        }),
-      /Storage bucket upload failed/
-    )
-    assert.equal(appInsertCount, 0, 'Database row must not be inserted when resume upload fails')
-
-    // 5b. Successful upload strips Base64 & rawFile from localStorage and survives tight quota
-    shouldFailUpload = false
-    for (let i = 0; i < 6; i++) {
-      const saved = await saveSubmission({
-        type: 'job',
-        jobId: 'sdr',
-        role: 'Sales Development Representative',
-        name: `Candidate ${i}`,
-        email: `candidate${i}@example.com`,
-        region: 'Europe',
-        experience: '2-3 years (Required)',
-        resumeName: 'candidate_cv.pdf',
-        resumeSize: '200.0 KB',
-        resumeData: fake6MBBase64,
-        rawFile: fakeFile,
-        coverNote: 'Experienced B2B SDR'
-      })
-      assert.ok(saved.resumePath.startsWith('resumes_sdr/'))
-      assert.equal('resumeData' in saved, false, 'Saved submission must not contain resumeData')
-      assert.equal('rawFile' in saved, false, 'Saved submission must not contain rawFile')
-    }
-
-    const rawStored = local.getItem(STORAGE_KEY)
-    assert.ok(rawStored && rawStored.length <= 1800, 'localStorage cache must stay within quota')
-    assert.equal(rawStored.includes('data:application/pdf;base64'), false, 'Base64 must never be in localStorage')
-  } finally {
-    __setSupabaseClientForTests(undefined)
-    delete process.env.VITE_SUPABASE_URL
-    delete process.env.VITE_SUPABASE_ANON_KEY
+test('5. Admin changes fail loudly when the database refuses or quietly changes nothing', async (t) => {
+  t.after(() => __setSupabaseClientForTests(undefined))
+  const item = { type: 'job', id: '1', resumePath: 'resumes_sdr/cv.pdf' }
+  const actions = {
+    update: () => updateSubmission(item, { status: 'offer' }),
+    remove: () => deleteSubmission(item),
+    saveJob: () => saveJob({ id: 'a', title: 'A' }, null, 1),
+    deleteJob: () => deleteJob('a'),
   }
+  for (const [name, action] of Object.entries(actions)) {
+    fakeDatabase(() => ({ data: null, error: new Error('row-level security') }))
+    await assert.rejects(action, /row-level security/, `${name} refused`)
+    fakeDatabase(() => ({ data: [], error: null }))
+    await assert.rejects(action, /did not change anything/, `${name} matched no row`)
+    fakeDatabase(() => ({ data: [{ id: '1' }], error: null }))
+    await action()
+  }
+  fakeDatabase(() => ({ data: null, error: new Error('offline') }))
+  await assert.rejects(getSubmissions, /offline/, 'a failed load must not look like an empty inbox')
 })
 
-test('6. Editing a job posting in CMS preserves compensationItems, compensationTerms, whatSuccessLooksLike, and thrivePoints', async () => {
-  installGlobalStorage()
-  const initialSdr = INITIAL_JOB_POSTINGS[0]
-
-  // Simulate AdminPage handleSaveJob payload (which only sends basic modal fields)
-  const adminModalPayload = {
-    id: 'sdr',
-    title: 'Sales Development Representative (Updated)',
-    tabLabel: 'Sales Development Representative (Updated)',
-    division: 'Development Division',
-    status: 'active',
-    badges: ['Development Division', 'Remote'],
-    aboutJob: ['Updated intro paragraph.'],
-    responsibilities: [{ num: '01', title: 'Outbound', desc: 'Own outbound pipeline' }],
-    compensationLead: '100% commission uncapped.',
-    minimumQualifications: ['2-3 years sales experience'],
-    preferredQualifications: ['Agency experience']
-  }
-
-  const ok = await saveJob(adminModalPayload)
-  assert.equal(ok, true)
-
-  const jobsAfterEdit = getJobs()
-  const updatedSdr = jobsAfterEdit.find((j) => j.id === 'sdr')
-  assert.ok(updatedSdr)
-  assert.equal(updatedSdr.title, 'Sales Development Representative (Updated)')
+test('6. Editing a job keeps its position and every field the editor does not show', async (t) => {
+  t.after(() => __setSupabaseClientForTests(undefined))
+  const calls = fakeDatabase(() => ({ data: [{ id: 'sdr' }], error: null }))
+  const existing = { id: 'sdr', slug: 'sales', displayOrder: 3, compensationItems: [{ label: 'a' }], compensationTerms: 'terms', whatSuccessLooksLike: 'success', thrivePoints: ['b'], aboutCompany: 'us', formConfig: { experienceLabel: 'x' } }
+  await saveJob({ id: 'sdr', title: 'New title' }, existing, 9)
+  const [row] = calls[0].upsert[0]
   assert.deepEqual(
-    updatedSdr.compensationItems,
-    initialSdr.compensationItems,
-    'compensationItems must be preserved when editing a job via Admin CMS'
+    [row.title, row.slug, row.display_order, row.compensation_items, row.compensation_terms, row.what_success_looks_like, row.thrive_points, row.about_company, row.form_config],
+    ['New title', 'sales', 3, [{ label: 'a' }], 'terms', 'success', ['b'], 'us', { experienceLabel: 'x' }]
   )
-  assert.equal(
-    updatedSdr.compensationTerms,
-    initialSdr.compensationTerms,
-    'compensationTerms must be preserved when editing a job via Admin CMS'
-  )
-  assert.equal(
-    updatedSdr.whatSuccessLooksLike,
-    initialSdr.whatSuccessLooksLike,
-    'whatSuccessLooksLike must be preserved when editing a job via Admin CMS'
-  )
-  assert.deepEqual(
-    updatedSdr.thrivePoints,
-    initialSdr.thrivePoints,
-    'thrivePoints must be preserved when editing a job via Admin CMS'
-  )
+  await saveJob({ id: 'new', title: 'Video Editor!' }, null, 9)
+  const [added] = calls[1].upsert[0]
+  assert.deepEqual([added.display_order, added.slug], [9, 'video-editor'], 'a new job goes last')
 })
 
-test('7. Status updates enforce database CHECK constraints for contact_inquiries vs job_applications', async () => {
-  installGlobalStorage()
+test('7. The statuses offered in the admin page are exactly the ones the database accepts', () => {
+  const schema = fs.readFileSync(path.join(repoRoot, 'supabase/schema.sql'), 'utf8')
+  const allowed = (table) => schema.split(`public.${table} (`)[1].match(/status in \(([^)]*)\)/)[1].match(/\w+/g)
+  assert.deepEqual(allowed('contact_inquiries'), INQUIRY_STATUSES)
+  assert.deepEqual(allowed('job_applications'), JOB_APPLICATION_STATUSES)
+})
 
-  const inquiry = await saveSubmission({
-    type: 'message',
-    name: 'Client Lead',
-    email: 'lead@company.com',
-    message: 'Hello'
-  })
-  const jobApp = await saveSubmission({
-    type: 'job',
-    jobId: 'sdr',
-    name: 'Job Applicant',
-    email: 'applicant@company.com',
-    resumeName: 'cv.pdf'
-  })
-
-  // Valid statuses per table
-  for (const status of INQUIRY_STATUSES) {
-    assert.equal(isValidStatusForType('message', status), true)
-  }
-  for (const status of JOB_APPLICATION_STATUSES) {
-    assert.equal(isValidStatusForType('job', status), true)
-  }
-
-  // Invalid cross-table statuses must be rejected
-  assert.equal(
-    await updateSubmissionStatus(jobApp.id, 'reviewed'),
-    false,
-    '"reviewed" violates job_applications_status_check and must be rejected'
-  )
-  assert.equal(
-    await updateSubmissionStatus(jobApp.id, 'contacted'),
-    false,
-    '"contacted" violates job_applications_status_check and must be rejected'
-  )
-  assert.equal(
-    await updateSubmissionStatus(jobApp.id, 'reviewing'),
-    true,
-    '"reviewing" is valid for job_applications'
-  )
-  assert.equal(
-    await updateSubmissionStatus(jobApp.id, 'interviewing'),
-    true,
-    '"interviewing" is valid for job_applications'
-  )
-  assert.equal(
-    await updateSubmissionStatus(inquiry.id, 'interviewing'),
-    false,
-    '"interviewing" violates contact_inquiries_status_check and must be rejected'
-  )
-  assert.equal(
-    await updateSubmissionStatus(inquiry.id, 'reviewed'),
-    true,
-    '"reviewed" is valid for contact_inquiries'
-  )
+test('exported spreadsheets cannot run formulas typed in by a visitor', () => {
+  const [, row] = toCsv([{ type: 'message', id: '1', createdAt: '2026-01-01', name: '=HYPERLINK("x")', message: 'a\nb' }]).split('\n')
+  assert.ok(row.includes(`"'=HYPERLINK(""x"")"`))
+  assert.ok(row.endsWith('"a b"'))
 })
 
 test('8. Homepage featured-work video preview condition and reduced-motion safeguards', () => {
