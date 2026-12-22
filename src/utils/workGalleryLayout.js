@@ -13,13 +13,13 @@ export function dwell(position) {
 
 export function stageMetrics(width, height) {
   const compact = width < 768
-  const cardWidth = compact ? width - 32 : Math.min(width * 0.62, height * 0.56 * RATIO)
+  const cardWidth = compact ? width - 32 : Math.min(width * 0.7, height * 0.72 * RATIO)
   return {
     compact,
     cardWidth,
     cardHeight: cardWidth / RATIO,
     gap: compact ? 40 : 13,
-    centerX: compact ? width / 2 : width * 0.61,
+    centerX: compact ? width / 2 : width * 0.62,
     centerY: height / 2,
   }
 }
