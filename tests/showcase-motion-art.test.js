@@ -2,31 +2,25 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import path from 'node:path'
+import { DIVISIONS } from '../src/data/divisionsData.js'
+import { STAGE_NAMES } from '../src/data/stageNames.js'
 
 const showcaseJsxPath = path.resolve('src/components/ShowcaseMotionArt.jsx')
 const showcaseCssPath = path.resolve('src/components/ShowcaseMotionArt.css')
 const homeSpotlightJsxPath = path.resolve('src/components/HomeServicesSpotlight.jsx')
 
-test('1. ShowcaseMotionArt exports vector motion graphic component with development and creator scenes', () => {
-  const jsx = fs.readFileSync(showcaseJsxPath, 'utf8') + fs.readFileSync(path.resolve('src/components/ShowcaseScene.jsx'), 'utf8')
+test('1. Showcase wipes from sketch to finished work for both divisions', () => {
+  const jsx = fs.readFileSync(showcaseJsxPath, 'utf8')
+  const scene = fs.readFileSync(path.resolve('src/components/ShowcaseScene.jsx'), 'utf8')
+  for (const name of ['DevSketch', 'DevProduct', 'CreatorSketch', 'CreatorFinal']) {
+    assert.match(scene, new RegExp(`function ${name}\\(`), `${name} layer must exist`)
+  }
+  assert.match(fs.readFileSync(showcaseCssPath, 'utf8'), /clip-path: inset\([^;]*var\(--p\)/)
 
-  // Component definition and export
-  assert.match(jsx, /export default function ShowcaseMotionArt/, 'Should export ShowcaseMotionArt component')
-  assert.match(jsx, /function DevScene\(\)/, 'Should define DevScene for development division')
-  assert.match(jsx, /function CreatorScene\(\)/, 'Should define CreatorScene for creator division')
-
-  // Motion mechanics matching /latest cover cards
-  assert.match(jsx, /<animateMotion/, 'Should feature traveling photon data packets via animateMotion')
-  assert.match(jsx, /<animateTransform/, 'Should feature rotating mechanical elements via animateTransform')
-  assert.match(jsx, /gearPath/, 'Should compute precision gear vectors for engineering core')
-  assert.match(jsx, /viewBox="0 0 200 120"/, 'Should use standard 200x120 vector canvas')
-
-  // Performance safeguards
-  assert.match(jsx, /useArtworkVisibility/)
-  const lifecycle = fs.readFileSync(path.resolve('src/components/useArtworkVisibility.js'), 'utf8')
-  assert.match(lifecycle, /useInView/)
-  assert.match(lifecycle, /pauseAnimations/)
-  assert.match(lifecycle, /unpauseAnimations/)
+  // Pauses off screen and respects reduced motion
+  assert.match(jsx, /observeVisibility/)
+  assert.match(jsx, /prefers-reduced-motion/)
+  assert.match(jsx, /tween\?\.kill\(\)/)
 })
 
 test('2. HomeServicesSpotlight replaces static preview boxes with ShowcaseMotionArt', () => {
@@ -44,19 +38,12 @@ test('2. HomeServicesSpotlight replaces static preview boxes with ShowcaseMotion
   assert.ok(!jsx.includes('showcase-canvas__preview-grid'), 'Should remove legacy static preview grid')
 })
 
-test('3. ShowcaseMotionArt CSS enforces refined dark console canvas', () => {
-  const css = fs.readFileSync(showcaseCssPath, 'utf8')
-
-  // Canvas card styling matching obsidian instrument display
-  assert.match(css, /background-color:\s*#121214/, 'Should use dark carbon background')
-  assert.match(css, /radial-gradient/, 'Should feature dot matrix background pattern')
-  assert.match(css, /border:\s*1px solid rgba\(255, 255, 255, 0\.12\)/, 'Should feature 1px white border')
-  assert.match(css, /aspect-ratio:\s*16 \/ 10\.8/, 'Should enforce clean widescreen aspect ratio')
-
-  // Telemetry and badge styles
-  assert.match(css, /\.showcase-motion-card__badge--dev/, 'Should style development badge')
-  assert.match(css, /\.showcase-motion-card__badge--creator/, 'Should style creator badge')
-  assert.match(css, /\.showcase-motion-card__cmd/, 'Should style terminal telemetry command')
+test('3. Showcase uses the real stage names and no invented metrics', () => {
+  for (const division of DIVISIONS) {
+    assert.deepEqual(STAGE_NAMES[division.id], division.stages.map((s) => s.title || s.name))
+  }
+  const source = fs.readFileSync(showcaseJsxPath, 'utf8') + fs.readFileSync(path.resolve('src/components/ShowcaseScene.jsx'), 'utf8')
+  assert.doesNotMatch(source, /Conversion|Latency|Retention|99\.98/)
 })
 
 test('4. HomeServicesSpotlight CSS eliminates clutter and fake controls', () => {
