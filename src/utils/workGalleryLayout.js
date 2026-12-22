@@ -4,10 +4,10 @@ const SMALL_H = 0.6
 
 const lerp = (a, b, t) => a + (b - a) * t
 
-// Hold each project centred for part of its scroll range, then ease to the next
+// Rest briefly on each project, then ease to the next without a sudden change of speed
 export function dwell(position) {
   const base = Math.floor(position)
-  const t = Math.min(1, Math.max(0, (position - base - 0.2) / 0.6))
+  const t = Math.min(1, Math.max(0, (position - base - 0.08) / 0.84))
   return base + t * t * (3 - 2 * t)
 }
 

@@ -31,7 +31,7 @@ test('3. Cards wrap around so the first project still has one above it', () => {
 
 test('4. Dwell rests on whole projects and stays continuous', () => {
   assert.equal(dwell(2), 2)
-  assert.equal(dwell(2.15), 2)
+  assert.equal(dwell(2.05), 2)
   assert.equal(dwell(2.5), 2.5)
   assert.ok(Math.abs(dwell(2.999) - dwell(3)) < 1e-6)
 })

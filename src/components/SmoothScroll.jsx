@@ -18,8 +18,8 @@ export default function SmoothScroll({ children }) {
     }
 
     const lenis = new Lenis({
-      duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      // Continuous damping: successive wheel ticks blend instead of restarting a timed ease
+      lerp: 0.07,
       smoothWheel: true,
     })
     window.__lenis = lenis

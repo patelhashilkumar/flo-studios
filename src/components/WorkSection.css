@@ -33,7 +33,7 @@
 /* Pinned vertical gallery: one large project centred, cropped neighbours above and below */
 .project-gallery {
   --mono: 'Fragment Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  height: calc(100svh + var(--steps) * 60svh);
+  height: calc(100svh + var(--steps) * 70svh);
 }
 .project-gallery__stage {
   position: sticky;

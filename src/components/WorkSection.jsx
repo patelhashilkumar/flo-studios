@@ -169,7 +169,7 @@ function ProjectGallery({ items }) {
           trigger: track.current,
           start: 'top top',
           end: 'bottom bottom',
-          scrub: reducedMotion ? true : 0.5,
+          scrub: reducedMotion ? true : 1,
         },
       })
       followCursor.current = {
@@ -211,7 +211,7 @@ function ProjectGallery({ items }) {
     const range = track.current.offsetHeight - stage.current.offsetHeight
     const step = items.length > 1 ? range / (items.length - 1) : 0
     const top = window.scrollY + track.current.getBoundingClientRect().top + step * index
-    if (window.__lenis) window.__lenis.scrollTo(top)
+    if (window.__lenis) window.__lenis.scrollTo(top, { duration: 1.6, easing: gsap.parseEase('power3.inOut') })
     else window.scrollTo({ top, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })
   }
 
