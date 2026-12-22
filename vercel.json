@@ -12,7 +12,7 @@
       "permanent": true
     },
     {
-      "source": "/\\.(?!well-known/)(.*)",
+      "source": "/\\.((?!well-known/).*)",
       "destination": "/404",
       "permanent": false
     },
