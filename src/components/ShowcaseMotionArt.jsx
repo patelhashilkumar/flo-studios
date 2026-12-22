@@ -4,11 +4,18 @@ import { STAGE_NAMES } from '../data/stageNames'
 import { observeVisibility } from '../utils/observeVisibility'
 import './ShowcaseMotionArt.css'
 
+const ProductStack = lazy(() => import('./ProductStack'))
 const ShowcaseScene = lazy(() => import('./ShowcaseScene'))
+const stages = STAGE_NAMES.creator
 
 export default function ShowcaseMotionArt({ division = 'development' }) {
-  const isDev = division === 'development'
-  const stages = STAGE_NAMES[division]
+  if (division === 'creator') return <StoryboardWipe />
+  return (
+    <Suspense fallback={<div className="showcase-placeholder" />}><ProductStack /></Suspense>
+  )
+}
+
+function StoryboardWipe() {
   const root = useRef(null)
   const canvas = useRef(null)
   const motion = useRef(null)
@@ -56,7 +63,7 @@ export default function ShowcaseMotionArt({ division = 'development' }) {
       tween?.kill()
       motion.current = null
     }
-  }, [stages])
+  }, [])
 
   function scrub(event) {
     if (event.pointerType !== 'mouse') return
@@ -68,10 +75,8 @@ export default function ShowcaseMotionArt({ division = 'development' }) {
     <div className="showcase-card" ref={root}>
       <div className="showcase-card__canvas" ref={canvas} role="img" onPointerMove={scrub}
         onPointerLeave={() => motion.current?.release()}
-        aria-label={isDev
-          ? 'A pencil wireframe turning into a finished desktop and mobile app'
-          : 'A pencil storyboard turning into finished videos in three formats'}>
-        <Suspense fallback={null}><ShowcaseScene isDev={isDev} /></Suspense>
+        aria-label="A pencil storyboard turning into finished videos in three formats">
+        <Suspense fallback={null}><ShowcaseScene /></Suspense>
         <span className="showcase-card__divider" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
             <path d="M9 7l-5 5 5 5M15 7l5 5-5 5" />
