@@ -291,7 +291,7 @@ export default function AboutPage() {
         <div className="about__strip-track">
           {[...IMAGES, ...IMAGES].map((img, i) => (
             <div className="about__strip-card" key={i} aria-hidden={i >= IMAGES.length}>
-              <img src={img.src} alt={i < IMAGES.length ? img.alt : ''} loading="lazy" />
+              <img src={img.src} alt={i < IMAGES.length ? img.alt : ''} loading="lazy" decoding="async" />
             </div>
           ))}
         </div>
@@ -372,7 +372,7 @@ export default function AboutPage() {
                 style={{ '--i': i }}
                 aria-label={`${leader.name} | ${leader.role} at Flo Studios (LinkedIn)`}
               >
-                <img src={leader.image} alt={`${leader.name} | ${leader.role} at Flo Studios`} loading="lazy" />
+                <img src={leader.image} alt={`${leader.name} | ${leader.role} at Flo Studios`} loading="lazy" decoding="async" />
                 <svg className="about__leader-frame" viewBox="0 0 100 125" preserveAspectRatio="none" aria-hidden="true">
                   <rect pathLength="1" x="0.5" y="0.5" width="99" height="124" rx="5" vectorEffect="non-scaling-stroke" />
                 </svg>
@@ -432,7 +432,7 @@ export default function AboutPage() {
                   }}
                   title={node.alt}
                 >
-                  <img src={node.img} alt={node.alt} loading="lazy" />
+                  <img src={node.img} alt={node.alt} loading="lazy" decoding="async" />
                 </div>
               ))}
 
@@ -487,7 +487,7 @@ export default function AboutPage() {
                   <img
                     src="/work/abstruct/web/billboard.webp"
                     alt="ABSTRUCT billboard"
-                    loading="lazy"
+                    loading="lazy" decoding="async"
                   />
                 </div>
 
@@ -503,7 +503,7 @@ export default function AboutPage() {
                   <img
                     src="/work/peak-club/peak-mockup.webp"
                     alt="Peak Club app and brand mockups"
-                    loading="lazy"
+                    loading="lazy" decoding="async"
                   />
                 </div>
 
@@ -512,7 +512,7 @@ export default function AboutPage() {
                   <img
                     src="/work/drone-sim/dashboard.webp"
                     alt="Drone path planning dashboard"
-                    loading="lazy"
+                    loading="lazy" decoding="async"
                   />
                 </div>
               </div>

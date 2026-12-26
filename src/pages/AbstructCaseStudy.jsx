@@ -214,21 +214,21 @@ function PhonePanel({ kind, tap }) {
   if (kind === 'hero') {
     return (
       <div className="abs__pn abs__pn--hero">
-        <img className="abs__pn-logo" src={RAW + 'logo-white.webp'} alt="" />
+        <img className="abs__pn-logo" src={RAW + 'logo-white.webp'} alt="" loading="lazy" decoding="async" />
         <p className="abs__pn-h">Spaces that last</p>
         <p className="abs__pn-p">Construction solutions for a stronger tomorrow.</p>
         <span className={`abs__pn-go abs__pn-go--${tap}`}>→</span>
-        <img className="abs__pn-bg" src={IMG + 'building-with-purpose.webp'} alt="" />
+        <img className="abs__pn-bg" src={IMG + 'building-with-purpose.webp'} alt="" loading="lazy" decoding="async" />
       </div>
     )
   }
   if (kind === 'services') {
     return (
       <div className="abs__pn abs__pn--light">
-        <img className="abs__pn-logo abs__pn-logo--sm" src={RAW + 'logo-black.webp'} alt="" />
+        <img className="abs__pn-logo abs__pn-logo--sm" src={RAW + 'logo-black.webp'} alt="" loading="lazy" decoding="async" />
         <p className="abs__pn-k">Our services</p>
         {['Residential', 'Commercial', 'Project management'].map((t) => <p className="abs__pn-row" key={t}>{t}<span>→</span></p>)}
-        <img className="abs__pn-card abs__pn-card--s" src={IMG + 'billboard.webp'} alt="" />
+        <img className="abs__pn-card abs__pn-card--s" src={IMG + 'billboard.webp'} alt="" loading="lazy" decoding="async" />
       </div>
     )
   }
@@ -236,14 +236,14 @@ function PhonePanel({ kind, tap }) {
     return (
       <div className="abs__pn abs__pn--light">
         <p className="abs__pn-k">People · Spaces · Progress</p>
-        <img className="abs__pn-card" src={IMG + 'worker-red-gear.webp'} alt="" />
-        <img className="abs__pn-card abs__pn-card--b" src={IMG + 'helmet-profile.webp'} alt="" />
+        <img className="abs__pn-card" src={IMG + 'worker-red-gear.webp'} alt="" loading="lazy" decoding="async" />
+        <img className="abs__pn-card abs__pn-card--b" src={IMG + 'helmet-profile.webp'} alt="" loading="lazy" decoding="async" />
       </div>
     )
   }
   return (
     <div className="abs__pn abs__pn--red">
-      <img className="abs__pn-logo" src={RAW + 'logo-white.webp'} alt="" />
+      <img className="abs__pn-logo" src={RAW + 'logo-white.webp'} alt="" loading="lazy" decoding="async" />
       <p className="abs__pn-h abs__pn-h--bold">Let&rsquo;s build a stronger tomorrow.</p>
       <span className="abs__pn-btn">Get a quote<i className="abs__pn-go--cta" /></span>
     </div>

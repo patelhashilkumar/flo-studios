@@ -1,0 +1,40 @@
+/* The film's own light: lavender haze, then slate, with glass as the only material */
+.px--apple-motion { --bg: #E3E6F5; --ink: #171A24; --accent: #171A24; --display-weight: 600; --display-track: -0.05em; --r: clamp(20px, 2.6vw, 38px); }
+.px--apple-motion[data-tone='slate'] { --bg: #343848; --ink: #F1F3FB; --accent: #F1F3FB; --on-accent: #171A24; }
+
+.glass-intro { height: 100dvh; min-height: 520px; overflow: hidden; background: radial-gradient(60% 70% at 24% 22%, #fff, transparent 70%), radial-gradient(50% 60% at 88% 80%, #A9B2DC, transparent 72%), radial-gradient(40% 50% at 8% 92%, #C4CBEA, transparent 70%); }
+.glass-intro p { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; font-weight: 600; font-size: min(25vw, 41vh); line-height: 0.86; letter-spacing: -0.07em; }
+.glass-lens { position: absolute; left: 0; top: 0; width: clamp(170px, 24vw, 390px); aspect-ratio: 1; border-radius: 50%; overflow: hidden; pointer-events: none; will-change: transform; background: radial-gradient(circle at 32% 26%, #fff, #E9ECF9 46%, #CBD2EF); box-shadow: 0 34px 60px -14px rgba(62, 72, 130, 0.42); }
+.glass-lens > div { position: absolute; left: 0; top: 0; }
+.glass-lens p { background: linear-gradient(120deg, #2B4BD8, #7A3FD6 48%, #171A24 78%); background-clip: text; -webkit-background-clip: text; color: transparent; }
+.glass-lens::after { content: ''; position: absolute; inset: 0; border-radius: 50%; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.95), inset 12px 14px 26px rgba(255, 255, 255, 0.85), inset -16px -18px 34px rgba(96, 110, 180, 0.4); }
+
+.glass-film { padding-top: clamp(1rem, 3vw, 3rem); }
+.glass-film .px-film, .glass-pair img { box-shadow: 0 40px 80px -30px rgba(62, 72, 130, 0.45); }
+
+.glass-slide { height: 460vh; }
+.glass-slide__frames img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.glass-slide__track { --p: 0; position: absolute; left: 50%; bottom: clamp(2rem, 8vh, 5rem); translate: -50% 0; width: min(560px, calc(100% - 2.5rem)); height: 92px; padding: 7px; border-radius: 99px; display: flex; align-items: center; background: rgba(238, 241, 252, 0.3); backdrop-filter: blur(16px) saturate(1.7); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.65), inset 0 8px 18px rgba(255, 255, 255, 0.35), 0 22px 44px -14px rgba(20, 24, 46, 0.5); }
+.glass-slide__track span { position: absolute; inset: 0; display: grid; place-items: center; padding-left: 78px; font-size: 1.15rem; font-weight: 500; color: #fff; text-shadow: 0 1px 8px rgba(20, 24, 46, 0.75); opacity: calc(1 - var(--p) * 4); }
+.glass-slide__track i { width: 78px; height: 78px; border-radius: 50%; background: radial-gradient(circle at 34% 26%, #fff, #EDF0FB 55%, #CBD2EC); box-shadow: 0 8px 20px rgba(20, 24, 46, 0.35), inset 0 0 0 1px #fff; display: grid; place-items: center; }
+.glass-slide__track i::after { content: ''; width: 15px; height: 15px; border: solid #171A24; border-width: 3.5px 3.5px 0 0; transform: translateX(-3px) rotate(45deg); }
+
+.glass-pair { padding-top: var(--gap); }
+.glass-pair .container { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 2.5vw, 2.5rem); }
+
+.px--apple-motion .px-features li { padding: clamp(1.5rem, 2.6vw, 2.4rem); border-radius: var(--r); background: rgba(255, 255, 255, 0.07); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.2), inset 0 14px 26px -12px rgba(255, 255, 255, 0.3); }
+
+/* Colours as glass beads */
+.px--apple-motion .px-palette { gap: clamp(1rem, 2.4vw, 2.4rem); }
+.px--apple-motion .px-palette li { background: none; color: inherit; padding: 0; min-height: 0; }
+.px--apple-motion .px-palette li::before { content: ''; aspect-ratio: 1; border-radius: 50%; margin-bottom: 1.1rem; background: radial-gradient(circle at 34% 24%, rgba(255, 255, 255, 0.92), transparent 32%), radial-gradient(circle at 66% 82%, rgba(255, 255, 255, 0.4), transparent 34%), var(--sw); box-shadow: inset -12px -16px 32px rgba(20, 24, 46, 0.28), inset 0 0 0 1.5px rgba(255, 255, 255, 0.6), 0 28px 40px -18px rgba(62, 72, 130, 0.55); }
+.px--apple-motion .px-palette em { margin-top: 0.4rem; color: var(--soft); }
+
+@media (max-width: 900px) {
+  .glass-pair .container { grid-template-columns: minmax(0, 1fr); }
+  .glass-slide .px-scene__pin { background: #343848; }
+  .glass-slide__frames img { inset: 16% 0 auto; height: auto; aspect-ratio: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .glass-slide { height: auto; }
+}

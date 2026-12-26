@@ -4,7 +4,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { gzipSync } from 'node:zlib'
 
-const LIMITS_KB = { '/': 200, '/work': 140, '/services': 160, '/about': 145, '/latest': 140, '/careers': 145, '/contact': 140, '/work/peak-club': 155 }
+const LIMITS_KB = { '/': 200, '/work': 140, '/services': 160, '/about': 145, '/latest': 140, '/careers': 145, '/contact': 140, '/work/peak-club': 155, '/work/drone-sim': 155, '/work/relay': 155 }
 const dist = path.resolve('dist')
 let failed = false
 

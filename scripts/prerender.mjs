@@ -45,6 +45,18 @@ function pageModule(routePath) {
   return `src/pages/${page}.jsx`
 }
 
+// Each project page is its own download, so name it too and the browser fetches both together
+const PROJECT_PAGES = {
+  'drone-sim': 'DroneSim',
+  c4future: 'C4Future',
+  'ember-salt': 'EmberSalt',
+  relay: 'Relay',
+  'peak-club': 'PeakClub',
+  'apple-motion': 'AppleMotion',
+  'blitzit-motion': 'BlitzitMotion',
+  'sv-showreel': 'SvShowreel',
+}
+
 export function preloadTags(manifest, routePath, html) {
   const files = new Set()
   const visit = (key) => {
@@ -57,6 +69,12 @@ export function preloadTags(manifest, routePath, html) {
   const moduleKey = pageModule(routePath)
   if (!manifest[moduleKey]) throw new Error(`No built chunk for ${moduleKey} (${routePath})`)
   visit(moduleKey)
+  const project = PROJECT_PAGES[routePath.replace('/work/', '')]
+  if (project) {
+    const projectKey = `src/pages/projects/${project}.jsx`
+    if (!manifest[projectKey]) throw new Error(`No built chunk for ${projectKey} (${routePath})`)
+    visit(projectKey)
+  }
   return [...files]
     .filter((file) => !html.includes(`/${file}"`))
     .map((file) =>

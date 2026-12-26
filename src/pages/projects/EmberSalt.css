@@ -1,0 +1,65 @@
+/* Charcoal and linen, with the fire as the only colour. Light, tall capitals like the restaurant's sign */
+@font-face { font-family: 'Cormorant'; src: url('/fonts/Cormorant-Light-latin.woff2') format('woff2'); font-weight: 300; font-display: swap; }
+@font-face { font-family: 'Cormorant'; src: url('/fonts/Cormorant-Italic-latin.woff2') format('woff2'); font-weight: 400; font-style: italic; font-display: swap; }
+
+.px--ember-salt { --bg: #171311; --ink: #F4F0EA; --accent: #E8703A; --on-accent: #171311; --display: 'Cormorant', Georgia, serif; --display-weight: 300; --display-track: -0.02em; --display-lead: 0.98; }
+.px--ember-salt[data-tone='linen'] { --bg: #F4F0EA; --ink: #231D19; --accent: #A8431A; --on-accent: #ffffff; }
+.px--ember-salt .px-big { font-size: clamp(2.6rem, 6.6vw, 6.4rem); }
+.px--ember-salt .px-btn { border-radius: 2px; }
+
+.ember-intro { height: 100dvh; min-height: 560px; display: grid; align-content: center; justify-items: center; text-align: center; gap: clamp(1rem, 3vh, 2rem); padding: 5rem var(--container-padding) 2rem; overflow: hidden; }
+.ember-intro > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; filter: brightness(0.62); animation: ember-catch 2.6s ease-out backwards; }
+.ember-sparks { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ember-intro__name { position: relative; display: flex; align-items: baseline; gap: 0.14em; font-family: var(--display); font-weight: 300; font-size: clamp(4.2rem, 15.5vw, 16.5rem); line-height: 0.86; letter-spacing: -0.035em; text-transform: uppercase; }
+.ember-intro__name i { font-weight: 400; font-size: 0.82em; }
+.ember-intro__lead { position: relative; max-width: 34ch; text-shadow: 0 0 18px #171311, 0 0 4px #171311; font-size: clamp(1.1rem, 1.8vw, 1.5rem); line-height: 1.45; }
+@keyframes ember-catch { 0% { filter: brightness(0); } 30% { filter: brightness(0.35); } 42% { filter: brightness(0.18); } 70% { filter: brightness(0.75); } }
+
+.ember-hearth { height: 340vh; }
+.ember-hearth__door { position: absolute; inset: 0; clip-path: inset(14% 44% round 300px 300px 0 0); }
+.ember-hearth__door img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 70%; will-change: transform; }
+.ember-hearth__words p { position: absolute; inset: 0; display: grid; align-content: center; justify-items: center; font-family: var(--display); font-weight: 300; font-size: clamp(6rem, 25vw, 27rem); line-height: 0.8; letter-spacing: -0.05em; text-shadow: 0 0 60px rgba(23, 19, 17, 0.6); }
+.ember-hearth__words em { font-size: clamp(1.6rem, 3.4vw, 3.4rem); letter-spacing: -0.01em; line-height: 1.4; margin-top: 0.4em; text-shadow: 0 0 22px #171311, 0 0 8px #171311; }
+
+.ember-menu { padding-bottom: var(--gap); }
+.ember-menu .container { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; }
+.ember-menu h2 { font-family: var(--display); font-weight: 300; font-size: clamp(2.8rem, 6vw, 5.6rem); letter-spacing: -0.03em; line-height: 1; margin-bottom: 1.5rem; }
+.ember-menu ul { list-style: none; padding: 0; }
+.ember-menu button { width: 100%; text-align: left; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.15rem 1rem; padding: 1.25rem 0; border-top: 1px solid var(--line); transition: padding 0.5s var(--spring), color 0.3s; }
+.ember-menu li:last-child button { border-bottom: 1px solid var(--line); }
+.ember-menu b, .ember-menu span { font-family: var(--display); font-weight: 300; font-size: clamp(1.7rem, 2.9vw, 2.7rem); line-height: 1.1; letter-spacing: -0.015em; }
+.ember-menu em { font-style: normal; color: var(--soft); line-height: 1.45; }
+.ember-menu button[aria-pressed='true'] { padding-left: 1.5rem; color: var(--accent); }
+.ember-menu__table { position: relative; aspect-ratio: 1; overflow: hidden; background: #171311; }
+.ember-menu__table img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.12) rotate(3deg); transition: opacity 0.6s, transform 1.2s var(--spring); }
+.ember-menu__table img.is-served { opacity: 1; transform: none; }
+
+.ember-room { padding-bottom: calc(var(--gap) * 0.5); }
+.ember-room .px-shot img { max-height: 100vh; object-fit: cover; }
+.ember-room .px-lead { margin-top: clamp(1.75rem, 4vw, 3.5rem); font-family: var(--display); font-weight: 300; font-size: clamp(1.8rem, 3.6vw, 3.3rem); line-height: 1.15; }
+.ember-room .px-lead { max-width: var(--container-max); padding-right: max(var(--container-padding), 28%); }
+
+/* Colours as a row of matches, each with its own burnt length */
+.px--ember-salt .px-palette { gap: clamp(0.75rem, 2vw, 2rem); align-items: end; }
+.px--ember-salt .px-palette li { border-radius: 999px 999px 0 0; border: 1px solid var(--line); padding: 5.5rem 1.2rem 1.4rem; min-height: calc(330px + (var(--i) - 2) * (var(--i) - 2) * -26px + 90px); text-align: center; align-items: center; }
+.px--ember-salt .px-palette b { font-family: var(--display); font-weight: 300; font-size: 1.75rem; }
+
+.px--ember-salt .px-features ul { gap: 0 clamp(2rem, 6vw, 6rem); }
+.px--ember-salt .px-features li { padding: 1.75rem 0; border-top: 1px solid var(--line); }
+.px--ember-salt .px-features h3 { font-size: clamp(1.8rem, 2.8vw, 2.5rem); }
+.px--ember-salt .px-lines li { text-align: center; font-size: clamp(1.9rem, 4.6vw, 4.4rem); }
+
+@media (max-width: 900px) {
+  .ember-intro__name { flex-direction: column; align-items: center; font-size: 27vw; }
+  .ember-intro__name i { line-height: 0.6; font-size: 0.5em; }
+  .ember-menu .container { grid-template-columns: minmax(0, 1fr); }
+  .ember-menu__table { order: -1; }
+  .ember-room .px-lead { padding-right: var(--container-padding); }
+  .px--ember-salt .px-palette li { min-height: 270px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ember-intro > img { animation: none; }
+  .ember-hearth { height: auto; }
+  .ember-hearth__words p { transform: none !important; }
+  .ember-menu * { transition: none !important; }
+}

@@ -76,6 +76,7 @@ GitHub runs the checks on every push (`.github/workflows/checks.yml`).
 <details>
 <summary><b>Adding a page, article or image</b></summary>
 
+* **A project page:** add its content to `src/data/caseStudiesData.js`, build the page in `src/pages/projects` (shared pieces are in `kit.jsx`), then list it in `WORLDS` in `src/pages/ProjectCaseStudy.jsx` and `PROJECT_PAGES` in `scripts/prerender.mjs`.
 * **A page:** add the route in `src/App.jsx`, its title in `src/data/seo.js`, an entry in `scripts/prerender.mjs`, and a line in `public/sitemap.xml`. A test fails if a route would return a 404 on Vercel.
 * **An article:** add it to `src/data/blogSummaries.js` and `src/data/blogsData.js`, with its real `published` date.
 * **An image:** use WebP, keep it in `public`, and only use images we own.

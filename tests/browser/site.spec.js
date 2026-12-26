@@ -1,6 +1,6 @@
 import { test as base, expect } from '@playwright/test'
 
-const PAGES = ['/', '/work', '/services', '/about', '/latest', '/latest/the-clarity-tax', '/careers', '/contact', '/london', '/work/abstruct', '/work/peak-club', '/work/relay', '/privacy', '/terms', '/admin']
+const PAGES = ['/', '/work', '/services', '/about', '/latest', '/latest/the-clarity-tax', '/careers', '/contact', '/london', '/work/abstruct', '/work/drone-sim', '/work/c4future', '/work/ember-salt', '/work/relay', '/work/peak-club', '/work/apple-motion', '/work/blitzit-motion', '/work/sv-showreel', '/privacy', '/terms', '/admin']
 
 // Every test fails if the page throws, and no request may leave for the real services
 const test = base.extend({
@@ -61,6 +61,31 @@ for (const [name, width, height] of [['phone', 375, 812], ['desktop', 1280, 800]
     }
   })
 }
+
+test('project pages hold pictures and films back until they are needed', async ({ page }) => {
+  const files = []
+  page.on('request', (request) => files.push(new URL(request.url()).pathname))
+  await page.goto('/work/ember-salt')
+  await expect(page.locator('.ember-intro img')).toBeVisible()
+  await page.waitForTimeout(800)
+  expect(files.filter((file) => file.includes('dining-room')), 'a picture far down the page').toEqual([])
+  expect(files.filter((file) => /(Relay|DroneSim|PeakClub)-/.test(file)), 'code for other projects').toEqual([])
+  await page.locator('.ember-room').scrollIntoViewIfNeeded()
+  await expect.poll(() => files.some((file) => file.includes('dining-room'))).toBe(true)
+})
+
+test('project pages are complete with reduced motion', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/work/relay')
+  await expect(page.getByText('Summary of #product-team')).toBeVisible()
+  await expect(page.locator('.px-in').first()).toHaveCSS('opacity', '1')
+})
+
+test('pointing at a dish brings it to the table', async ({ page }) => {
+  await page.goto('/work/ember-salt')
+  await page.getByRole('button', { name: /Olive oil cake/ }).focus()
+  await expect(page.getByRole('img', { name: 'Olive oil cake' })).toHaveClass('is-served')
+})
 
 test('unknown addresses show the not found page', async ({ page }) => {
   await page.goto('/this-page-does-not-exist')

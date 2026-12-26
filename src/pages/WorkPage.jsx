@@ -261,7 +261,7 @@ export default function WorkPage() {
                       <img
                         src={item.image}
                         alt={item.catalogTitle}
-                        loading="lazy"
+                        loading="lazy" decoding="async"
                         style={item.bgColor ? { backgroundColor: item.bgColor } : undefined}
                       />
                     </div>
